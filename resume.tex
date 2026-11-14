@@ -141,17 +141,24 @@
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Cisco Certified Network Associate (CCNA)} $|$ \emph{In Progress}}{Expected Jan. 2027}
+  \resumeSubHeadingListEnd
+
  %-----------PROJECTS-----------
   %-----------PROJECTS-----------
 \section{Projects}
   \resumeSubHeadingListStart
 
-    \resumeProjectHeading
-      {\href{https://noblecart.onrender.com}{\textbf{\uline{Noblecart}}} $|$
-  \href{https://github.com/mohamedzeina/noblecart}{\uline{GitHub}} $|$ \emph{Node.js, Express.js, MongoDB, EJS, Three.js, Stripe, Cloudinary}}{}
+  \resumeProjectHeading
+      {\textbf{{TicketHub}} $|$
+  \href{https://github.com/mohamedzeina/tickethub}{\uline{GitHub}} $|$ \emph{TypeScript, Node.js, Next.js, Kubernetes, NATS JetStream, MongoDB, Stripe, OpenTelemetry}}{}
       \resumeItemListStart
-        \resumeItem{Built a full-stack MVC e-commerce app with session auth (bcrypt, CSRF, Helmet hardening), role-scoped admin controls, and Cloudinary storage for images and GLB 3D models}
-        \resumeItem{Implemented an interactive Three.js 3D product viewer, a slide-out cart drawer with live quantity controls via Fetch API, Stripe Checkout payments, and server-side PDF invoice generation with PDFKit}
+           \resumeItem{Built a StubHub-style ticket marketplace as \textbf{9 event-driven Node/TypeScript microservices} on Kubernetes with a \textbf{Next.js} front end spanning multi-seat checkout, QR admission passes, and seller payouts; prevented overselling with an atomic compare-and-swap seat reservation and kept per-service replicas correct under at-least-once delivery}
+        \resumeItem{Implemented Stripe \textbf{PaymentIntents with webhook-as-source-of-truth}, policy-windowed refunds, and \textbf{Stripe Connect} seller payouts, with idempotency and unique-index guards against duplicate webhook delivery; traced checkouts end-to-end with \textbf{OpenTelemetry} across NATS, covered by \textbf{286 Jest tests} and a 17-suite live e2e harness}
       \resumeItemListEnd
 
     \resumeProjectHeading
