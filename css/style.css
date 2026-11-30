@@ -1140,6 +1140,26 @@ html:not(.js) .panel { padding: 4rem 0; }
   padding: 0.2rem 0.5rem;
   letter-spacing: 0.12em;
 }
+/* Projects with a live demo: outlined in lime so it reads apart from the filled NPM badge. */
+.live-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--accent2);
+  border: 1px solid var(--accent2);
+  padding: calc(0.2rem - 1px) 0.45rem;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.live-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
 .project-desc {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -1474,9 +1494,15 @@ html:not(.js) .panel { padding: 4rem 0; }
 .md > .md-list { grid-column: 1; grid-row: 1; }
 .md > .md-detail { grid-column: 2; grid-row: 1; }
 .md-detail[hidden] { display: block; visibility: hidden; }
-/* Children with `transition: all` would otherwise fade their visibility over 0.25s,
-   leaving the old panel's buttons on screen; switch everything inside at once. */
-.md-detail[hidden] * { visibility: hidden !important; transition: none !important; }
+/* Inside details, never transition visibility: several rules use `transition: all`,
+   which would animate the inherited visibility and leave the old panel's buttons on
+   screen (or the new panel's text hidden) for a moment. Hover colours still animate. */
+.md .md-detail * { transition-property: color, background-color, border-color, box-shadow, transform, opacity !important; }
+.md > .md-detail,
+.md > .md-detail::before,
+.md > .md-detail::after,
+.md .md-detail *::before,
+.md .md-detail *::after { transition-property: none !important; }
 .md-detail .exp-bullets { margin-bottom: 1.25rem; }
 .md-detail .exp-bullets:last-child { margin-bottom: 0; }
 
