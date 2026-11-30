@@ -523,9 +523,9 @@
               </div>
             </div>
             <ul class="exp-bullets">
-              <li>Published <code class="inline-code">iett-mcp</code> to npm and the official <span class="accent">MCP Registry</span>: a Model Context Protocol server that lets Claude, Cursor and other AI assistants answer Istanbul bus questions from live İETT data, with 9 tools for stop and place search, timetables, <span class="accent">live bus positions</span>, disruptions, and direct A-to-B routes</li>
-              <li>Wraps İETT's SOAP services with caching, stale-on-failure fallback, and a sliding-window limiter that stays under the 100-request/hour live-data quota; plans routes over <span class="accent">1,100 lines and 82k stops</span> in one pass per direction, checked against a brute-force search with property tests</li>
-              <li>Covered by <span class="accent">240 Vitest tests</span> (unit, MCP protocol, stdio and fast-check property tests) plus a live audit against real lines; tag-driven GitHub Actions releases via npm trusted publishing with provenance and GitHub OIDC</li>
+              <li>Published <code class="inline-code">iett-mcp</code> to npm and the official <span class="accent">MCP Registry</span>: a Model Context Protocol server that lets Claude, Cursor and other AI assistants answer Istanbul bus questions from live İETT data, with 9 tools for stop and place search, <span class="accent">live bus positions</span>, disruptions, timetables that flag today's cancelled departures, and <span class="accent">A-to-B trip planning with up to one change of bus</span></li>
+              <li>Wraps İETT's SOAP services with caching, stale-on-failure fallback, and a sliding-window limiter that stays under the 100-request/hour live-data quota; plans trips over <span class="accent">1,100 lines and 82k stops</span> with a forward and a backward pass per line direction that finds the best one-change route exactly, and estimates ride times from route distance calibrated on İETT's trip times</li>
+              <li>Covered by <span class="accent">268 Vitest tests</span> (unit, MCP protocol, stdio, and fast-check property tests that check the route search against brute force) plus a live audit of real trips; tag-driven GitHub Actions releases via npm trusted publishing with provenance and GitHub OIDC</li>
             </ul>
             <div class="project-tags">
               <span class="tag tag-lang">TypeScript</span>
