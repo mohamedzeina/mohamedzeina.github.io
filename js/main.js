@@ -188,13 +188,62 @@ document.querySelectorAll('.md').forEach(md => {
   items.forEach((it, i) => {
     it.addEventListener('click', () => select(i));
     it.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      e.preventDefault();
       const n = items.length;
-      select((i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n, true);
+      // ←/→ stay free for switching sections (see the pager hint).
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      select((to + n) % n, true);
     });
   });
   select(0);
+
+  // Keep a long list inside the panel: cap its height to the space left below the
+  // section header, and fade whichever edge still hides items.
+  const list = md.querySelector('.md-list');
+  const panel = md.closest('.panel');
+  const narrow = window.matchMedia('(max-width: 900px)');
+
+  // Items' resting extent along the list. offsetTop/Left ignore transforms, so the
+  // entrance animation (items sliding up from 20px lower) can't make a list look too long.
+  function contentLength(horizontal) {
+    const first = items[0], last = items[items.length - 1];
+    return horizontal
+      ? last.offsetLeft + last.offsetWidth - first.offsetLeft
+      : last.offsetTop + last.offsetHeight - first.offsetTop;
+  }
+
+  function updateFades() {
+    const horizontal = narrow.matches;
+    const size = horizontal ? list.clientWidth : list.clientHeight;
+    const overflows = contentLength(horizontal) > size - 8;
+    if (!horizontal) list.dataset.scroll = String(overflows);
+    const pos = horizontal ? list.scrollLeft : list.scrollTop;
+    const total = horizontal ? list.scrollWidth : list.scrollHeight;
+    list.dataset.moreStart = String(overflows && pos > 4);
+    list.dataset.moreEnd = String(overflows && pos + size < total - 8);
+  }
+
+  function fit() {
+    if (!panel || panel.hidden) return;
+    if (narrow.matches) {
+      list.style.maxHeight = '';
+    } else {
+      // Measure against the container's top, not the list's position on screen: the panel
+      // centres short content, so the list moves once it is capped.
+      const container = md.closest('.container') || panel;
+      const cs = getComputedStyle(panel);
+      const above = list.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      const room = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - above;
+      list.style.maxHeight = Math.max(260, Math.floor(room)) + 'px';
+    }
+    updateFades();
+  }
+
+  list.addEventListener('scroll', updateFades, { passive: true });
+  list.addEventListener('animationend', updateFades);
+  if (panel) new ResizeObserver(fit).observe(panel); // also fires when the panel is first shown
+  narrow.addEventListener('change', fit);
 });
 
 

@@ -1366,6 +1366,31 @@ html:not(.js) .panel { padding: 4rem 0; }
   flex-direction: column;
   gap: 0.55rem;
 }
+/* Long lists scroll inside their own column; the edge that hides more items fades.
+   main.js sets max-height to fit the panel and data-more-* to say which edges hide items. */
+.md-list {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  -webkit-mask-image: linear-gradient(var(--fade-dir, to bottom), transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+          mask-image: linear-gradient(var(--fade-dir, to bottom), transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hot) transparent;
+  overscroll-behavior: contain;
+}
+.md-list[data-more-start="true"] { --fade-start: 40px; }
+.md-list[data-more-end="true"] { --fade-end: 56px; }
+.md-list::-webkit-scrollbar { width: 6px; height: 6px; }
+.md-list::-webkit-scrollbar-thumb { background: var(--border-hot); }
+.md-list::-webkit-scrollbar-track { background: transparent; }
+@media (min-width: 901px) {
+  .md-list[data-scroll="true"] { overflow-y: auto; }
+  .md-list {
+    /* room for the active item's lift and offset shadow, and for the scrollbar */
+    padding: 2px 10px 6px 2px;
+    margin-right: -10px;
+    scroll-padding-block: 8px;
+  }
+}
 .md-item {
   appearance: none;
   font: inherit;
@@ -1593,7 +1618,8 @@ html:not(.js) .pager { visibility: hidden; }
     flex-direction: row;
     overflow-x: auto;
     padding: 2px 4px 6px 2px;
-    scrollbar-width: thin;
+    --fade-dir: to right;
+    scroll-padding-inline: 24px;
   }
   .md-item { flex: 0 0 auto; min-width: 190px; }
   .md-item.active { transform: none; box-shadow: none; }
