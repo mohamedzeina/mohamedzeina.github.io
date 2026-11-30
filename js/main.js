@@ -213,10 +213,16 @@ document.querySelectorAll('.md').forEach(md => {
       : last.offsetTop + last.offsetHeight - first.offsetTop;
   }
 
+  const isHorizontal = () => getComputedStyle(list).flexDirection === 'row';
+
   function updateFades() {
-    const horizontal = narrow.matches;
+    const horizontal = isHorizontal();
     const size = horizontal ? list.clientWidth : list.clientHeight;
-    const overflows = contentLength(horizontal) > size - 8;
+    const cs = getComputedStyle(list);
+    const padding = horizontal
+      ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+      : parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const overflows = contentLength(horizontal) > size - padding + 1;
     if (!horizontal) list.dataset.scroll = String(overflows);
     const pos = horizontal ? list.scrollLeft : list.scrollTop;
     const total = horizontal ? list.scrollWidth : list.scrollHeight;
@@ -242,7 +248,14 @@ document.querySelectorAll('.md').forEach(md => {
 
   list.addEventListener('scroll', updateFades, { passive: true });
   list.addEventListener('animationend', updateFades);
-  if (panel) new ResizeObserver(fit).observe(panel); // also fires when the panel is first shown
+  // Re-measure when the panel is shown or resized, when the header above the list changes
+  // height, and once web fonts have loaded (they change the header's height).
+  if (panel) {
+    const ro = new ResizeObserver(fit);
+    ro.observe(panel);
+    ro.observe(md.closest('.container') || md);
+  }
+  document.fonts?.ready.then(fit);
   narrow.addEventListener('change', fit);
 });
 
