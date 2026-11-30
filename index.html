@@ -457,28 +457,33 @@
               <span class="md-name">TicketHub</span>
               <span class="md-sub">microservices · k8s · stripe</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-2" aria-controls="proj-2">
+            <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
               <span class="md-idx">02</span>
+              <span class="md-name">iett-mcp <span class="published-badge">NPM</span></span>
+              <span class="md-sub">mcp · typescript · live transit</span>
+            </button>
+            <button class="md-item" role="tab" id="proj-tab-2" aria-controls="proj-2">
+              <span class="md-idx">03</span>
               <span class="md-name">Hearsay</span>
               <span class="md-sub">next.js · postgres · prisma</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-3" aria-controls="proj-3">
-              <span class="md-idx">03</span>
+              <span class="md-idx">04</span>
               <span class="md-name">Dispatches</span>
               <span class="md-sub">graphql · mongodb · react</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-4" aria-controls="proj-4">
-              <span class="md-idx">04</span>
+              <span class="md-idx">05</span>
               <span class="md-name">JSNote <span class="published-badge">NPM</span></span>
               <span class="md-sub">react · esbuild-wasm · monaco</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-6" aria-controls="proj-6">
-              <span class="md-idx">05</span>
+              <span class="md-idx">06</span>
               <span class="md-name">Noblecart</span>
               <span class="md-sub">express · three.js · stripe</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-5" aria-controls="proj-5">
-              <span class="md-idx">06</span>
+              <span class="md-idx">07</span>
               <span class="md-name">Multi-Docker Fibonacci</span>
               <span class="md-sub">docker · aws · ci/cd</span>
             </button>
@@ -506,6 +511,30 @@
               <span class="tag tag-db">MongoDB</span>
               <span class="tag tag-back">Stripe</span>
               <span class="tag tag-ml">OpenTelemetry</span>
+            </div>
+          </article>
+
+          <article class="md-detail" role="tabpanel" id="proj-7" aria-labelledby="proj-tab-7" hidden>
+            <div class="project-top">
+              <h3 class="project-title">iett-mcp <span class="published-badge">NPM</span></h3>
+              <div class="project-links">
+                <a href="https://github.com/mohamedzeina/iett-mcp" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
+                <a href="https://www.npmjs.com/package/iett-mcp" target="_blank" rel="noopener noreferrer"><i class="fab fa-npm"></i> npm</a>
+              </div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Published <code class="inline-code">iett-mcp</code> to npm and the official <span class="accent">MCP Registry</span>: a Model Context Protocol server that lets Claude, Cursor and other AI assistants answer Istanbul bus questions from live İETT data, with 9 tools for stop and place search, timetables, <span class="accent">live bus positions</span>, disruptions, and direct A-to-B routes</li>
+              <li>Wraps İETT's SOAP services with caching, stale-on-failure fallback, and a sliding-window limiter that stays under the 100-request/hour live-data quota; plans routes over <span class="accent">1,100 lines and 82k stops</span> in one pass per direction, checked against a brute-force search with property tests</li>
+              <li>Covered by <span class="accent">240 Vitest tests</span> (unit, MCP protocol, stdio and fast-check property tests) plus a live audit against real lines; tag-driven GitHub Actions releases via npm trusted publishing with provenance and GitHub OIDC</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag tag-lang">TypeScript</span>
+              <span class="tag tag-back">Node.js</span>
+              <span class="tag tag-ml">MCP</span>
+              <span class="tag tag-back">SOAP / XML</span>
+              <span class="tag tag-lang">Zod</span>
+              <span class="tag tag-devops">GitHub Actions</span>
+              <span class="tag tag-db">OpenStreetMap</span>
             </div>
           </article>
 
