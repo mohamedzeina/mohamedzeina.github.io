@@ -179,6 +179,13 @@ document.querySelectorAll('.md').forEach(md => {
       it.tabIndex = on ? 0 : -1;
       if (details[j]) details[j].hidden = !on;
     });
+    // Details stay in layout now, so restart the entrance animation by hand.
+    const d = details[i];
+    if (d) {
+      d.style.animation = 'none';
+      void d.offsetWidth;
+      d.style.animation = '';
+    }
     if (focus) {
       items[i].focus();
       items[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });

@@ -1467,7 +1467,16 @@ html:not(.js) .panel { padding: 4rem 0; }
   border-bottom: 2px solid var(--accent2);
   border-right: 2px solid var(--accent2);
 }
-.md-detail[hidden] { display: none; }
+/* All details share one grid cell, so the cell is as tall as the tallest one and the
+   section keeps its height (and its vertical centring) whichever item is selected.
+   Unselected details stay in layout but invisible, which also removes them from the
+   tab order and the accessibility tree. */
+.md > .md-list { grid-column: 1; grid-row: 1; }
+.md > .md-detail { grid-column: 2; grid-row: 1; }
+.md-detail[hidden] { display: block; visibility: hidden; }
+/* Children with `transition: all` would otherwise fade their visibility over 0.25s,
+   leaving the old panel's buttons on screen; switch everything inside at once. */
+.md-detail[hidden] * { visibility: hidden !important; transition: none !important; }
 .md-detail .exp-bullets { margin-bottom: 1.25rem; }
 .md-detail .exp-bullets:last-child { margin-bottom: 0; }
 
@@ -1650,6 +1659,7 @@ html:not(.js) .pager { visibility: hidden; }
   .contact-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
 
   .md { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .md > .md-detail { grid-column: 1; grid-row: 2; }
   .md > *, .about-wrapper > *, .hero-grid > * { min-width: 0; }
   .md-list {
     flex-direction: row;
