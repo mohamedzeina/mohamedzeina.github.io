@@ -288,6 +288,7 @@
     history.unshift(text);
     const [name, ...args] = text.split(/\s+/);
     const cmd = commands[name.toLowerCase()];
+    window.mzTrack?.('cmd/' + (cmd ? name.toLowerCase() : 'unknown'), true); // the command's name only, never what was typed
     const result = cmd ? cmd.run(args.map(a => a.toLowerCase())) : line(`zsh: command not found: ${name}  (try: help)`, 'cmd-err');
     if (result === 'from-top') { out.scrollTop += echo.getBoundingClientRect().top - out.getBoundingClientRect().top - 12; return; }
     scrollDown();

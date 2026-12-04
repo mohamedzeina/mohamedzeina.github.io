@@ -904,10 +904,13 @@
   </footer>
 
   <!-- defer keeps their order (boot.js first: it sets up window.mzBoot for the others) -->
+  <!-- GoatCounter (privacy-friendly analytics). Sections are hash URLs, so count them as paths. -->
+  <script>window.goatcounter = { path: p => p + location.hash };</script>
+  <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=0cefc030" defer></script>
   <script src="js/boot.js?v=caf2b326" defer></script>
-  <script src="js/main.js?v=50c63110" defer></script>
-  <script src="js/cmd.js?v=4da9ef9c" defer></script>
+  <script src="js/main.js?v=0f0219cc" defer></script>
+  <script src="js/cmd.js?v=5fa1b01d" defer></script>
   <script src="js/live.js?v=b9d4e950" defer></script>
 </body>
 </html>

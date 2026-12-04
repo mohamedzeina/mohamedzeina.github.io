@@ -138,4 +138,22 @@ module.exports = {
     assert.ok(r.shown && r.w < 40, JSON.stringify(r));
     assert.equal(r.label, 'Sound');
   },
+
+  async 'analytics: section views, command names (never what was typed), secrets and outbound links'({ open, cmd, sleep, assert }) {
+    const page = await open('/');
+    const counted = () => page.evaluate(() => (window.__gc || []).map(o => (o.event ? 'event ' : 'view ') + o.path));
+    assert.equal(await page.evaluate(() => typeof window.goatcounter?.count), 'function', 'script loaded');
+    await page.keyboard.press('4'); await sleep(900);
+    await cmd(page, 'cat resume');
+    await cmd(page, 'my phone is 0555 123');
+    await page.keyboard.press('Escape'); await sleep(200);
+    await page.keyboard.type('matrix'); await sleep(400);
+    await page.evaluate(() => {
+      document.addEventListener('click', e => e.preventDefault()); // stay on the page
+      document.querySelector('#proj-1 .project-links a[href^="https://github.com"]').click();
+    });
+    const got = await counted();
+    assert.deepEqual(got, ['view /#projects', 'event cmd/cat', 'event cmd/unknown', 'event secret/matrix', 'event out/github.com']);
+    assert.ok(!JSON.stringify(got).includes('0555'), 'typed text is never sent');
+  },
 };

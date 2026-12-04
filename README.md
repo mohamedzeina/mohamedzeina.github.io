@@ -12,6 +12,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
   - the repo I pushed to most recently (GitHub API);
   - weekly npm downloads of my packages;
   - GitHub contributions in the last year.
+- **Analytics.** [GoatCounter](https://www.goatcounter.com) counts each section as a page view, plus a few events: terminal command names (never what was typed), secrets found, outbound links, resume and email clicks. It sets no cookies and collects no personal data, so there's no consent banner.
 - **Contact brief.** Chips for full-time, contract or collaboration fill in a ready-made email.
 - **404 page.** It works as a shell too: `cd projects` takes you back into the site.
 - **UI sounds.** Generated with Web Audio and on by default. The boot loader hums while you hold Space and whooshes open, and the terminal clicks as you type. The speaker button in the status bar, or `sound off` in the terminal, mutes them. Browsers stay silent until the visitor's first key press or tap.
@@ -69,4 +70,4 @@ This stamps each `<link>` and `<script>` in `index.html` with a hash of its file
 ## Notes
 
 - **Accessibility.** Everything works from the keyboard, panels move focus where it should go, and `prefers-reduced-motion` turns off the animations. Lighthouse gives the site 100 for accessibility, best practices and SEO, and 93 / 100 for performance on mobile / desktop.
-- **Third-party requests.** The only ones are the live-data calls to GitHub, npm and [github-contributions-api](https://github.com/grubersjoe/github-contributions-api). If any of them fails, the page keeps its fallback text.
+- **Third-party requests.** The only ones are GoatCounter and the live-data calls to GitHub, npm and [github-contributions-api](https://github.com/grubersjoe/github-contributions-api). If any of them fails, the page keeps its fallback text.

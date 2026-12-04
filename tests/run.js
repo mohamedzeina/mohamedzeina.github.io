@@ -91,6 +91,9 @@ async function main() {
               if (body && body.status) return req.respond({ status: body.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' });
               return req.respond({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
             }
+            // GoatCounter: a stand-in that records what would be counted in window.__gc
+            if (host === 'gc.zgo.at') return req.respond({ status: 200, contentType: 'text/javascript',
+              body: 'window.goatcounter = Object.assign(window.goatcounter || {}, { count: o => (window.__gc = window.__gc || []).push(o) });' });
             if (host.endsWith('127.0.0.1') || req.url().startsWith(base) || req.url().startsWith('data:')) return req.continue();
             return req.abort(); // nothing else leaves the machine
           });

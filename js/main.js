@@ -4,6 +4,24 @@
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ─── analytics (GoatCounter: no cookies, no personal data) ───
+   mzTrack('/#projects') counts a page view; mzTrack('cmd/cat', true) an
+   event. GoatCounter's script loads async at the end of <body> and skips
+   localhost; until it's there (or if a blocker stops it) this does nothing. */
+window.mzTrack = (path, event = false) => {
+  try { window.goatcounter?.count?.({ path, title: event ? path : document.title, event }); } catch {}
+};
+// outbound links, the resume and the contact brief, by where they go (never what was typed)
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (/resume\.pdf$/.test(href)) window.mzTrack('click/resume.pdf', true);
+  else if (a.id === 'brief-send') window.mzTrack('contact/brief-' + (document.querySelector('.brief-chip[aria-checked="true"]')?.dataset.kind || 'none'), true);
+  else if (href.startsWith('mailto:')) window.mzTrack('contact/mailto', true);
+  else if (/^https?:/.test(href) && !href.includes(location.host)) window.mzTrack('out/' + new URL(href).host.replace(/^www\./, ''), true);
+}, true);
+
 /* ─── typing animation ───────────────────────────── */
 const roles = [
   'full_stack.engineer',
@@ -163,6 +181,7 @@ document.querySelectorAll('.btn-copy').forEach(btn => {
   btn.addEventListener('click', async () => {
     const text = btn.dataset.copy;
     if (!text) return;
+    window.mzTrack('contact/copy-email', true);
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -388,6 +407,7 @@ function show(name, push = true, focus = false) {
   const from = order.indexOf(current);
   current = name;
   if (from >= 0) window.mzSound?.play('tick');
+  if (from >= 0) window.mzTrack(name === 'home' ? '/' : '/#' + name);
 
   const swap = () => panels.forEach(p => {
     const on = p.dataset.panel === name;
@@ -507,6 +527,7 @@ window.mzSecret = id => {
   try { localStorage.setItem('mz.secrets', JSON.stringify(found)); } catch {}
   paintSecrets();
   window.mzSound?.play('chime');
+  window.mzTrack('secret/' + id, true);
   const t = document.createElement('div');
   t.className = 'secret-toast';
   t.setAttribute('role', 'status');
