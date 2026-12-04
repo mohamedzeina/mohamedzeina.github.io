@@ -117,7 +117,14 @@
       log.appendChild(el);
       log.scrollTop = log.scrollHeight;
     }
-    function go(url, label) { say('→ ' + label, 'ok'); setTimeout(function () { location.href = url; }, 250); }
+    // Going back into the site skips its boot loader once (see the <head> script in index.html).
+    function skipBoot() { try { sessionStorage.setItem('mz.skipboot', '1'); } catch (e) {} }
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) { a.addEventListener('click', skipBoot); });
+    function go(url, label) {
+      say('→ ' + label, 'ok');
+      if (url.charAt(0) === '/') skipBoot();
+      setTimeout(function () { location.href = url; }, 250);
+    }
     function section(q) {
       q = (q || '').replace(/^[\/~]+|\/+$/g, '').toLowerCase();
       if (!q) return 'home';

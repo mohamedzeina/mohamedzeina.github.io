@@ -26,8 +26,11 @@
 
   <script>
     document.documentElement.classList.add('js');
-    // The boot loader runs on every load, except for reduced motion.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('booted');
+    // The boot loader runs on every load, except for reduced motion, and once right after the
+    // 404 page (it sets mz.skipboot), so a visitor who hit a dead end goes straight in.
+    var skipBoot = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { if (sessionStorage.getItem('mz.skipboot')) { sessionStorage.removeItem('mz.skipboot'); skipBoot = true; } } catch (e) {}
+    if (skipBoot) document.documentElement.classList.add('booted');
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
