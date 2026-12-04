@@ -478,6 +478,8 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   text-transform: uppercase;
 }
 .sys-grow { margin-left: auto; color: var(--accent); }
+.sys-item { white-space: nowrap; }
+#sys-push { min-width: 0; overflow: hidden; text-overflow: ellipsis; }  /* a long repo name shortens instead of pushing the bar */
 .sys-val { color: var(--text); font-weight: 500; }
 #sys-session { text-transform: none; }  /* keep the 0x lowercase */
 .sys-dot {
@@ -510,6 +512,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .sys-cmd:hover { color: var(--accent); border-color: var(--accent-soft); }
 .sys-cmd kbd { font: inherit; color: var(--accent2); }
+#snd-toggle[aria-pressed="true"] .snd-state { color: var(--accent2); }
 @media (hover: none) { .sys-cmd kbd { display: none; } }
 
 /* ═══════════════════════════════════════════════════
@@ -2263,6 +2266,9 @@ html:not(.js) .pager { visibility: hidden; }
 
 @media (max-width: 1180px) {
   .sys-hide-md { display: none; }
+}
+@media (max-width: 900px) {
+  .sys-hide-snd { display: none; }
 }
 
 @media (max-width: 768px) {

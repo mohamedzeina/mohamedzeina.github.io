@@ -110,6 +110,7 @@
     if (granted) {
       p = 1; render();
       el.classList.add('granted');
+      window.mzSound?.play('boot');
       const arrow = prompt.querySelector('.prompt-arrow');
       prompt.replaceChildren(arrow, ' ACCESS GRANTED');
     }

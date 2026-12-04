@@ -387,6 +387,7 @@ function show(name, push = true, focus = false) {
   if (name === current) return;
   const from = order.indexOf(current);
   current = name;
+  if (from >= 0) window.mzSound?.play('tick');
 
   const swap = () => panels.forEach(p => {
     const on = p.dataset.panel === name;
@@ -505,6 +506,7 @@ window.mzSecret = id => {
   found.push(id);
   try { localStorage.setItem('mz.secrets', JSON.stringify(found)); } catch {}
   paintSecrets();
+  window.mzSound?.play('chime');
   const t = document.createElement('div');
   t.className = 'secret-toast';
   t.setAttribute('role', 'status');

@@ -86,7 +86,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=f55b16ed" />
+  <link rel="stylesheet" href="css/style.css?v=71d22aa4" />
 </head>
 <body>
 
@@ -190,11 +190,11 @@
     <div class="sys-bar-inner">
       <span class="sys-item"><span class="sys-dot"></span>SYS.ONLINE</span>
       <span class="sys-item sys-hide-md">SESSION <span class="sys-val" id="sys-session">0x0000-0000</span></span>
-      <span class="sys-item sys-hide-sm">LOC <span class="sys-val">IST / 41.0°N</span></span>
       <span class="sys-item sys-hide-sm" id="sys-push">VER <span class="sys-val">v3.0</span></span>
       <span class="sys-item sys-grow" id="sys-time">--:--:--</span>
       <span class="sys-item sys-hide-md" title="Time since this page loaded">UP <span class="sys-val" id="sys-up">00:00:00</span></span>
       <button class="sys-item sys-cmd" id="cmd-open" type="button" title="Open the command terminal">&gt;_ CMD <kbd class="cmd-key">⌘K</kbd></button>
+      <button class="sys-item sys-cmd sys-hide-sm sys-hide-snd" id="snd-toggle" type="button" aria-pressed="false" title="UI sounds">SND <span class="snd-state">OFF</span></button>
       <span class="sys-item">STATUS <span class="sys-val sys-blink">OPEN_TO_WORK</span></span>
     </div>
   </div>
@@ -904,9 +904,10 @@
   </footer>
 
   <!-- defer keeps their order (boot.js first: it sets up window.mzBoot for the others) -->
-  <script src="js/boot.js?v=30e4aacc" defer></script>
-  <script src="js/main.js?v=9324fc42" defer></script>
-  <script src="js/cmd.js?v=fbad5bb5" defer></script>
+  <script src="js/sound.js?v=5010ab9f" defer></script>
+  <script src="js/boot.js?v=015c21b5" defer></script>
+  <script src="js/main.js?v=c1263d68" defer></script>
+  <script src="js/cmd.js?v=37a9a96c" defer></script>
   <script src="js/live.js?v=9dd909f8" defer></script>
 </body>
 </html>

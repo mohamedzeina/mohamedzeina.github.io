@@ -165,6 +165,16 @@
         line(`up ${window.mzUptime?.() ?? '00:00:00'},  1 user,  session ${window.mzSession ?? 'unknown'}`);
       },
     },
+    sound: {
+      args: '[on|off]',
+      desc: 'turn ui sounds on or off',
+      run([v]) {
+        if (!window.mzSound) return line('sound: not available', 'cmd-err');
+        if (v && v !== 'on' && v !== 'off') return line('sound: say on or off', 'cmd-err');
+        const on = window.mzSound.set(v ? v === 'on' : undefined);
+        line(`sound ${on ? 'on' : 'off'}`, 'cmd-ok');
+      },
+    },
     clear: { desc: 'clear the screen', run() { out.replaceChildren(); } },
     reboot: { desc: 'run the boot sequence again', run() { line('rebooting…', 'cmd-ok'); later(() => location.reload()); } },
     exit: { desc: 'close the terminal', run() { close(); } },
@@ -216,6 +226,7 @@
     const text = raw.trim();
     if (!text) return;
     line(text, 'cmd-echo');
+    window.mzSound?.play('key');
     history.unshift(text);
     const [name, ...args] = text.split(/\s+/);
     const cmd = commands[name.toLowerCase()];

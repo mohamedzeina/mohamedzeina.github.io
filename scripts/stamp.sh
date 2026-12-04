@@ -5,7 +5,7 @@
 #   sh scripts/stamp.sh
 set -e
 cd "$(dirname "$0")/.."
-for f in css/style.css js/boot.js js/main.js js/cmd.js js/live.js; do
+for f in css/style.css js/sound.js js/boot.js js/main.js js/cmd.js js/live.js; do
   [ -f "$f" ] || continue
   v=$(shasum "$f" | cut -c1-8)
   esc=$(printf '%s' "$f" | sed 's/\./\\./g')
