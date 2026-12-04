@@ -73,6 +73,28 @@
     </div>
   </div>
 
+  <!-- ═══════════════════════════ KEYBOARD SHORTCUTS (press ?) ═══════════════════════════ -->
+  <div class="cmd keys" id="keys" role="dialog" aria-modal="true" aria-labelledby="keys-title" hidden>
+    <div class="cmd-box keys-box" tabindex="-1">
+      <div class="code-head">
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+        <span class="code-file" id="keys-title">~/keybindings</span>
+        <button class="cmd-esc keys-close" type="button" aria-label="Close">esc</button>
+      </div>
+      <dl class="keys-list">
+        <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>jump to a section</dd></div>
+        <div><dt><kbd>0</kbd> <kbd>h</kbd></dt><dd>home</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>previous / next section</dd></div>
+        <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>move through jobs and projects</dd></div>
+        <div><dt><kbd class="cmd-key">⌘K</kbd> <kbd>/</kbd></dt><dd>open the terminal</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>this list</dd></div>
+        <div><dt><kbd>esc</kbd></dt><dd>close</dd></div>
+      </dl>
+    </div>
+  </div>
+
   <!-- ═══════════════════════════ CUSTOM CURSOR ═══════════════════════════ -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
@@ -772,7 +794,7 @@
         <button class="pager-btn" id="pager-prev" aria-label="Previous section"><i class="fas fa-arrow-left"></i></button>
         <span class="pager-pos" id="pager-pos" aria-live="polite">00 / 05</span>
         <button class="pager-btn" id="pager-next" aria-label="Next section"><i class="fas fa-arrow-right"></i></button>
-        <span class="pager-hint">use <kbd>←</kbd> <kbd>→</kbd></span>
+        <span class="pager-hint">use <kbd>←</kbd> <kbd>→</kbd> · <button class="keys-hint" id="keys-open" type="button" aria-label="Show keyboard shortcuts"><kbd>?</kbd> keys</button></span>
       </div>
       <span class="footer-status"><span class="sys-dot"></span>ONLINE</span>
     </div>

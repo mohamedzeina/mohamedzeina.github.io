@@ -376,11 +376,35 @@ document.addEventListener('click', e => {
 pagerPrev?.addEventListener('click', () => step(-1));
 pagerNext?.addEventListener('click', () => step(1));
 
+/* ─── keyboard shortcuts (? lists them) ───────────── */
+const keysDlg = document.getElementById('keys');
+const keysOpen = () => keysDlg && !keysDlg.hidden;
+let keysFocus = null;
+function toggleKeys(on = !keysOpen()) {
+  if (!keysDlg) return;
+  if (on) { keysFocus = document.activeElement; keysDlg.hidden = false; keysDlg.querySelector('.keys-box').focus(); }
+  else { keysDlg.hidden = true; if (keysFocus && document.contains(keysFocus)) keysFocus.focus({ preventScroll: true }); }
+}
+keysDlg?.addEventListener('mousedown', e => { if (e.target === keysDlg) toggleKeys(false); });
+keysDlg?.querySelector('.keys-close')?.addEventListener('click', () => toggleKeys(false));
+document.getElementById('keys-open')?.addEventListener('click', () => toggleKeys(true));
+
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (!document.documentElement.classList.contains('booted')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); step(1, true); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1, true); }
+  if (e.key === '?') { e.preventDefault(); toggleKeys(); return; }
+  if (e.key === 'Escape' && keysOpen()) { e.preventDefault(); toggleKeys(false); return; }
+  if (e.shiftKey) return;
+
+  // 0 / h: home, 1–5: sections in nav order; any of them also closes the overlay
+  const n = e.key === 'h' ? 0 : /^[0-9]$/.test(e.key) ? Number(e.key) : -1;
+  if (n >= 0 && n < order.length) {
+    e.preventDefault();
+    if (keysOpen()) toggleKeys(false);
+    show(order[n], true, true);
+  } else if (e.key === 'ArrowRight') { e.preventDefault(); if (keysOpen()) toggleKeys(false); step(1, true); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); if (keysOpen()) toggleKeys(false); step(-1, true); }
 });
 
 window.addEventListener('popstate', () => show(resolve(location.hash) || 'home', false));
