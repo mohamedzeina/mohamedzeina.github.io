@@ -568,6 +568,9 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .cmd-echo { color: var(--text); margin-top: 0.5rem; }
 .cmd-echo:first-child { margin-top: 0; }
 .cmd-dim { color: var(--text-muted); }
+.cmd-in { padding-left: 2ch; }
+.cmd-bul { padding-left: 4ch; text-indent: -2ch; }
+.cmd-gap { height: 0.8em; }
 .cmd-ok { color: var(--accent); }
 .cmd-err { color: #ff7b72; }
 .cmd-link a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

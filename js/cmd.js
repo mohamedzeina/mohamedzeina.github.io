@@ -83,6 +83,52 @@
   }
   const scrollDown = () => { out.scrollTop = out.scrollHeight; };
 
+  /* ─── resume.txt ───
+     A plain-text cut of resume.tex (update both together). */
+  // h: heading · t: title · m: meta line under a title · b: bullet · gap: blank line
+  const RESUME = [
+    ['h', 'MOHAMED ZEINA'],
+    ['m', 'software engineer · istanbul, tr · open to work'],
+    ['gap'],
+    ['h', 'EXPERIENCE'],
+    ['t', 'Embedded Systems & Full Stack Engineer (Contract)'],
+    ['m', 'Energco, ZAIM Teknopark · Aug 2025 – Apr 2026'],
+    ['b', 'sole developer of a multi-drone platform: 5 UAVs, 30 FPS video, live telemetry over WebSockets, failsafe handling'],
+    ['b', 'ground control station in React + FastAPI with a live map and remote GPS navigation'],
+    ['b', 'YOLOv8 tracking with PID-controlled flight; MAVLink and video on Raspberry Pi'],
+    ['t', 'Teaching Assistant, Introduction to Computing'],
+    ['m', 'Sabancı University · Sep 2021 – Jan 2024'],
+    ['b', 'tutored 50+ students a week in C++; wrote and graded 30+ assignments and exams'],
+    ['t', 'Full Stack Software Engineer Intern'],
+    ['m', 'Interact Technologies · Jul – Sep 2019'],
+    ['b', 'TCP/IP link at 99.9% delivery; GUI load time down 40%'],
+    ['gap'],
+    ['h', 'EDUCATION'],
+    ['t', 'M.Sc. Computer Science & Engineering, Sabancı University'],
+    ['m', 'Sep 2021 – Jan 2024 · GPA 3.91 / 4.0'],
+    ['t', 'B.Sc. Computer Science & Engineering, Sabancı University'],
+    ['m', 'Sep 2016 – Jun 2020 · GPA 3.73 / 4.0 · high honor'],
+    ['gap'],
+    ['h', 'PROJECTS'],
+    ['b', 'TicketHub: 9 event-driven microservices on Kubernetes, Stripe Connect payouts'],
+    ['b', 'iett-mcp: MCP server for live Istanbul bus data, on npm'],
+    ['b', 'Hearsay: Next.js + Postgres community app (live)'],
+    ['b', 'Dispatches: GraphQL + MongoDB + React (live)'],
+    ['b', 'JSNote: in-browser JavaScript notebook on esbuild-wasm, on npm'],
+    ['gap'],
+    ['h', 'SKILLS'],
+    ['m', 'TypeScript · Python · C++ · React · Next.js · Node · FastAPI · PostgreSQL · MongoDB · Redis · Docker · Kubernetes · AWS · GKE · MAVLink · OpenCV · YOLOv8 · Raspberry Pi'],
+    ['gap'],
+    ['m', 'CCNA in progress (expected Jan 2027) · Arabic (native), English (fluent)'],
+  ];
+  const RESUME_CLASS = { h: 'cmd-ok', t: '', m: 'cmd-dim cmd-in', b: 'cmd-dim cmd-bul', gap: 'cmd-gap' };
+  function catResume(pdf) {
+    if (pdf) return commands.resume.run();
+    RESUME.forEach(([kind, text = '']) => line(kind === 'b' ? '· ' + text : text, RESUME_CLASS[kind]));
+    linkLine('resume.pdf (full version)', 'resume.pdf');
+    return 'from-top'; // long output: show it from its first line
+  }
+
   /* ─── commands ─── */
   const goto = name => document.querySelector(`a[data-tab="${name}"]`)?.click();
   const later = fn => setTimeout(fn, 380); // let the reply show before the palette closes
@@ -148,6 +194,14 @@
     resume: {
       desc: 'open resume.pdf',
       run() { line('opening resume.pdf…', 'cmd-ok'); window.open('resume.pdf', '_blank', 'noopener'); },
+    },
+    cat: {
+      args: '<file>',
+      desc: 'print a file (try: cat resume)',
+      run([file = '']) {
+        if (/^res/.test(file)) return catResume(file.endsWith('.pdf'));
+        line(`cat: ${file || '(nothing)'}: no such file (try: cat resume)`, 'cmd-err');
+      },
     },
     email: {
       desc: 'copy the email address',
@@ -222,25 +276,28 @@
     },
   };
 
+  let lateScroll = 0;
   function run(raw) {
     const text = raw.trim();
     if (!text) return;
-    line(text, 'cmd-echo');
+    clearTimeout(lateScroll);
+    const echo = line(text, 'cmd-echo');
     window.mzSound?.play('key');
     history.unshift(text);
     const [name, ...args] = text.split(/\s+/);
     const cmd = commands[name.toLowerCase()];
-    if (cmd) cmd.run(args.map(a => a.toLowerCase()));
-    else line(`zsh: command not found: ${name}  (try: help)`, 'cmd-err');
+    const result = cmd ? cmd.run(args.map(a => a.toLowerCase())) : line(`zsh: command not found: ${name}  (try: help)`, 'cmd-err');
+    if (result === 'from-top') { out.scrollTop += echo.getBoundingClientRect().top - out.getBoundingClientRect().top - 12; return; }
     scrollDown();
     // async commands print a little later
-    setTimeout(scrollDown, 700);
+    lateScroll = setTimeout(scrollDown, 700);
   }
 
   /* ─── suggestions ─── */
   const suggestions = [
     // commands that run on their own (no args, or optional ones like ls [section])
     ...Object.entries(commands).filter(([, c]) => !c.hidden && (!c.args || c.args.startsWith('['))).map(([k, c]) => ({ text: k, desc: c.desc })),
+    { text: 'cat resume', desc: 'resume as text, right here' },
     ...sections.filter(s => entries.some(e => e.panel === s)).map(s => ({ text: `ls ${s}`, desc: `list ${s}` })),
     ...sections.map(s => ({ text: `cd ${s}`, desc: 'go to section' })),
     ...entries.map(e => ({ text: `open ${e.slug}`, desc: e.name })),
