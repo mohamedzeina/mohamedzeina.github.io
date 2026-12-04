@@ -17,8 +17,9 @@
       --accent: #64ffda; --accent2: #d4ff4d; --err: #ff7b72;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { height: 100%; }
     body {
+      min-height: 100%;
       display: flex; align-items: center; justify-content: center;
       padding: 1.5rem;
       background: var(--bg);
@@ -60,9 +61,17 @@
     a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
     li span { color: var(--dim); }
     .gap { margin-top: 1rem; }
-    .caret { color: var(--accent2); animation: blink 1s steps(2, end) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+    .prompt { display: flex; align-items: center; gap: 0.55em; cursor: text; }
+    .prompt input {
+      flex: 1; min-width: 0; background: none; border: 0; outline: none;
+      color: #fff; font: inherit; caret-color: var(--accent2);
+    }
+    .prompt input::placeholder { color: var(--dim); }
+    .log { max-height: 34vh; overflow-y: auto; }
+    .log:empty { display: none; }
+    .log p { white-space: pre-wrap; word-break: break-word; }
+    .log .echo { color: var(--text); margin-top: 0.5rem; }
+    .log .ok { color: var(--accent); }
     @media (max-width: 480px) { li { grid-template-columns: 1fr; gap: 0; margin-bottom: 0.3rem; } }
   </style>
 </head>
@@ -75,24 +84,95 @@
       <p class="err">zsh: no such file or directory: <span id="path2">/that-page</span></p>
       <p class="muted gap">This page doesn't exist, or it moved. Try one of these:</p>
       <ul>
-        <li><a href="/" id="home">cd ~</a><span>home, press enter</span></li>
+        <li><a href="/" id="home">cd ~</a><span>home</span></li>
         <li><a href="/#projects">cd projects</a><span>things I've built</span></li>
         <li><a href="/#experience">cd work</a><span>where I've worked</span></li>
         <li><a href="/resume.pdf">cat resume.pdf</a><span>the short version</span></li>
         <li><a href="/#contact">mail mohamed</a><span>tell me about the broken link</span></li>
       </ul>
-      <p class="gap"><span class="ps1"><b>visitor@mz</b>:<i>~</i>$</span> <span class="caret">_</span></p>
+      <div class="log gap" id="log" aria-live="polite"></div>
+      <label class="prompt gap">
+        <span class="ps1"><b>visitor@mz</b>:<i>~</i>$</span>
+        <input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="type a command, or enter for home" aria-label="Command" />
+      </label>
     </div>
   </main>
   <script>
-    // Show the path that was asked for, and let Enter go home.
+    // Show the path that was asked for.
     var p = decodeURIComponent(location.pathname + location.search);
     if (p.length > 60) p = p.slice(0, 57) + '…';
     document.getElementById('path').textContent = p;
     document.getElementById('path2').textContent = p;
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !(e.target instanceof HTMLAnchorElement)) location.href = '/';
+
+    // A tiny shell: a few commands, unique prefixes accepted ("cd pro" → projects).
+    var input = document.getElementById('cmd');
+    var log = document.getElementById('log');
+    var SECTIONS = { home: '/', about: '/#about', work: '/#experience', experience: '/#experience',
+                     education: '/#education', projects: '/#projects', contact: '/#contact' };
+    function say(text, cls) {
+      var el = document.createElement('p');
+      if (cls) el.className = cls;
+      el.textContent = text;
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+    }
+    function go(url, label) { say('→ ' + label, 'ok'); setTimeout(function () { location.href = url; }, 250); }
+    function section(q) {
+      q = (q || '').replace(/^[\/~]+|\/+$/g, '').toLowerCase();
+      if (!q) return 'home';
+      if (SECTIONS[q]) return q;
+      var hits = Object.keys(SECTIONS).filter(function (k) { return k.indexOf(q) === 0; });
+      return hits.length === 1 ? hits[0] : null;
+    }
+    var COMMANDS = {
+      help: function () {
+        say('cd <section>   go somewhere (try: ls)', 'muted');
+        say('ls             list sections', 'muted');
+        say('cat resume     open the resume', 'muted');
+        say('mail           email mohamed about the broken link', 'muted');
+        say('back           go back a page', 'muted');
+      },
+      ls: function () { say('about/  work/  education/  projects/  contact/', 'muted'); },
+      cd: function (arg) {
+        var s = section(arg);
+        if (!s) return say('cd: no such section: ' + arg + '  (try: ls)', 'err');
+        go(SECTIONS[s], s === 'home' ? '~' : '/' + s);
+      },
+      cat: function (arg) {
+        if (/^res/.test(arg || '')) return go('/resume.pdf', 'resume.pdf');
+        say('cat: ' + (arg || '') + ': no such file  (try: cat resume)', 'err');
+      },
+      open: function (arg) { COMMANDS.cd(arg); },
+      mail: function () {
+        go('mailto:mohamed.zeina.cv@gmail.com?subject=' + encodeURIComponent('Broken link: ' + p), 'mail client');
+      },
+      back: function () { say('→ back', 'ok'); setTimeout(function () { history.back(); }, 200); },
+      clear: function () { log.textContent = ''; },
+    };
+    COMMANDS.exit = COMMANDS.back;
+    function run(raw) {
+      var text = raw.trim();
+      if (!text) return go('/', '~');
+      say('$ ' + text, 'echo');
+      var parts = text.split(/\s+/), name = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
+      if (!COMMANDS[name]) {
+        var hits = Object.keys(COMMANDS).filter(function (k) { return k.indexOf(name) === 0; });
+        if (hits.length === 1) name = hits[0];
+        else if (section(name) && name.length > 1) return COMMANDS.cd(name); // "projects" alone works too
+      }
+      if (COMMANDS[name]) COMMANDS[name](arg);
+      else say('zsh: command not found: ' + parts[0] + '  (try: help)', 'err');
+    }
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); run(input.value); input.value = ''; }
     });
+    // Typing anywhere lands in the prompt.
+    document.addEventListener('keydown', function (e) {
+      if (e.target === input || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.length === 1 || e.key === 'Enter') input.focus();
+    });
+    input.focus({ preventScroll: true });
   </script>
 </body>
 </html>
