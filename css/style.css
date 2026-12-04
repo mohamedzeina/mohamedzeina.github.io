@@ -3,39 +3,36 @@
 ═══════════════════════════════════════════════════ */
 
 :root {
-  /* core palette: neutral near-black, no blue tint */
-  --bg:         #0b0d10;
-  --bg-deep:    #07080a;
-  --surface:    #111418;
-  --surface2:   #171a1f;
-  --border:     #1f2328;
-  --border-hot: #2e3339;
+  /* core palette */
+  --bg:         #07101e;
+  --bg-deep:    #050b16;
+  --surface:    #0d1929;
+  --surface2:   #142339;
+  --border:     #1f3050;
+  --border-hot: #2b426d;
 
-  /* text: one cool off-white and a grey ramp */
-  --text:       #e8ecef;
-  --text-muted: #8f9398;
-  --text-dim:   #5b5f64;
-  --white:      #f4f6f8;
+  /* text */
+  --text:       #e9eef8;
+  --text-muted: #7d8aa3;
+  --text-dim:   #5a6a85;
+  --white:      #ffffff;
 
-  /* accents: off-white is the primary (buttons, labels); lime is the one colour, used sparingly */
-  --accent:       #e8ecef;
-  --accent-dim:   rgba(232, 236, 239, 0.05);
-  --accent-soft:  rgba(232, 236, 239, 0.14);
-  --accent-glow:  rgba(232, 236, 239, 0.25);
-  --accent2:      #d4ff4d;
-  --accent2-dim:  rgba(212, 255, 77, 0.10);
+  /* accents */
+  --accent:       #64ffda;
+  --accent-dim:   rgba(100, 255, 218, 0.10);
+  --accent-soft:  rgba(100, 255, 218, 0.20);
+  --accent-glow:  rgba(100, 255, 218, 0.35);
+  --accent2:      #d4ff4d;     /* electric lime - secondary spark */
+  --accent2-dim:  rgba(212, 255, 77, 0.12);
 
-  /* skill tags: one quiet neutral for every group (the variables stay so groups can diverge later) */
-  --tag-ink:   #aeb2b6;
-  --tag-bg:    rgba(255, 255, 255, 0.025);
-  --tag-line:  rgba(255, 255, 255, 0.09);
-  --lang:     var(--tag-ink);  --lang-bg:     var(--tag-bg);
-  --front:    var(--tag-ink);  --front-bg:    var(--tag-bg);
-  --back:     var(--tag-ink);  --back-bg:     var(--tag-bg);
-  --db:       var(--tag-ink);  --db-bg:       var(--tag-bg);
-  --devops:   var(--tag-ink);  --devops-bg:   var(--tag-bg);
-  --embedded: var(--tag-ink);  --embedded-bg: var(--tag-bg);
-  --ml:       var(--tag-ink);  --ml-bg:       var(--tag-bg);
+  /* tag palette */
+  --lang:     #79c0ff;  --lang-bg:  rgba(121, 192, 255, 0.10);
+  --front:    #56d364;  --front-bg: rgba(86, 211, 100, 0.10);
+  --back:     #64ffda;  --back-bg:  rgba(100, 255, 218, 0.10);
+  --db:       #e3b341;  --db-bg:    rgba(227, 179, 65, 0.10);
+  --devops:   #ff7b72;  --devops-bg:rgba(255, 123, 114, 0.10);
+  --embedded: #ffa657;  --embedded-bg:rgba(255, 166, 87, 0.10);
+  --ml:       #d2a8ff;  --ml-bg:    rgba(210, 168, 255, 0.10);
 
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
   --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -83,7 +80,7 @@ img { max-width: 100%; display: block; }
 ═══════════════════════════════════════════════════ */
 .accent  { color: var(--accent); font-weight: 500; }
 .accent2 { color: var(--accent2); font-weight: 600; }
-.comment { color: var(--text-dim); font-family: var(--font-mono); font-size: 0.85em; }
+.comment { color: #6a9955; font-family: var(--font-mono); font-size: 0.85em; }
 .inline-code {
   font-family: var(--font-mono);
   color: var(--accent);
@@ -212,9 +209,9 @@ html.js .boot.open {          /* .open keeps it on screen while the shutters par
 }
 .boot-log { min-height: 10.5em; }
 .boot-line { white-space: pre-wrap; line-height: 1.5; padding-left: 9ch; text-indent: -9ch; animation: bootLine 0.12s steps(2, end); }
-.boot-ok { color: var(--accent2); }
+.boot-ok { color: var(--accent); }
 .boot-ts { color: var(--text-dim); }
-.boot-wait { color: var(--text-dim); }
+.boot-wait { color: var(--accent2); }
 @keyframes bootLine { from { opacity: 0; } to { opacity: 1; } }
 
 .boot-gate { margin-top: 1.6rem; animation: bootLine 0.2s ease; }
@@ -451,7 +448,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   flex-shrink: 0;
   height: var(--nav-height);
   z-index: 1000;
-  background: rgba(11, 13, 16, 0.92);
+  background: rgba(7, 16, 30, 0.92);
   border-bottom: 1px solid var(--border);
 }
 .nav-container {
@@ -603,13 +600,13 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .tag:hover { transform: translateY(-1px); }
 
-.tag-lang     { color: var(--lang);     background: var(--lang-bg);     border-color: var(--tag-line); }
-.tag-front    { color: var(--front);    background: var(--front-bg);    border-color: var(--tag-line); }
-.tag-back     { color: var(--back);     background: var(--back-bg);     border-color: var(--tag-line); }
-.tag-db       { color: var(--db);       background: var(--db-bg);       border-color: var(--tag-line); }
-.tag-devops   { color: var(--devops);   background: var(--devops-bg);   border-color: var(--tag-line); }
-.tag-embedded { color: var(--embedded); background: var(--embedded-bg); border-color: var(--tag-line); }
-.tag-ml       { color: var(--ml);       background: var(--ml-bg);       border-color: var(--tag-line); }
+.tag-lang     { color: var(--lang);     background: var(--lang-bg);     border-color: rgba(121,192,255,0.25); }
+.tag-front    { color: var(--front);    background: var(--front-bg);    border-color: rgba(86,211,100,0.25); }
+.tag-back     { color: var(--back);     background: var(--back-bg);     border-color: rgba(100,255,218,0.25); }
+.tag-db       { color: var(--db);       background: var(--db-bg);       border-color: rgba(227,179,65,0.25); }
+.tag-devops   { color: var(--devops);   background: var(--devops-bg);   border-color: rgba(255,123,114,0.25); }
+.tag-embedded { color: var(--embedded); background: var(--embedded-bg); border-color: rgba(255,166,87,0.25); }
+.tag-ml       { color: var(--ml);       background: var(--ml-bg);       border-color: rgba(210,168,255,0.25); }
 
 /* ═══════════════════════════════════════════════════
    SECTION HEADERS (brutalist)
@@ -666,8 +663,8 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(100,255,218,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,255,218,0.04) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%);
@@ -918,6 +915,9 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   border-radius: 50%;
   background: var(--border-hot);
 }
+.code-dot:nth-child(1) { background: #ff5e6c; }
+.code-dot:nth-child(2) { background: var(--db); }
+.code-dot:nth-child(3) { background: var(--front); }
 .code-file {
   color: var(--text-muted);
   font-size: 0.74rem;
@@ -941,13 +941,13 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   user-select: none;
   font-size: 0.72rem;
 }
-.c-key { color: var(--text-dim); }
-.c-var { color: var(--text); }
-.c-str { color: var(--tag-ink); }
-.c-num { color: var(--accent2); }
-.c-kw  { color: var(--accent2); }
-.c-pun { color: var(--text-dim); }
-.c-com { color: var(--text-dim); font-style: italic; }
+.c-key { color: #ff7b9c; }
+.c-var { color: var(--accent); }
+.c-str { color: var(--front); }
+.c-num { color: var(--db); }
+.c-kw  { color: var(--ml); }
+.c-pun { color: var(--text-muted); }
+.c-com { color: #6a9955; }
 
 /* ═══════════════════════════════════════════════════
    STATS STRIP
@@ -1140,7 +1140,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .exp-type-alt {
   color: var(--ml);
   background: var(--ml-bg);
-  border-color: var(--tag-line);
+  border-color: rgba(210, 168, 255, 0.3);
 }
 .exp-bullets {
   list-style: none;
