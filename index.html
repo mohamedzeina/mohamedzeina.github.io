@@ -89,6 +89,10 @@
 
     <!-- ═══════════════════════════ HOME ═══════════════════════════ -->
     <section id="home" class="panel panel-hero" data-panel="home" aria-label="Home">
+      <div class="swarm-layer" aria-hidden="true">
+        <canvas id="swarm" class="swarm"></canvas>
+        <span class="swarm-hud" id="swarm-hud"></span>
+      </div>
       <div class="hero-grid">
 
         <div class="hero-meta-left" aria-hidden="true">
@@ -745,6 +749,7 @@
   </footer>
 
   <script src="js/boot.js"></script>
+  <script src="js/swarm.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
