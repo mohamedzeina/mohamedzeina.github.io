@@ -56,10 +56,15 @@
       for (let s = 0; s < spins && !done; s++) { tag.textContent = `[  ${SPIN[s % 4]}   ]`; await sleep(75); }
       tag.className = 'boot-ok';
       tag.textContent = '[  OK  ]';
+      window.mzSound?.play('ok');
     } else {
       tag.className = 'boot-ts';
       tag.textContent = stamp();
-      for (let c = 1; c <= text.length && !done; c += 2) { body.textContent = text.slice(0, c); await sleep(16); }
+      for (let c = 1; c <= text.length && !done; c += 2) {
+        body.textContent = text.slice(0, c);
+        if (c % 6 === 1) window.mzSound?.play('log');
+        await sleep(16);
+      }
       body.textContent = text;
     }
   }
@@ -90,6 +95,7 @@
     p = Math.min(1, Math.max(0, p + (holding ? dt / FILL_MS : -dt / DRAIN_MS)));
     el.classList.toggle('holding', holding);
     render();
+    window.mzSound?.hum(p, holding);
     if (p >= 1) return boot();
     raf = requestAnimationFrame(loop);
   }
@@ -103,6 +109,7 @@
     if (done) return;
     done = true;
     cancelAnimationFrame(raf);
+    window.mzSound?.humStop();
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('keyup', onKeyUp, true);
 
@@ -116,8 +123,9 @@
     }
     const at = granted ? 420 : 0;
     const later = (ms, fn) => setTimeout(fn, at + ms);
-    later(0, () => el.classList.add('glitch'));
+    later(0, () => { el.classList.add('glitch'); window.mzSound?.play('glitch'); });
     later(200, () => el.classList.add('seam'));
+    later(420, () => window.mzSound?.play('open'));
     later(480, () => {
       el.classList.add('open');
       root.classList.add('booted', 'powering');

@@ -14,7 +14,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
   - GitHub contributions in the last year.
 - **Contact brief.** Chips for full-time, contract or collaboration fill in a ready-made email.
 - **404 page.** It works as a shell too: `cd projects` takes you back into the site.
-- **Optional UI sounds.** Generated with Web Audio and off by default. Turn them on with SND in the status bar.
+- **UI sounds.** Generated with Web Audio and on by default. The boot loader hums while you hold Space and whooshes open, and the terminal clicks as you type. The speaker button in the status bar, or `sound off` in the terminal, mutes them. Browsers stay silent until the visitor's first key press or tap.
 - There are also a few things left for you to find.
 
 ## Layout

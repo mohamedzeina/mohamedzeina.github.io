@@ -512,14 +512,15 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .sys-cmd:hover { color: var(--accent); border-color: var(--accent-soft); }
 .sys-cmd kbd { font: inherit; color: var(--accent2); }
-@media (min-width: 901px) { #snd-toggle { display: inline-flex; align-items: center; gap: 0.4em; } }
+#snd-toggle { display: inline-flex; align-items: center; gap: 0.4em; }
+@media (max-width: 900px) { #snd-toggle .snd-label { display: none; } #snd-toggle { padding: 0.1rem 0.35rem; } }  /* icon only */
 .snd-ico { width: 1.25em; height: 1.25em; flex-shrink: 0; }
 #snd-toggle .snd-waves { display: none; }
 #snd-toggle[aria-pressed="true"] .snd-waves { display: inline; }
 #snd-toggle[aria-pressed="true"] .snd-mute { display: none; }
 #snd-toggle[aria-pressed="true"] .snd-state,
 #snd-toggle[aria-pressed="true"] .snd-ico { color: var(--accent2); }
-@media (hover: none) { .sys-cmd kbd { display: none; } }
+@media (hover: none), (max-width: 480px) { .sys-cmd kbd { display: none; } }
 
 /* ═══════════════════════════════════════════════════
    COMMAND TERMINAL
@@ -2279,9 +2280,6 @@ html:not(.js) .pager { visibility: hidden; }
 @media (max-width: 360px) {
   .sys-lbl { display: none; }
   .sys-bar-inner { gap: 0.7rem !important; }
-}
-@media (max-width: 900px) {
-  .sys-hide-snd { display: none; }
 }
 
 @media (max-width: 768px) {

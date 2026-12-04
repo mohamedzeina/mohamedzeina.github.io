@@ -53,7 +53,7 @@ module.exports = {
   },
 
   async 'sound: silent while off; the toggle, typing and Enter make sound once on'({ open, sleep, assert }) {
-    const page = await open('/', { width: 1440 });
+    const page = await open('/', { width: 1440, storage: { 'mz.sound': 'off' } });
     await countTones(page);
     await page.keyboard.press('2'); await sleep(1000);
     await page.click('#cmd-open'); await sleep(250);
@@ -103,5 +103,39 @@ module.exports = {
     assert.deepEqual(stale, [], 'run: sh scripts/stamp.sh');
     const unversioned = [...html.matchAll(/(?:href|src)="((?:css|js)\/[^"?]+)"/g)].map(m => m[1]);
     assert.deepEqual(unversioned, [], 'links without ?v=');
+  },
+
+  async 'sound is on for a first visit; the boot hum, granted beep and opening whoosh play'({ open, sleep, assert }) {
+    const page = await open('/', { boot: true });
+    await page.evaluateOnNewDocument(() => {
+      window.__made = { osc: 0, noise: 0 };
+      const o = AudioContext.prototype.createOscillator, n = AudioContext.prototype.createBufferSource;
+      AudioContext.prototype.createOscillator = function () { window.__made.osc++; return o.call(this); };
+      AudioContext.prototype.createBufferSource = function () { window.__made.noise++; return n.call(this); };
+    });
+    await page.reload({ waitUntil: 'networkidle0' });
+    assert.deepEqual(await page.$eval('#snd-toggle', b => [b.getAttribute('aria-pressed'), b.textContent.trim()]), ['true', 'SOUND ON']);
+    await page.waitForSelector('.boot-gate:not([hidden])', { timeout: 15000 });
+    // (Before the first key press a real browser blocks audio; sound.js checks
+    // navigator.userActivation and stays quiet. Headless Chrome reports it as active.)
+    await sleep(300);
+    const made = () => page.evaluate(() => ({ ...window.__made }));
+    const start = await made();
+    await page.keyboard.down('Space');
+    await sleep(600);
+    { const m = await made(); assert.equal(m.osc - start.osc, 1, `one hum oscillator while holding: ${JSON.stringify([start, m])}`); }
+    await page.waitForSelector('.boot.granted', { timeout: 3000 });
+    await page.keyboard.up('Space');
+    await sleep(1200);
+    const after = await made();
+    assert.ok(after.osc - start.osc >= 1 + 2 + 1 + 2, `hum, granted beep, glitch and open tones: ${after.osc - start.osc}`);
+    assert.equal(after.noise - start.noise, 2, 'glitch crackle and opening whoosh');
+  },
+
+  async 'phones get the sound button as an icon'({ open, assert }) {
+    const page = await open('/', { width: 390, height: 844, mobile: true });
+    const r = await page.$eval('#snd-toggle', b => ({ shown: getComputedStyle(b).display !== 'none', w: b.getBoundingClientRect().width, label: b.getAttribute('aria-label') }));
+    assert.ok(r.shown && r.w < 40, JSON.stringify(r));
+    assert.equal(r.label, 'Sound');
   },
 };
