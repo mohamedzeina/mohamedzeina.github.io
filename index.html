@@ -106,6 +106,7 @@
     <div class="boot-shutter boot-shutter--bottom" aria-hidden="true"></div>
     <div class="boot-seam" aria-hidden="true"></div>
     <div class="boot-inner">
+      <p class="boot-brand" aria-hidden="true">[mz<span>/</span>]</p>
       <div class="boot-log" aria-hidden="true"></div>
       <div class="boot-gate" hidden>
         <p class="boot-prompt"><span class="prompt-arrow">&gt;</span> <span class="boot-key">HOLD <kbd>SPACE</kbd></span><span class="boot-touch">PRESS &amp; HOLD</span> TO BOOT<span class="boot-caret">_</span></p>
@@ -168,7 +169,7 @@
       <span class="sys-item sys-hide-sm">LOC <span class="sys-val">IST / 41.0°N</span></span>
       <span class="sys-item sys-hide-sm" id="sys-push">VER <span class="sys-val">v3.0</span></span>
       <span class="sys-item sys-grow" id="sys-time">--:--:--</span>
-      <button class="sys-item sys-cmd" id="cmd-open" type="button" aria-label="Open the command terminal">&gt;_ CMD <kbd class="cmd-key">⌘K</kbd></button>
+      <button class="sys-item sys-cmd" id="cmd-open" type="button" title="Open the command terminal">&gt;_ CMD <kbd class="cmd-key">⌘K</kbd></button>
       <span class="sys-item">STATUS <span class="sys-val sys-blink">OPEN_TO_WORK</span></span>
     </div>
   </div>
@@ -176,7 +177,7 @@
   <!-- ═══════════════════════════ NAVBAR / TABS ═══════════════════════════ -->
   <nav class="navbar" id="navbar" aria-label="Sections">
     <div class="nav-container">
-      <a href="#home" class="nav-logo" data-tab="home" aria-label="Home">
+      <a href="#home" class="nav-logo" data-tab="home" aria-label="mz, home">
         <span class="logo-brace">[</span>mz<span class="logo-slash">/</span><span class="logo-brace">]</span>
       </a>
       <ul class="nav-links" id="nav-links">
@@ -869,15 +870,16 @@
         <button class="pager-btn" id="pager-prev" aria-label="Previous section"><i class="fas fa-arrow-left"></i></button>
         <span class="pager-pos" id="pager-pos" aria-live="polite">00 / 05</span>
         <button class="pager-btn" id="pager-next" aria-label="Next section"><i class="fas fa-arrow-right"></i></button>
-        <span class="pager-hint">use <kbd>←</kbd> <kbd>→</kbd> · <button class="keys-hint" id="keys-open" type="button" aria-label="Show keyboard shortcuts"><kbd>?</kbd> keys</button></span>
+        <span class="pager-hint">use <kbd>←</kbd> <kbd>→</kbd> · <button class="keys-hint" id="keys-open" type="button" title="Show keyboard shortcuts"><kbd>?</kbd> keys</button></span>
       </div>
       <span class="footer-status"><span class="sys-dot"></span>ONLINE</span>
     </div>
   </footer>
 
-  <script src="js/boot.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/cmd.js"></script>
+  <!-- defer keeps their order (boot.js first: it sets up window.mzBoot for the others) -->
+  <script src="js/boot.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cmd.js" defer></script>
   <script src="js/live.js" defer></script>
 </body>
 </html>

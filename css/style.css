@@ -180,6 +180,17 @@ html.js .boot.open {          /* .open keeps it on screen while the shutters par
   transition: opacity 0.2s ease;
 }
 .boot-inner { width: min(640px, 100%); position: relative; z-index: 2; }
+/* painted with the first frame (the log types in over seconds), so the page has content right away */
+.boot-brand {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin-bottom: 1.4rem;
+}
+.boot-brand span { color: var(--accent2); }
 
 /* the screen itself: two halves that part on exit */
 .boot-shutter {
@@ -2067,7 +2078,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   align-items: center;
   gap: 1rem;
 }
-.footer-dim { color: var(--text-dim); }
+.footer-dim { color: var(--text-muted); }  /* --text-dim is below 4.5:1 on the footer */
 .footer-status {
   justify-self: end;
   display: inline-flex;
@@ -2091,7 +2102,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .pager-btn:hover:not(:disabled) { background: var(--accent); color: var(--bg-deep); border-color: var(--accent); }
 .pager-btn:disabled { opacity: 0.3; cursor: default; }
 .pager-pos { color: var(--text); font-weight: 600; min-width: 5.5em; text-align: center; }
-.pager-hint { color: var(--text-dim); margin-left: 0.4rem; }
+.pager-hint { color: var(--text-muted); margin-left: 0.4rem; }
 kbd {
   font-family: var(--font-mono);
   font-size: 0.65rem;
