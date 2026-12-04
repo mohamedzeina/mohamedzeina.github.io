@@ -1994,6 +1994,58 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .contact-cta { justify-content: flex-start; }
 .contact-socials { margin: 2rem 0 0; max-width: none; }
 
+/* ─── contact brief: pick a topic, add a line, and say_hello() writes the email ─── */
+.brief { margin: -0.5rem 0 1.5rem; }
+.brief-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+.brief-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.7rem; }
+.brief-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+.brief-chip:hover { color: var(--text); border-color: var(--border-hot); }
+.brief-chip[aria-checked="true"] {
+  color: var(--accent2);
+  border-color: rgba(212, 255, 77, 0.5);
+  background: var(--accent2-dim);
+}
+.brief-chip[aria-checked="true"]::before { content: '● '; }
+.brief-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  padding: 0.55rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition: border-color var(--transition-fast);
+}
+.brief-line:focus-within { border-color: var(--accent-soft); }
+.brief-line input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  caret-color: var(--accent2);
+}
+.brief-line input::placeholder { color: var(--text-dim); }
+@media (min-width: 901px) and (max-height: 760px) { .brief-label { display: none; } .brief { margin-bottom: 1.1rem; } }
+
 /* ─── footer / pager ─── */
 .footer {
   flex-shrink: 0;

@@ -166,6 +166,49 @@ document.querySelectorAll('.btn-copy').forEach(btn => {
 
 
 
+/* ─── contact brief: the chips and note write say_hello()'s email ─── */
+(() => {
+  const send = document.getElementById('brief-send');
+  const note = document.getElementById('brief-note');
+  const chips = [...document.querySelectorAll('.brief-chip')];
+  if (!send || !note || !chips.length) return;
+  const to = send.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+  const subjects = {
+    full_time: 'Full-time role',
+    contract: 'Contract work',
+    collab: 'Collaboration idea',
+    hi: 'Hi Mohamed',
+  };
+  let kind = null;
+
+  function update() {
+    const line = note.value.trim().replace(/\s+/g, ' ');
+    const short = line.length > 60 ? line.slice(0, 57) + '…' : line;
+    let subject = kind ? subjects[kind] : 'Hello from your portfolio';
+    if (short && kind !== 'hi') subject += `: ${short}`;
+    // greeting, the note (or a blank line to write in), then where it came from
+    const body = ['Hi Mohamed,', '', line, '', '', '(sent from mohamedzeina.github.io)'].join('\n');
+    send.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    kind = kind === chip.dataset.kind ? null : chip.dataset.kind; // click again to clear
+    chips.forEach(c => c.setAttribute('aria-checked', String(c.dataset.kind === kind)));
+    update();
+    note.focus();
+  }));
+  // ←/→ move between chips (they're a radio group); the page's own ←/→ paging skips buttons here
+  chips.forEach((chip, i) => chip.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); e.stopPropagation();
+    chips[(i + (e.key === 'ArrowRight' ? 1 : -1) + chips.length) % chips.length].focus();
+  }));
+  note.addEventListener('input', update);
+  note.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); send.click(); } });
+  update();
+})();
+
+
 /* ─── list / detail switchers (experience, projects) ─ */
 document.querySelectorAll('.md').forEach(md => {
   const items = [...md.querySelectorAll('.md-item')];

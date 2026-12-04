@@ -752,8 +752,21 @@
               Currently open to new opportunities &mdash; full-stack, embedded systems, or anywhere they intersect.
               Whether you have a role in mind, a question, or just want to say hi &mdash; my inbox is open.
             </p>
+            <div class="brief" id="brief">
+              <p class="brief-label" id="brief-label">// what's this about?</p>
+              <div class="brief-chips" role="radiogroup" aria-labelledby="brief-label">
+                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="full_time">full_time</button>
+                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="contract">contract</button>
+                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="collab">collab</button>
+                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="hi">just_saying_hi</button>
+              </div>
+              <label class="brief-line">
+                <span class="prompt-arrow" aria-hidden="true">&gt;</span>
+                <input type="text" id="brief-note" maxlength="160" autocomplete="off" placeholder="one line about the role or idea (optional)" aria-label="A line about the role or idea (optional)" />
+              </label>
+            </div>
             <div class="contact-cta">
-              <a href="mailto:mohamed.zeina.cv@gmail.com" class="btn btn-primary">
+              <a href="mailto:mohamed.zeina.cv@gmail.com" class="btn btn-primary" id="brief-send">
                 <span>say_hello()</span>
                 <i class="fas fa-paper-plane"></i>
               </a>
