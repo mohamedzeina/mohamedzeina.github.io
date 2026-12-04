@@ -2276,6 +2276,10 @@ html:not(.js) .pager { visibility: hidden; }
 @media (max-width: 1180px) {
   .sys-hide-md { display: none; }
 }
+@media (max-width: 360px) {
+  .sys-lbl { display: none; }
+  .sys-bar-inner { gap: 0.7rem !important; }
+}
 @media (max-width: 900px) {
   .sys-hide-snd { display: none; }
 }
