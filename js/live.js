@@ -10,7 +10,7 @@
      calendar; GitHub's own API needs a token for it).
    Results are cached in localStorage for 15 minutes (GitHub allows 60
    unauthenticated requests an hour per visitor). If a request fails,
-   the static text stays.
+   the last good value stays, or the static text if there never was one.
 ═══════════════════════════════════════════════════ */
 
 (() => {
@@ -31,9 +31,10 @@
   }
 
   async function load() {
+    let old = null;
     try {
-      const c = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (c && Date.now() - c.t < TTL) return c;
+      old = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (old && Date.now() - old.t < TTL) return old;
     } catch {}
     const [repos, dl, contrib] = await Promise.allSettled([
       fetchJSON(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=5`),
@@ -52,6 +53,8 @@
       const n = contrib.value.total?.lastYear;
       if (n > 0) data.contrib = n;
     }
+    // A failed request (GitHub's 60-an-hour limit, say) keeps the last good value.
+    for (const k of ['push', 'dl', 'contrib']) if (data[k] === undefined && old?.[k] !== undefined) data[k] = old[k];
     if (data.push || data.dl || data.contrib) try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
     return data;
   }
