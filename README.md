@@ -1,0 +1,61 @@
+# mohamedzeina.github.io
+
+My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. The site is built to look like a terminal you boot up and then drive. It's hand-written HTML, CSS and JavaScript, with no framework and no build step, and it's served by GitHub Pages.
+
+## What's in it
+
+- **Boot loader.** A short boot log, then you hold <kbd>Space</kbd> (or press and hold on a phone) to open the site. Reduced-motion users skip it.
+- **Sections as panels.** About, work, education, projects and contact are tabs inside one page, and the address bar follows them (`/#projects`). Switching between them animates with the View Transitions API.
+- **Terminal.** <kbd>⌘K</kbd>, <kbd>Ctrl K</kbd> or <kbd>/</kbd> opens a small shell with suggestions as you type, <kbd>Tab</kbd> completion and command history. It has `help`, `ls`, `cd`, `open`, `cat resume`, `email` and more.
+- **Keyboard shortcuts.** <kbd>1</kbd>–<kbd>5</kbd> jump to a section, <kbd>←</kbd> <kbd>→</kbd> page between sections, <kbd>↑</kbd> <kbd>↓</kbd> move through lists, and <kbd>?</kbd> shows the full list.
+- **Live data.** All of it is fetched in the visitor's browser and cached for 15 minutes:
+  - the repo I pushed to most recently (GitHub API);
+  - weekly npm downloads of my packages;
+  - GitHub contributions in the last year.
+- **Contact brief.** Chips for full-time, contract or collaboration fill in a ready-made email.
+- **404 page.** It works as a shell too: `cd projects` takes you back into the site.
+- **Optional UI sounds.** Generated with Web Audio and off by default. Turn them on with SND in the status bar.
+- There are also a few things left for you to find.
+
+## Layout
+
+```
+index.html        the whole site: panels, dialogs, an inline SVG icon sprite
+404.html          stand-alone terminal 404 (GitHub Pages serves it for any missing path)
+css/style.css     all styles
+js/sound.js       UI sounds
+js/boot.js        boot loader; window.mzBoot resolves when the site is up
+js/main.js        panels, shortcuts, status bar, contact brief
+js/cmd.js         the terminal
+js/live.js        GitHub and npm data
+fonts/            JetBrains Mono and Space Grotesk, served from the site, latin and latin-ext subsets
+img/previews/     project screenshots
+scripts/stamp.sh  adds a file hash to each CSS/JS link
+resume.tex / .pdf the resume, and its LaTeX source
+```
+
+## Running it locally
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+Opening `index.html` straight from disk mostly works. Browsers block fonts loaded over `file://`, though, so use a local server.
+
+## Deploying
+
+Push to `main`, and GitHub Pages publishes the site within a minute or so.
+
+Pages tells browsers they can keep files for 10 minutes. Before you commit a change to the CSS or JS, run:
+
+```sh
+sh scripts/stamp.sh
+```
+
+This stamps each `<link>` and `<script>` in `index.html` with a hash of its file (`style.css?v=1a2b3c4d`), so visitors get the new version on their next reload. The hash only changes when the file does.
+
+## Notes
+
+- **Accessibility.** Everything works from the keyboard, panels move focus where it should go, and `prefers-reduced-motion` turns off the animations. Lighthouse gives the site 100 for accessibility, best practices and SEO, and 93 / 100 for performance on mobile / desktop.
+- **Third-party requests.** The only ones are the live-data calls to GitHub, npm and [github-contributions-api](https://github.com/grubersjoe/github-contributions-api). If any of them fails, the page keeps its fallback text.
