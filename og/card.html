@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Source of og-image.png (1200×630). Re-render with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+       --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og-image.png og/card.html
+     Social sites cache the image for days: give a new card a new file name. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #07101e;
+    color: #e9eef8;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(100,255,218,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(100,255,218,0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 80% at 30% 45%, #000 25%, transparent 80%);
+  }
+  canvas { position: absolute; inset: 0; }
+  .bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 44px;
+    background: #050b16; border-bottom: 1px solid #1f3050;
+    display: flex; align-items: center; gap: 34px; padding: 0 64px;
+    font-size: 15px; letter-spacing: 0.1em; color: #7d8aa3;
+  }
+  .bar b { color: #e9eef8; font-weight: 500; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #d4ff4d; box-shadow: 0 0 10px #d4ff4d; display: inline-block; margin-right: 10px; vertical-align: 1px; }
+  .bar .end { margin-left: auto; color: #d4ff4d; }
+  .main { position: absolute; left: 64px; top: 112px; }
+  .prompt { font-size: 22px; color: #7d8aa3; margin-bottom: 26px; }
+  .prompt .arr { color: #d4ff4d; font-weight: 700; margin-right: 10px; }
+  .prompt .ok { color: #64ffda; background: rgba(100,255,218,0.1); border: 1px solid rgba(100,255,218,0.25); padding: 2px 10px; font-size: 17px; font-weight: 700; margin-left: 14px; }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 150px; line-height: 0.9; letter-spacing: -0.045em; color: #fff;
+  }
+  h1 span { color: #d4ff4d; }
+  .sub { margin-top: 30px; font-size: 30px; font-weight: 500; }
+  .sub i { font-style: normal; color: #d4ff4d; font-weight: 700; margin: 0 12px; }
+  .sub em { font-style: normal; color: #5a6a85; margin: 0 14px; }
+  .foot {
+    position: absolute; left: 64px; right: 64px; bottom: 42px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #7d8aa3; letter-spacing: 0.05em;
+  }
+  .foot .url { color: #64ffda; }
+  .foot .stack b { color: #e9eef8; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <canvas id="swarm" width="1200" height="630"></canvas>
+  <div class="bar">
+    <span><span class="dot"></span>SYS.ONLINE</span>
+    <span>LOC <b>IST / 41.0°N</b></span>
+    <span>VER <b>v3.0</b></span>
+    <span class="end">STATUS OPEN_TO_WORK</span>
+  </div>
+  <div class="main">
+    <p class="prompt"><span class="arr">&gt;</span>sys.boot --user=mohamed<span class="ok">[OK]</span></p>
+    <h1>MOHAMED<br>ZEINA<span>.</span></h1>
+    <p class="sub"><i>{</i>full_stack.engineer<em>/</em>embedded.developer<i>}</i></p>
+  </div>
+  <div class="foot">
+    <span class="url">mohamedzeina.github.io</span>
+    <span class="stack"><b>TypeScript</b> · Node · Python · Kubernetes · MAVLink</span>
+  </div>
+<script>
+  // A still frame of a drone formation on the right, with flight trails.
+  const c = document.getElementById('swarm').getContext('2d');
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const cx = 930, cy = 330;
+  for (let i = 0; i < 46; i++) {
+    const a = rnd() * Math.PI * 2, r = 40 + rnd() * 190;
+    const x = cx + Math.cos(a) * r * 1.15, y = cy + Math.sin(a) * r * 0.85;
+    const h = a + Math.PI / 2 + (rnd() - 0.5) * 0.5;
+    const len = 18 + rnd() * 36;
+    const g = c.createLinearGradient(x, y, x - Math.cos(h) * len, y - Math.sin(h) * len);
+    g.addColorStop(0, 'rgba(100,255,218,0.55)');
+    g.addColorStop(1, 'rgba(100,255,218,0)');
+    c.strokeStyle = g; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(h) * len, y - Math.sin(h) * len); c.stroke();
+    const lead = i % 9 === 0;
+    c.fillStyle = lead ? '#d4ff4d' : '#64ffda';
+    c.shadowColor = c.fillStyle; c.shadowBlur = lead ? 12 : 6;
+    c.beginPath(); c.arc(x, y, lead ? 3.4 : 2.2, 0, Math.PI * 2); c.fill();
+    c.shadowBlur = 0;
+  }
+</script>
+</body>
+</html>
