@@ -82,7 +82,7 @@
     <div class="sys-bar-inner">
       <span class="sys-item"><span class="sys-dot"></span>SYS.ONLINE</span>
       <span class="sys-item sys-hide-sm">LOC <span class="sys-val">IST / 41.0°N</span></span>
-      <span class="sys-item sys-hide-sm">VER <span class="sys-val">v3.0</span></span>
+      <span class="sys-item sys-hide-sm" id="sys-push">VER <span class="sys-val">v3.0</span></span>
       <span class="sys-item sys-grow" id="sys-time">--:--:--</span>
       <button class="sys-item sys-cmd" id="cmd-open" type="button" aria-label="Open the command terminal">&gt;_ CMD <kbd class="cmd-key">⌘K</kbd></button>
       <span class="sys-item">STATUS <span class="sys-val sys-blink">OPEN_TO_WORK</span></span>
@@ -214,6 +214,7 @@
             <div class="stat-cell">
               <div class="stat-num" data-count="2">2</div>
               <div class="stat-lbl">NPM PACKAGES</div>
+              <div class="stat-sub" id="npm-dl" hidden></div>
             </div>
           </div>
         </div>
@@ -780,5 +781,6 @@
   <script src="js/boot.js"></script>
   <script src="js/main.js"></script>
   <script src="js/cmd.js"></script>
+  <script src="js/live.js" defer></script>
 </body>
 </html>

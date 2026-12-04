@@ -1109,6 +1109,16 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   color: var(--text-muted);
   letter-spacing: 0.14em;
 }
+.stat-sub {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--accent2);
+}
+.stat-sub[hidden] { display: none; }
+.sys-link { color: var(--text); transition: color var(--transition-fast); }
+.sys-link:hover { color: var(--accent); }
 
 /* ═══════════════════════════════════════════════════
    ABOUT
