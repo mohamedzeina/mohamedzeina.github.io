@@ -1,0 +1,12 @@
+{
+  "name": "mohamedzeina.github.io",
+  "private": true,
+  "description": "Browser tests for the portfolio. The site itself has no build step.",
+  "scripts": {
+    "test": "node tests/run.js",
+    "stamp": "sh scripts/stamp.sh"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^22.15.0"
+  }
+}

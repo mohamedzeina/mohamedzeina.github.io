@@ -1,0 +1,79 @@
+// Boot loader, sections and keyboard shortcuts.
+
+const booted = page => page.evaluate(() => document.documentElement.classList.contains('booted') && !document.getElementById('boot'));
+
+module.exports = {
+  async 'boot: holding Space fills the bar smoothly and opens the site'({ open, sleep, assert }) {
+    const page = await open('/', { boot: true });
+    await page.waitForSelector('.boot-gate:not([hidden])', { timeout: 15000 });
+    await page.keyboard.down('Space');
+    await sleep(500);
+    const ps = await page.evaluate(() => new Promise(r => {
+      const out = [];
+      (function f() { out.push(+getComputedStyle(document.querySelector('.boot-track')).getPropertyValue('--p')); out.length < 8 ? requestAnimationFrame(f) : r(out); })();
+    }));
+    assert.ok(ps.every((p, i) => i === 0 || p >= ps[i - 1]), `bar only moves forward: ${ps}`);
+    assert.ok(ps[7] > ps[0], 'bar moves frame to frame');
+    await page.waitForSelector('.boot.granted', { timeout: 3000 });
+    await page.keyboard.up('Space');
+    await sleep(2500);
+    assert.ok(await booted(page), 'site is up and the loader is gone');
+  },
+
+  async 'boot: Enter skips it; reduced motion never shows it'({ open, sleep, assert }) {
+    let page = await open('/', { boot: true });
+    await sleep(800);
+    await page.keyboard.press('Enter');
+    await sleep(2000);
+    assert.ok(await booted(page), 'Enter skips');
+    page = await open('/', { boot: true, reducedMotion: true });
+    assert.ok(await booted(page), 'reduced motion skips');
+  },
+
+  async 'keys pressed during boot do not switch sections'({ open, sleep, state, assert }) {
+    const page = await open('/', { boot: true });
+    await sleep(400);
+    await page.keyboard.press('3');
+    await sleep(300);
+    assert.equal((await state(page)).hash, '#home');
+  },
+
+  async 'number keys, h, ←/→ and the ? overlay'({ open, sleep, state, assert }) {
+    const page = await open('/');
+    const focus = () => page.evaluate(() => document.activeElement.dataset?.panel || document.activeElement.id);
+    await page.keyboard.press('4'); await sleep(900);
+    assert.equal((await state(page)).hash, '#projects');
+    assert.equal(await focus(), 'projects', 'focus moves to the panel');
+    await page.keyboard.press('h'); await sleep(900);
+    assert.equal((await state(page)).hash, '#home');
+    await page.keyboard.press('ArrowRight'); await sleep(900);
+    assert.equal((await state(page)).hash, '#about');
+    await page.keyboard.press('ArrowLeft'); await sleep(900);
+    assert.equal((await state(page)).hash, '#home');
+    await page.keyboard.press('?'); await sleep(300);
+    assert.ok((await state(page)).keysOpen);
+    await page.keyboard.press('2'); await sleep(900);
+    const s = await state(page);
+    assert.equal(s.hash, '#experience', 'a number key works from the overlay');
+    assert.ok(!s.keysOpen, 'and closes it');
+  },
+
+  async '↑/↓ move through the project list without switching sections'({ open, sleep, state, assert }) {
+    const page = await open('/#projects');
+    const items = await page.$$eval('[data-panel=projects] .md-item', els => els.map(e => e.id));
+    await page.focus('#' + items[0]);
+    await page.keyboard.press('ArrowDown'); await sleep(300);
+    const sel = await page.$eval('[data-panel=projects] .md-item[aria-selected=true]', e => e.id);
+    assert.equal(sel, items[1]);
+    assert.equal((await state(page)).hash, '#projects');
+  },
+
+  async 'every section opens from its URL'({ open, assert }) {
+    for (const name of ['home', 'about', 'experience', 'education', 'projects', 'contact']) {
+      const page = await open('/#' + name, { reducedMotion: true });
+      const shown = await page.$$eval('.panel[data-panel]', ps => ps.filter(p => !p.hidden).map(p => p.dataset.panel));
+      assert.deepEqual(shown, [name]);
+      await page.close();
+    }
+  },
+};

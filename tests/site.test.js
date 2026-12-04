@@ -1,0 +1,107 @@
+// Status bar, live data, sound, fonts and layout at different widths.
+
+const countTones = page => page.evaluate(() => {
+  window.__tones = 0;
+  const make = AudioContext.prototype.createOscillator;
+  AudioContext.prototype.createOscillator = function () { window.__tones++; return make.call(this); };
+});
+const tones = page => page.evaluate(() => window.__tones);
+
+module.exports = {
+  async 'live data: last push, npm downloads and contributions render'({ open, sleep, assert }) {
+    const page = await open('/');
+    await sleep(500);
+    const [push, dl, gh] = await page.evaluate(() => ['sys-push', 'npm-dl', 'gh-contrib'].map(id => document.getElementById(id).textContent));
+    assert.equal(push, 'PUSH iett-mcp · 3h ago', 'skips the site repo itself');
+    assert.equal(dl, '1.4K DL / WK');
+    assert.equal(gh, '1.8K CONTRIB / YR');
+  },
+
+  async 'live data: a failed request keeps the last good value'({ open, sleep, assert }) {
+    const stale = { t: Date.now() - 3600e3, push: { repo: 'jsnote', url: 'https://github.com/mohamedzeina/jsnote', at: new Date(Date.now() - 7200e3).toISOString() }, dl: 900, contrib: 1500 };
+    const page = await open('/', { storage: { 'mz.live.v2': JSON.stringify(stale) }, api: { 'api.github.com': () => ({ status: 403 }) } });
+    await sleep(500);
+    const [push, dl] = await page.evaluate(() => ['sys-push', 'npm-dl'].map(id => document.getElementById(id).textContent));
+    assert.equal(push, 'PUSH jsnote · 2h ago', 'old push kept');
+    assert.equal(dl, '1.4K DL / WK', 'npm still refreshed');
+  },
+
+  async 'status bar never overflows, even with a long repo name'({ open, sleep, assert }) {
+    const page = await open('/');
+    await page.evaluate(() => { document.getElementById('sys-push').innerHTML = 'PUSH <a class="sys-val sys-link">supermarket-compare · 59m ago</a>'; });
+    const bad = [];
+    for (const w of [1600, 1440, 1280, 1181, 1180, 1024, 901, 900, 800, 769, 768, 600, 390, 320]) {
+      await page.setViewport({ width: w, height: 800 });
+      await sleep(80);
+      const r = await page.evaluate(() => {
+        const bar = document.querySelector('.sys-bar-inner');
+        return { over: bar.scrollWidth > bar.clientWidth, tall: bar.getBoundingClientRect().height > 30 };
+      });
+      if (r.over || r.tall) bad.push(`${w}px: ${JSON.stringify(r)}`);
+    }
+    assert.deepEqual(bad, []);
+  },
+
+  async 'session id survives a reload; uptime counts'({ open, sleep, assert }) {
+    const page = await open('/');
+    const id = await page.$eval('#sys-session', e => e.textContent);
+    assert.match(id, /^0x[0-9A-F]{4}-[0-9A-F]{4}$/);
+    await sleep(1200);
+    assert.notEqual(await page.$eval('#sys-up', e => e.textContent), '00:00:00');
+    await page.reload({ waitUntil: 'networkidle0' });
+    assert.equal(await page.$eval('#sys-session', e => e.textContent), id);
+  },
+
+  async 'sound: silent while off; the toggle, typing and Enter make sound once on'({ open, sleep, assert }) {
+    const page = await open('/', { width: 1440 });
+    await countTones(page);
+    await page.keyboard.press('2'); await sleep(1000);
+    await page.click('#cmd-open'); await sleep(250);
+    await page.keyboard.type('help');
+    assert.equal(await tones(page), 0, 'nothing while off');
+    await page.keyboard.press('Escape'); await sleep(200);
+
+    await page.click('#snd-toggle'); await sleep(200);
+    assert.deepEqual(await page.$eval('#snd-toggle', b => [b.getAttribute('aria-pressed'), b.textContent.trim()]), ['true', 'SOUND ON']);
+    assert.equal(await page.evaluate(() => localStorage.getItem('mz.sound')), 'on');
+    const base = await tones(page);
+    assert.ok(base > 0, 'turning it on plays a beep');
+
+    await page.click('#cmd-open'); await sleep(250);
+    await page.keyboard.type('helo');
+    assert.equal(await tones(page) - base, 4, 'one click per key');
+    await page.keyboard.press('Shift'); await page.keyboard.press('ArrowDown');
+    assert.equal(await tones(page) - base, 4, 'modifier and arrow keys stay silent');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Enter'); await sleep(100);
+    assert.equal(await tones(page) - base, 7, 'backspace one, Enter two');
+
+    const r = await page.evaluate(() => [...document.querySelectorAll('.cmd-echo')].pop().textContent);
+    assert.equal(r, 'help');
+  },
+
+  async 'fonts come from the site, in every subset used'({ open, sleep, assert }) {
+    const page = await open('/');
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
+    assert.ok(loaded.filter(f => f === 'JetBrains Mono').length >= 1);
+    assert.ok(loaded.filter(f => f === 'Space Grotesk').length >= 1);
+    assert.ok(await page.evaluate(() => document.fonts.check('700 20px "Space Grotesk"', 'İETT Sabancı')), 'Turkish letters covered');
+    const foreign = await page.evaluate(() => performance.getEntriesByType('resource').map(r => r.name).filter(n => /font|woff/.test(n) && !n.startsWith(location.origin)));
+    assert.deepEqual(foreign, [], 'no third-party font requests');
+  },
+
+  async 'CSS and JS links carry an up-to-date content hash'({ assert }) {
+    const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+    const root = path.resolve(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const stale = [];
+    for (const [, file, v] of html.matchAll(/"((?:css|js)\/[\w-]+\.(?:css|js))\?v=([0-9a-f]+)"/g)) {
+      const hash = crypto.createHash('sha1').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 8);
+      if (hash !== v) stale.push(file);
+    }
+    assert.deepEqual(stale, [], 'run: sh scripts/stamp.sh');
+    const unversioned = [...html.matchAll(/(?:href|src)="((?:css|js)\/[^"?]+)"/g)].map(m => m[1]);
+    assert.deepEqual(unversioned, [], 'links without ?v=');
+  },
+};
