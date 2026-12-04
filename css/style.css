@@ -149,6 +149,86 @@ body.cursor-hover .cursor-ring {
 }
 
 /* ═══════════════════════════════════════════════════
+   BOOT LOADER
+═══════════════════════════════════════════════════ */
+.boot { display: none; }
+html.js:not(.booted) .boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;            /* under the custom cursor */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: var(--bg-deep);
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+  color: var(--text-muted);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  outline: none;
+}
+.boot::before {             /* faint scan lines */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.boot-inner { width: min(640px, 100%); }
+.boot-log { min-height: 10.5em; }
+.boot-line { white-space: pre-wrap; line-height: 1.5; padding-left: 9ch; text-indent: -9ch; animation: bootLine 0.12s steps(2, end); }
+.boot-ok { color: var(--accent); }
+.boot-ts { color: var(--text-dim); }
+@keyframes bootLine { from { opacity: 0; } to { opacity: 1; } }
+
+.boot-gate { margin-top: 1.6rem; animation: bootLine 0.2s ease; }
+.boot-gate[hidden] { display: none; }
+.boot-prompt { color: var(--text); letter-spacing: 0.08em; }
+.boot-prompt kbd, .boot-skip kbd {
+  font: inherit;
+  color: var(--accent2);
+  border: 1px solid rgba(212, 255, 77, 0.35);
+  padding: 0 0.4em;
+}
+.boot-touch { display: none; }
+@media (hover: none) { .boot-key { display: none; } .boot-touch { display: inline; } }
+.boot-caret { color: var(--accent); animation: blink 1s steps(2, end) infinite; }
+.boot-bar { margin-top: 0.6rem; color: var(--text-dim); white-space: pre; letter-spacing: 0.02em; }
+.boot-meter { color: var(--accent); transition: text-shadow 0.2s ease; }
+.boot.holding .boot-meter { text-shadow: 0 0 8px var(--accent-glow); }
+.boot-pct { color: var(--text); }
+.boot-skip {
+  margin-top: 1.4rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.8em;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.boot-skip:hover { color: var(--text); }
+
+/* exit: a flash, then the screen wipes upward */
+.boot.leaving { animation: bootOut 0.6s cubic-bezier(0.7, 0, 0.2, 1) forwards; pointer-events: none; }
+.boot.leaving .boot-inner { animation: bootFlash 0.25s ease-out; }
+@keyframes bootOut {
+  0%, 25% { clip-path: inset(0 0 0 0); }
+  100%    { clip-path: inset(0 0 100% 0); }
+}
+@keyframes bootFlash {
+  0%   { filter: brightness(2.2); }
+  100% { filter: brightness(1); }
+}
+
+/* hold the page's entrance animations until the loader clears */
+html.js:not(.booted) main,
+html.js:not(.booted) main * { animation-play-state: paused !important; }
+
+/* ═══════════════════════════════════════════════════
    LAYOUT
 ═══════════════════════════════════════════════════ */
 .container {

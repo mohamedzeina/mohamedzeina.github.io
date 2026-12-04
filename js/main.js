@@ -40,7 +40,7 @@ if (typingEl) {
       }
       setTimeout(type, delay);
     }
-    setTimeout(type, 900);
+    (window.mzBoot || Promise.resolve()).then(() => setTimeout(type, 900));
   }
 }
 
@@ -310,7 +310,7 @@ function show(name, push = true) {
 
   document.title = name === 'home' ? baseTitle : `${name} // Mohamed Zeina`;
   document.body.classList.remove('cursor-hover');
-  if (name === 'home') animateStats();
+  if (name === 'home') (window.mzBoot || Promise.resolve()).then(animateStats);
 
   if (push) {
     const url = name === 'home' ? location.pathname + location.search : '#' + name;
