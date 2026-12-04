@@ -1905,7 +1905,8 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .md-detail .exp-bullets:last-child { margin-bottom: 0; }
 
 .project-top { margin-bottom: 1.1rem; gap: 1rem; flex-wrap: wrap; }
-.project-links { gap: 0.6rem; }
+.project-links { gap: 0.6rem; flex-wrap: wrap; }
+.project-links a { white-space: nowrap; }
 .project-links a {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -1916,6 +1917,12 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .project-links a:hover { border-color: var(--accent); }
 .project-links a .ico { font-size: 0.9rem; }
+.project-links .grade {
+  display: inline-grid; place-items: center;
+  width: 1.25em; height: 1.25em;
+  border: 1px solid var(--accent2); border-radius: 50%;
+  color: var(--accent2); font-size: 0.85em; font-weight: 700; line-height: 1;
+}
 .project-title { font-size: 1.35rem; }
 .md-detail .project-tags { padding-top: 0; }
 
