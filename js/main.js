@@ -482,3 +482,30 @@ document.addEventListener('keydown', e => {
 window.addEventListener('popstate', () => show(resolve(location.hash) || 'home', false));
 
 show(resolve(location.hash) || 'home', false);
+
+/* ─── easter egg: green-phosphor CRT ───
+   Type "matrix" anywhere (or in the terminal), or the Konami code.
+   Toggles html.crt until reload; the flash hides the swap. */
+window.mzCRT = (on = !document.documentElement.classList.contains('crt')) => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { root.classList.toggle('crt', on); return on; }
+  const flash = document.createElement('div');
+  flash.className = 'crt-flash';
+  document.body.appendChild(flash);
+  setTimeout(() => root.classList.toggle('crt', on), 140);
+  flash.addEventListener('animationend', () => flash.remove());
+  return on;
+};
+{
+  const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  let keys = [], typed = '';
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || !document.documentElement.classList.contains('booted')) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.key.toLowerCase();
+    keys = [...keys, k].slice(-KONAMI.length);
+    typed = (typed + (k.length === 1 ? k : ' ')).slice(-6);
+    if (typed === 'matrix' || keys.join() === KONAMI.join()) { keys = []; typed = ''; window.mzCRT(); }
+  });
+}

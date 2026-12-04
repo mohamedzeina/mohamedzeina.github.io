@@ -2298,3 +2298,91 @@ html:not(.js) .pager { visibility: hidden; }
   .stats-grid { opacity: 1; }
   .cmd, .cmd-box { animation: none; }
 }
+
+/* ═══════════════════════════════════════════════════
+   EASTER EGG: GREEN-PHOSPHOR CRT
+   Type "matrix" (anywhere, or in the terminal) or the Konami code.
+   Lasts until reload. main.js toggles html.crt.
+═══════════════════════════════════════════════════ */
+html.crt {
+  --bg:         #020a04;
+  --bg-deep:    #010602;
+  --surface:    #06140a;
+  --surface2:   #0a1f10;
+  --border:     #123d1d;
+  --border-hot: #1d5c2c;
+  --text:       #b8ffc6;
+  --text-muted: #5cc775;
+  --text-dim:   #3d9a55;
+  --white:      #dcffe3;
+  --accent:       #39ff6a;
+  --accent-dim:   rgba(57, 255, 106, 0.10);
+  --accent-soft:  rgba(57, 255, 106, 0.22);
+  --accent-glow:  rgba(57, 255, 106, 0.40);
+  --accent2:      #a6ff3d;
+  --accent2-dim:  rgba(166, 255, 61, 0.12);
+  --lang: #39ff6a; --front: #39ff6a; --back: #39ff6a; --db: #a6ff3d;
+  --devops: #a6ff3d; --embedded: #a6ff3d; --ml: #39ff6a;
+  --lang-bg: rgba(57,255,106,0.08); --front-bg: rgba(57,255,106,0.08); --back-bg: rgba(57,255,106,0.08);
+  --db-bg: rgba(166,255,61,0.08); --devops-bg: rgba(166,255,61,0.08); --embedded-bg: rgba(166,255,61,0.08); --ml-bg: rgba(57,255,106,0.08);
+}
+html.crt body { text-shadow: 0 0 2px rgba(57, 255, 106, 0.5), 0 0 12px rgba(57, 255, 106, 0.16); }
+html.crt .navbar { background: rgba(2, 10, 4, 0.92); }
+html.crt .cmd { background: rgba(1, 6, 2, 0.72); }
+html.crt img, html.crt video { filter: grayscale(1) sepia(1) hue-rotate(68deg) saturate(2.6) brightness(0.85); }
+html.crt .comment, html.crt .c-com, html.crt .c-key, html.crt .cmd-err { color: var(--accent2); }
+
+/* scanlines and vignette, then a slow rolling band */
+html.crt body::after,
+html.crt body::before {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: 9997;
+}
+html.crt body::after {
+  inset: 0;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+  animation: crtFlicker 5s steps(1, end) infinite;
+}
+html.crt body::before {
+  left: 0; right: 0; top: 0;
+  height: 18vh;
+  background: linear-gradient(to bottom, transparent, rgba(57, 255, 106, 0.05), transparent);
+  animation: crtRoll 8s linear infinite;
+}
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 0.85; }
+  42% { opacity: 1; }
+  77% { opacity: 0.92; }
+  78% { opacity: 1; }
+}
+@keyframes crtRoll {
+  from { transform: translateY(-20vh); }
+  to   { transform: translateY(105vh); }
+}
+
+/* the switch: a flash that collapses to a line, like an old set powering over */
+.crt-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background: #d8ffe0;
+  animation: crtFlash 0.6s ease-out forwards;
+}
+@keyframes crtFlash {
+  0%   { opacity: 0;    transform: scaleY(1); }
+  22%  { opacity: 0.92; transform: scaleY(1); }
+  60%  { opacity: 0.85; transform: scaleY(0.003); }
+  100% { opacity: 0;    transform: scaleY(0.003); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.crt body::after, html.crt body::before { animation: none; }
+  html.crt body::before { display: none; }
+  .crt-flash { display: none; }
+}

@@ -167,6 +167,14 @@
     clear: { desc: 'clear the screen', run() { out.replaceChildren(); } },
     reboot: { desc: 'run the boot sequence again', run() { line('rebooting…', 'cmd-ok'); later(() => location.reload()); } },
     exit: { desc: 'close the terminal', run() { close(); } },
+    matrix: {
+      hidden: true,
+      run() {
+        const on = window.mzCRT?.();
+        if (on) { line('wake up, visitor…', 'cmd-ok'); line('green phosphor on. type matrix again to leave.', 'cmd-dim'); }
+        else line('back to the real world.', 'cmd-ok');
+      },
+    },
     sudo: {
       hidden: true,
       async run(args) {
