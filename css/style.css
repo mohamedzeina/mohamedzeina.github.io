@@ -1238,6 +1238,10 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   color: var(--accent2);
 }
 .stat-sub[hidden] { display: none; }
+a.stat-sub { display: block; }
+.stat-sub { white-space: nowrap; }
+@media (max-width: 480px) { .stat-sub { letter-spacing: 0.04em; } }
+a.stat-sub:hover { color: var(--accent); }
 .sys-link { color: var(--text); transition: color var(--transition-fast); }
 .sys-link:hover { color: var(--accent); }
 

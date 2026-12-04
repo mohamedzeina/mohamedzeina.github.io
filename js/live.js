@@ -5,6 +5,9 @@
      skipped), shown in the status bar as "PUSH <repo> · 3h ago".
    - npm: last week's downloads across the published packages, shown
      under the NPM PACKAGES stat.
+   - GitHub contributions in the last year, shown under YRS SHIPPING
+     (github-contributions-api.jogruber.de reads the public contribution
+     calendar; GitHub's own API needs a token for it).
    Results are cached in localStorage for 15 minutes (GitHub allows 60
    unauthenticated requests an hour per visitor). If a request fails,
    the static text stays.
@@ -15,10 +18,11 @@
   const SELF = 'mohamedzeina.github.io';
   const PACKAGES = ['iett-mcp', 'jsnote-zeina'];
   const TTL = 15 * 60 * 1000;
-  const KEY = 'mz.live.v1';
+  const KEY = 'mz.live.v2';
 
   const pushEl = document.getElementById('sys-push');
   const dlEl = document.getElementById('npm-dl');
+  const ghEl = document.getElementById('gh-contrib');
 
   async function fetchJSON(url) {
     const res = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -31,9 +35,10 @@
       const c = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (c && Date.now() - c.t < TTL) return c;
     } catch {}
-    const [repos, dl] = await Promise.allSettled([
+    const [repos, dl, contrib] = await Promise.allSettled([
       fetchJSON(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=5`),
       fetchJSON(`https://api.npmjs.org/downloads/point/last-week/${PACKAGES.join(',')}`),
+      fetchJSON(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`),
     ]);
     const data = { t: Date.now() };
     if (repos.status === 'fulfilled') {
@@ -43,7 +48,11 @@
     if (dl.status === 'fulfilled') {
       data.dl = PACKAGES.reduce((n, p) => n + (dl.value[p]?.downloads || 0), 0);
     }
-    if (data.push || data.dl) try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+    if (contrib.status === 'fulfilled') {
+      const n = contrib.value.total?.lastYear;
+      if (n > 0) data.contrib = n;
+    }
+    if (data.push || data.dl || data.contrib) try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
     return data;
   }
 
@@ -77,5 +86,12 @@
     }
   }
 
-  load().then(render).catch(() => {});
+  function renderContrib(n) {
+    if (!ghEl || !n) return;
+    ghEl.textContent = `${compact(n)} CONTRIB / YR`;
+    ghEl.title = `${n.toLocaleString()} GitHub contributions in the last year`;
+    ghEl.hidden = false;
+  }
+
+  load().then(d => { render(d); renderContrib(d.contrib); }).catch(() => {});
 })();
