@@ -500,12 +500,17 @@ window.mzCRT = (on = !document.documentElement.classList.contains('crt')) => {
 {
   const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
   let keys = [], typed = '';
-  document.addEventListener('keydown', e => {
+  // Capture phase, so it runs before the ←/→ section shortcuts: once ↑↑↓↓ is in,
+  // the arrows that follow belong to the code and don't switch sections.
+  window.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey || !document.documentElement.classList.contains('booted')) return;
     if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
-    keys = [...keys, k].slice(-KONAMI.length);
+    // the longest run of recent keys that starts the code
+    keys = [...keys, k];
+    while (keys.length && KONAMI.slice(0, keys.length).join() !== keys.join()) keys.shift();
+    if (keys.length > 4 && k.startsWith('arrow')) { e.preventDefault(); e.stopImmediatePropagation(); }
     typed = (typed + (k.length === 1 ? k : ' ')).slice(-6);
-    if (typed === 'matrix' || keys.join() === KONAMI.join()) { keys = []; typed = ''; window.mzCRT(); }
-  });
+    if (typed === 'matrix' || keys.length === KONAMI.length) { keys = []; typed = ''; window.mzCRT(); }
+  }, true);
 }
