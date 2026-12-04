@@ -285,6 +285,45 @@ html:not(.js) .panel { padding: 4rem 0; }
 .stagger > *:nth-child(7) { animation-delay: 0.30s; }
 .stagger > *:nth-child(8) { animation-delay: 0.35s; }
 
+/* ─── heading reveals (wrappers added by main.js) ─── */
+.rv {
+  display: inline-block;
+  /* clip only the bottom edge, so the hero's hover glitch (text-shadow) isn't cut off */
+  clip-path: inset(-0.4em -0.4em -0.04em -0.4em);
+  vertical-align: top;
+}
+.rv > span { display: inline-block; }
+html.js .panel:not([hidden]) .rv > span {
+  animation: rvUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.07s);
+}
+@keyframes rvUp {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
+/* ─── panel transitions (View Transitions API, see show() in main.js) ─── */
+main { view-transition-name: panel; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-old(panel) { animation: vtOut 0.26s steps(4, end) both; }
+::view-transition-new(panel) { animation: vtInNext 0.55s cubic-bezier(0.7, 0, 0.2, 1) both; }
+html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
+@keyframes vtOut {
+  0%   { opacity: 1; transform: none; filter: none; }
+  35%  { transform: translateX(-6px); filter: brightness(1.5) hue-rotate(35deg); }
+  70%  { transform: translateX(5px); opacity: 0.6; }
+  100% { transform: translateX(-10px); opacity: 0; }
+}
+@keyframes vtInNext {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes vtInPrev {
+  from { clip-path: inset(0 0 0 100%); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
 /* ═══════════════════════════════════════════════════
    SYSTEM BAR (top)
 ═══════════════════════════════════════════════════ */
@@ -1901,6 +1940,7 @@ html:not(.js) .pager { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stagger > *, .md-detail, html.js .panel:not([hidden]) > * { animation: none !important; }
+  .stagger > *, .md-detail, html.js .panel:not([hidden]) > *, html.js .panel:not([hidden]) .rv > span { animation: none !important; }
+  ::view-transition-old(panel), ::view-transition-new(panel) { animation: none !important; }
   .stats-grid { opacity: 1; }
 }

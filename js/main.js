@@ -267,6 +267,31 @@ document.querySelectorAll('.md').forEach(md => {
 });
 
 
+/* ─── heading reveals: words rise through a mask ─── */
+// Each word (or inline element, like the hero's dot) gets a clipping wrapper; CSS animates
+// the inner span up whenever its panel opens. <br>s are kept, so line breaks still hold.
+document.querySelectorAll('.hero-name, .sec-title, .contact-title').forEach(h => {
+  let i = 0;
+  const wrap = node => {
+    const outer = document.createElement('span');
+    const inner = document.createElement('span');
+    outer.className = 'rv';
+    inner.style.setProperty('--i', i++);
+    inner.append(node);
+    outer.append(inner);
+    return outer;
+  };
+  [...h.childNodes].forEach(n => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      const parts = n.textContent.split(/(\s+)/).filter(Boolean);
+      n.replaceWith(...parts.map(t => (/^\s+$/.test(t) ? document.createTextNode(t) : wrap(document.createTextNode(t)))));
+    } else if (n.nodeName !== 'BR') {
+      n.replaceWith(wrap(n.cloneNode(true)));
+    }
+  });
+});
+
+
 /* ─── tabbed sections (one view, no page scroll) ──── */
 const panels = [...document.querySelectorAll('.panel[data-panel]')];
 const order = panels.map(p => p.dataset.panel);
@@ -287,13 +312,24 @@ function resolve(hash) {
 function show(name, push = true) {
   if (!order.includes(name)) name = 'home';
   if (name === current) return;
+  const from = order.indexOf(current);
   current = name;
 
-  panels.forEach(p => {
+  const swap = () => panels.forEach(p => {
     const on = p.dataset.panel === name;
     p.hidden = !on;
     if (on) p.scrollTop = 0;
   });
+  // Switch panels inside a view transition (see "panel transitions" in the CSS): the old
+  // panel glitches out and the new one wipes in from the side you're heading towards.
+  if (from >= 0 && document.startViewTransition && !reducedMotion && !document.hidden) {
+    document.documentElement.dataset.dir = order.indexOf(name) > from ? 'next' : 'prev';
+    const vt = document.startViewTransition(swap);
+    vt.ready.catch(() => {});
+    vt.finished.catch(() => {});
+  } else {
+    swap();
+  }
   tabLinks.forEach(t => {
     const on = t.dataset.tab === name;
     t.classList.toggle('active', on && !t.classList.contains('nav-logo'));
