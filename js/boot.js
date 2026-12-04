@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════
-   BOOT SEQUENCE (first visit of a session)
+   BOOT SEQUENCE (every page load)
    The <head> script adds html.booted when the loader should be skipped
-   (already booted this session, or reduced motion). window.mzBoot
+   (reduced motion). window.mzBoot
    resolves once the site is up, so main.js can start its animations then.
 ═══════════════════════════════════════════════════ */
 
@@ -19,7 +19,7 @@
   const pct = el.querySelector('.boot-pct');
   const skip = el.querySelector('.boot-skip');
 
-  const CELLS = 24, FILL_MS = 900, DRAIN_MS = 450;
+  const CELLS = 24, FILL_MS = 1500, DRAIN_MS = 600;
   let holding = false, p = 0, last = 0, done = false, raf = 0;
 
   const count = id => document.querySelectorAll(`#${id} .md-item`).length;
@@ -35,20 +35,41 @@
     ['ok', 'started open_to_work.service'],
   ];
 
-  function print([kind, text]) {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const SPIN = ['|', '/', '-', '\\'];
+
+  // A timestamped line types itself out; a service line spins in [ .. ] until it reports OK.
+  async function print([kind, text]) {
     const row = document.createElement('div');
     row.className = 'boot-line';
-    const tag = kind === 'ok' ? '<span class="boot-ok">[  OK  ]</span>' : `<span class="boot-ts">${stamp()}</span>`;
-    row.innerHTML = `${tag} <span></span>`;
-    row.lastChild.textContent = text;
+    const tag = document.createElement('span');
+    const body = document.createElement('span');
+    row.append(tag, ' ', body);
     log.appendChild(row);
+    if (kind === 'ok') {
+      tag.className = 'boot-wait';
+      body.textContent = text;
+      const spins = 4 + Math.floor(Math.random() * 6);
+      for (let s = 0; s < spins && !done; s++) { tag.textContent = `[  ${SPIN[s % 4]}   ]`; await sleep(75); }
+      tag.className = 'boot-ok';
+      tag.textContent = '[  OK  ]';
+    } else {
+      tag.className = 'boot-ts';
+      tag.textContent = stamp();
+      for (let c = 1; c <= text.length && !done; c += 2) { body.textContent = text.slice(0, c); await sleep(16); }
+      body.textContent = text;
+    }
   }
 
   // print the log, then open the gate
-  let i = 0;
-  (function next() {
+  (async () => {
+    await sleep(300);
+    for (const line of lines) {
+      if (done) return;
+      await print(line);
+      await sleep(110 + Math.random() * 120);
+    }
     if (done) return;
-    if (i < lines.length) { print(lines[i++]); setTimeout(next, 90 + Math.random() * 140); return; }
     gate.hidden = false;
     loop();
   })();
@@ -75,13 +96,12 @@
     done = true;
     cancelAnimationFrame(raf);
     p = 1; render();
-    try { sessionStorage.setItem('mz.booted', '1'); } catch {}
     el.classList.add('leaving');
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('keyup', onKeyUp, true);
     // Hand the page over halfway through the wipe, so the hero rises in as it clears.
-    setTimeout(() => { root.classList.add('booted'); finish(); }, 280);
-    setTimeout(() => el.remove(), 700);
+    setTimeout(() => { root.classList.add('booted'); finish(); }, 450);
+    setTimeout(() => el.remove(), 1000);
   }
 
   // Swallow keys while the loader is up, so ←/→ and Space don't reach the page behind it.

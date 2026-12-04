@@ -26,11 +26,8 @@
 
   <script>
     document.documentElement.classList.add('js');
-    // Skip the boot loader if it already ran this session, or for reduced motion.
-    try {
-      if (sessionStorage.getItem('mz.booted') || matchMedia('(prefers-reduced-motion: reduce)').matches)
-        document.documentElement.classList.add('booted');
-    } catch (e) { document.documentElement.classList.add('booted'); }
+    // The boot loader runs on every load, except for reduced motion.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('booted');
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
