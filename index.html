@@ -95,10 +95,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
+  <!-- Icons: Font Awesome Free 6.5.0 (CC BY 4.0, https://fontawesome.com/license/free), inlined
+       as a sprite so the page needs no icon font. Use: <svg class="ico" viewBox="…"><use href="#i-name"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+    <symbol id="i-linkedin-in" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></symbol>
+    <symbol id="i-npm" viewBox="0 0 576 512"><path d="M288 288h-32v-64h32v64zm288-128v192H288v32H160v-32H0V160h576zm-416 32H32v128h64v-96h32v96h32V192zm160 0H192v160h64v-32h64V192zm224 0H352v128h64v-96h32v96h32v-96h32v96h32V192z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 448 512"><path d="M384 336H192c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16l140.1 0L400 115.9V320c0 8.8-7.2 16-16 16zM192 384H384c35.3 0 64-28.7 64-64V115.9c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1H192c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H256c35.3 0 64-28.7 64-64V416H272v32c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192c0-8.8 7.2-16 16-16H96V128H64z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 448 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+    <symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 640 512"><path d="M0 336c0 79.5 64.5 144 144 144H512c70.7 0 128-57.3 128-128c0-61.9-44-113.6-102.4-125.4c4.1-10.7 6.4-22.4 6.4-34.6c0-53-43-96-96-96c-19.7 0-38.1 6-53.3 16.2C367 64.2 315.3 32 256 32C167.6 32 96 103.6 96 192c0 2.7 .1 5.4 .2 8.1C40.2 219.8 0 273.2 0 336z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 448 512"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+    <symbol id="i-layer-group" viewBox="0 0 576 512"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol>
+    <symbol id="i-microchip" viewBox="0 0 512 512"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64c-35.3 0-64 28.7-64 64H24c-13.3 0-24 10.7-24 24s10.7 24 24 24H64v56H24c-13.3 0-24 10.7-24 24s10.7 24 24 24H64v56H24c-13.3 0-24 10.7-24 24s10.7 24 24 24H64c0 35.3 28.7 64 64 64v40c0 13.3 10.7 24 24 24s24-10.7 24-24V448h56v40c0 13.3 10.7 24 24 24s24-10.7 24-24V448h56v40c0 13.3 10.7 24 24 24s24-10.7 24-24V448c35.3 0 64-28.7 64-64h40c13.3 0 24-10.7 24-24s-10.7-24-24-24H448V280h40c13.3 0 24-10.7 24-24s-10.7-24-24-24H448V176h40c13.3 0 24-10.7 24-24s-10.7-24-24-24H448c0-35.3-28.7-64-64-64V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H280V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H176V24zM160 128H352c17.7 0 32 14.3 32 32V352c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32zm192 32H160V352H352V160z"/></symbol>
+    <symbol id="i-network-wired" viewBox="0 0 640 512"><path d="M256 64H384v64H256V64zM240 0c-26.5 0-48 21.5-48 48v96c0 26.5 21.5 48 48 48h48v32H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h96v32H80c-26.5 0-48 21.5-48 48v96c0 26.5 21.5 48 48 48H240c26.5 0 48-21.5 48-48V368c0-26.5-21.5-48-48-48H192V288H448v32H400c-26.5 0-48 21.5-48 48v96c0 26.5 21.5 48 48 48H560c26.5 0 48-21.5 48-48V368c0-26.5-21.5-48-48-48H512V288h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H352V192h48c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H240zM96 448V384H224v64H96zm320-64H544v64H416V384z"/></symbol>
+    <symbol id="i-paper-plane" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 640 512"><path d="M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 512 512"><path d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol>
+    <symbol id="i-vial" viewBox="0 0 512 512"><path d="M342.6 9.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l9.4 9.4L28.1 342.6C10.1 360.6 0 385 0 410.5V416c0 53 43 96 96 96h5.5c25.5 0 49.9-10.1 67.9-28.1L448 205.3l9.4 9.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-32-32-96-96-32-32zM205.3 256L352 109.3 402.7 160l-96 96H205.3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol>
+  </svg>
+
 
   <!-- ═══════════════════════════ BOOT LOADER (every load, see js/boot.js) ═══════════════════════════ -->
   <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Loading screen: hold space to enter, or press Enter to skip" tabindex="-1">
@@ -187,7 +211,7 @@
         <li><a href="#projects" data-tab="projects"><span class="nav-num">04</span><span class="nav-slash">/</span>projects</a></li>
         <li><a href="#contact" data-tab="contact"><span class="nav-num">05</span><span class="nav-slash">/</span>contact</a></li>
       </ul>
-      <a href="resume.pdf" target="_blank" class="btn-resume">resume.pdf <i class="fas fa-arrow-right"></i></a>
+      <a href="resume.pdf" target="_blank" class="btn-resume">resume.pdf <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
     </div>
   </nav>
 
@@ -246,23 +270,23 @@
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
               <span>view_work</span>
-              <i class="fas fa-arrow-right"></i>
+              <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
             </a>
             <a href="#contact" class="btn btn-outline">
               <span>get_in_touch</span>
-              <i class="fas fa-arrow-right"></i>
+              <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
             </a>
           </div>
 
           <div class="hero-socials">
             <a href="https://github.com/mohamedzeina" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <i class="fab fa-github"></i><span>github</span>
+              <svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>github</span>
             </a>
             <a href="https://www.linkedin.com/in/mohamed--zeina" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <i class="fab fa-linkedin-in"></i><span>linkedin</span>
+              <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-linkedin-in"/></svg><span>linkedin</span>
             </a>
             <a href="mailto:mohamed.zeina.cv@gmail.com" aria-label="Email">
-              <i class="fas fa-envelope"></i><span>email</span>
+              <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-envelope"/></svg><span>email</span>
             </a>
           </div>
         </div>
@@ -339,7 +363,7 @@
 
           <div class="skills-container stagger">
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-code"></i> LANGUAGES</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="#i-code"/></svg> LANGUAGES</h3>
               <div class="skill-tags">
                 <span class="tag tag-lang">C++</span>
                 <span class="tag tag-lang">C#</span>
@@ -351,7 +375,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-layer-group"></i> FRONTEND</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><use href="#i-layer-group"/></svg> FRONTEND</h3>
               <div class="skill-tags">
                 <span class="tag tag-front">React</span>
                 <span class="tag tag-front">Redux</span>
@@ -362,7 +386,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-server"></i> BACKEND &amp; APIs</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-server"/></svg> BACKEND &amp; APIs</h3>
               <div class="skill-tags">
                 <span class="tag tag-back">Node.js</span>
                 <span class="tag tag-back">Express</span>
@@ -377,7 +401,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-database"></i> DATABASES &amp; ORMs</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-database"/></svg> DATABASES &amp; ORMs</h3>
               <div class="skill-tags">
                 <span class="tag tag-db">MongoDB</span>
                 <span class="tag tag-db">PostgreSQL</span>
@@ -387,7 +411,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-cloud"></i> DEVOPS &amp; CLOUD</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg> DEVOPS &amp; CLOUD</h3>
               <div class="skill-tags">
                 <span class="tag tag-devops">Docker</span>
                 <span class="tag tag-devops">Nginx</span>
@@ -399,7 +423,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-vial"></i> TESTING</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-vial"/></svg> TESTING</h3>
               <div class="skill-tags">
                 <span class="tag tag-lang">Vitest</span>
                 <span class="tag tag-lang">Playwright</span>
@@ -407,7 +431,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-robot"></i> AI &amp; LLMs</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> AI &amp; LLMs</h3>
               <div class="skill-tags">
                 <span class="tag tag-ml">Claude Code</span>
                 <span class="tag tag-ml">Multi-agent Orchestration</span>
@@ -416,7 +440,7 @@
               </div>
             </div>
             <div class="skill-group">
-              <h3 class="skill-group-title"><i class="fas fa-microchip"></i> EMBEDDED &amp; COMPUTER VISION</h3>
+              <h3 class="skill-group-title"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-microchip"/></svg> EMBEDDED &amp; COMPUTER VISION</h3>
               <div class="skill-tags">
                 <span class="tag tag-embedded">Raspberry Pi</span>
                 <span class="tag tag-embedded">MAVLink</span>
@@ -559,7 +583,7 @@
           </article>
 
           <article class="cert-card">
-            <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
+            <div class="cert-icon"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="#i-network-wired"/></svg></div>
             <div class="cert-body">
               <span class="cert-label">// certification</span>
               <h3 class="cert-name">Cisco Certified Network Associate (CCNA)</h3>
@@ -627,7 +651,7 @@
             <div class="project-top">
               <h3 class="project-title">TicketHub</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/tickethub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
+                <a href="https://github.com/mohamedzeina/tickethub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
               </div>
             </div>
             <ul class="exp-bullets">
@@ -652,8 +676,8 @@
             <div class="project-top">
               <h3 class="project-title">İETT MCP <span class="published-badge">NPM</span></h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/iett-mcp" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
-                <a href="https://www.npmjs.com/package/iett-mcp" target="_blank" rel="noopener noreferrer"><i class="fab fa-npm"></i> npm</a>
+                <a href="https://github.com/mohamedzeina/iett-mcp" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://www.npmjs.com/package/iett-mcp" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><use href="#i-npm"/></svg> npm</a>
               </div>
             </div>
             <ul class="exp-bullets">
@@ -676,8 +700,8 @@
             <div class="project-top">
               <h3 class="project-title">Hearsay</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/hearsay" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
-                <a href="https://hearsay-community.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> live</a>
+                <a href="https://github.com/mohamedzeina/hearsay" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://hearsay-community.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> live</a>
               </div>
             </div>
             <a class="project-preview" href="https://hearsay-community.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open the Hearsay live demo">
@@ -703,8 +727,8 @@
             <div class="project-top">
               <h3 class="project-title">Dispatches</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/dispatches" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
-                <a href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> live</a>
+                <a href="https://github.com/mohamedzeina/dispatches" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> live</a>
               </div>
             </div>
             <a class="project-preview" href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open the Dispatches live demo">
@@ -730,7 +754,7 @@
             <div class="project-top">
               <h3 class="project-title">JSNote <span class="published-badge">NPM</span></h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/jsnote-zeina" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
+                <a href="https://github.com/mohamedzeina/jsnote-zeina" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
               </div>
             </div>
             <ul class="exp-bullets">
@@ -752,8 +776,8 @@
             <div class="project-top">
               <h3 class="project-title">Noblecart</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/noblecart" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
-                <a href="https://noblecart.onrender.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> live</a>
+                <a href="https://github.com/mohamedzeina/noblecart" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://noblecart.onrender.com" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> live</a>
               </div>
             </div>
             <a class="project-preview" href="https://noblecart.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open the Noblecart live demo">
@@ -779,7 +803,7 @@
             <div class="project-top">
               <h3 class="project-title">Multi-Docker Fibonacci</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/multi-docker" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> source</a>
+                <a href="https://github.com/mohamedzeina/multi-docker" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
               </div>
             </div>
             <ul class="exp-bullets">
@@ -831,28 +855,28 @@
             <div class="contact-cta">
               <a href="mailto:mohamed.zeina.cv@gmail.com" class="btn btn-primary" id="brief-send">
                 <span>say_hello()</span>
-                <i class="fas fa-paper-plane"></i>
+                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-paper-plane"/></svg>
               </a>
               <button class="btn btn-outline btn-copy" data-copy="mohamed.zeina.cv@gmail.com" aria-label="Copy email">
                 <span class="copy-label">copy_email</span>
-                <i class="far fa-copy"></i>
+                <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
               </button>
             </div>
             <div class="contact-socials">
               <a href="https://github.com/mohamedzeina" target="_blank" rel="noopener noreferrer">
                 <span class="cs-key">git</span>
                 <span class="cs-val">github.com/mohamedzeina</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
+                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg>
               </a>
               <a href="https://www.linkedin.com/in/mohamed--zeina" target="_blank" rel="noopener noreferrer">
                 <span class="cs-key">in</span>
                 <span class="cs-val">linkedin.com/in/mohamed--zeina</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
+                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg>
               </a>
               <a href="mailto:mohamed.zeina.cv@gmail.com">
                 <span class="cs-key">@</span>
                 <span class="cs-val">mohamed.zeina.cv@gmail.com</span>
-                <i class="fas fa-arrow-up-right-from-square"></i>
+                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg>
               </a>
             </div>
           </div>
@@ -867,9 +891,9 @@
     <div class="footer-inner">
       <span class="footer-copy">© 2026 Mohamed Zeina <span class="footer-dim">· HTML · CSS · JS</span></span>
       <div class="pager">
-        <button class="pager-btn" id="pager-prev" aria-label="Previous section"><i class="fas fa-arrow-left"></i></button>
+        <button class="pager-btn" id="pager-prev" aria-label="Previous section"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg></button>
         <span class="pager-pos" id="pager-pos" aria-live="polite">00 / 05</span>
-        <button class="pager-btn" id="pager-next" aria-label="Next section"><i class="fas fa-arrow-right"></i></button>
+        <button class="pager-btn" id="pager-next" aria-label="Next section"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
         <span class="pager-hint">use <kbd>←</kbd> <kbd>→</kbd> · <button class="keys-hint" id="keys-open" type="button" title="Show keyboard shortcuts"><kbd>?</kbd> keys</button></span>
       </div>
       <span class="footer-status"><span class="sys-dot"></span>ONLINE</span>

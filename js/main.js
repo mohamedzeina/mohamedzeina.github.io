@@ -148,16 +148,16 @@ document.querySelectorAll('.btn-copy').forEach(btn => {
       document.body.removeChild(ta);
     }
     const label = btn.querySelector('.copy-label');
-    const icon = btn.querySelector('i');
+    const use = btn.querySelector('.ico use');
     if (!label) return;
     const originalText = label.textContent;
-    const originalIcon = icon ? icon.className : '';
+    const originalIcon = use ? use.getAttribute('href') : '';
     label.textContent = 'copied_';
-    if (icon) icon.className = 'fas fa-check';
+    if (use) use.setAttribute('href', '#i-check');
     btn.classList.add('copied');
     setTimeout(() => {
       label.textContent = originalText;
-      if (icon) icon.className = originalIcon;
+      if (use) use.setAttribute('href', originalIcon);
       btn.classList.remove('copied');
     }, 1500);
   });
