@@ -14,10 +14,10 @@
 
 (() => {
   const KEY = 'mz.sound';
-  let on = false;
-  on = true;
+  let on = true;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch {}
-  let ctx = null;
+  let ctx = null, master = null;
+  const VOLUME = 2.6; // overall level; the limiter keeps the loud moments from clipping
 
   // Browsers start audio only after a user gesture; every call here follows one.
   function audio() {
@@ -27,6 +27,15 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.knee.value = 6;
+      limiter.ratio.value = 12;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.15;
+      master = ctx.createGain();
+      master.gain.value = VOLUME;
+      master.connect(limiter).connect(ctx.destination);
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
@@ -44,7 +53,7 @@
     gain.gain.setValueAtTime(0, t);
     gain.gain.linearRampToValueAtTime(vol, t + 0.005);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain).connect(a.destination);
+    osc.connect(gain).connect(master);
     osc.start(t);
     osc.stop(t + dur + 0.02);
   }
@@ -68,7 +77,7 @@
     gain.gain.setValueAtTime(0, t);
     gain.gain.linearRampToValueAtTime(vol, t + Math.min(0.04, dur / 4));
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(band).connect(gain).connect(a.destination);
+    src.connect(band).connect(gain).connect(master);
     src.start(t);
     src.stop(t + dur + 0.02);
   }
@@ -87,7 +96,7 @@
       soft.type = 'lowpass';
       soft.frequency.value = 900;
       humGain.gain.value = 0;
-      humOsc.connect(soft).connect(humGain).connect(a.destination);
+      humOsc.connect(soft).connect(humGain).connect(master);
       humOsc.start();
     }
     const t = a.currentTime;
@@ -113,10 +122,21 @@
     chime: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, { at: i * 0.07, dur: 0.18, type: 'triangle', vol: 0.05 })),
     off: () => tone(660, { dur: 0.09, type: 'sine', vol: 0.04, slide: 330 }),
     // boot loader
-    log: () => tone(2400 + Math.random() * 600, { dur: 0.012, vol: 0.008, type: 'triangle' }),
-    ok: () => tone(1180, { dur: 0.05, type: 'sine', vol: 0.025 }),
-    glitch: () => { noise({ dur: 0.16, f0: 2500, f1: 600, q: 6, vol: 0.05 }); tone(110, { dur: 0.12, slide: 55, vol: 0.04 }); },
-    open: () => { noise({ dur: 0.75, f0: 300, f1: 5000, q: 0.9, vol: 0.06 }); tone(70, { dur: 0.5, type: 'sine', vol: 0.09, slide: 40 }); tone(660, { at: 0.18, dur: 0.35, type: 'sine', vol: 0.03, slide: 1320 }); },
+    log: () => tone(2400 + Math.random() * 600, { dur: 0.014, vol: 0.012, type: 'triangle' }),
+    ok: () => tone(1180, { dur: 0.06, type: 'sine', vol: 0.035 }),
+    // the log tears: two stuttering crackles over a falling buzz
+    glitch: () => {
+      noise({ dur: 0.09, f0: 3200, f1: 900, q: 7, vol: 0.12 });
+      noise({ at: 0.1, dur: 0.12, f0: 1800, f1: 400, q: 7, vol: 0.1 });
+      tone(140, { dur: 0.22, slide: 50, vol: 0.06 });
+    },
+    // the shutters part: an impact, a rising whoosh, then a bright "online" chord
+    open: () => {
+      tone(130, { dur: 0.45, type: 'sine', vol: 0.32, slide: 38 });
+      noise({ dur: 1.0, f0: 180, f1: 7000, q: 0.8, vol: 0.14 });
+      [523.25, 783.99, 1046.5].forEach((f, i) => tone(f, { at: 0.16 + i * 0.05, dur: 1.1, type: 'triangle', vol: 0.06, slide: f * 1.01 }));
+      tone(2093, { at: 0.42, dur: 0.4, type: 'sine', vol: 0.025, slide: 3136 });
+    },
   };
 
   const btn = document.getElementById('snd-toggle');

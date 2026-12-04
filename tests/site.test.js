@@ -128,8 +128,8 @@ module.exports = {
     await page.keyboard.up('Space');
     await sleep(1200);
     const after = await made();
-    assert.ok(after.osc - start.osc >= 1 + 2 + 1 + 2, `hum, granted beep, glitch and open tones: ${after.osc - start.osc}`);
-    assert.equal(after.noise - start.noise, 2, 'glitch crackle and opening whoosh');
+    assert.ok(after.osc - start.osc >= 1 + 2 + 1 + 5, `hum, granted beep, glitch and open tones: ${after.osc - start.osc}`);
+    assert.equal(after.noise - start.noise, 3, 'two glitch crackles and the opening whoosh');
   },
 
   async 'phones get the sound button as an icon'({ open, assert }) {
