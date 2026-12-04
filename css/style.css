@@ -632,7 +632,12 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .secret-toast {
   position: fixed;
   left: 50%;
-  bottom: 72px;
+  top: 44px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   z-index: 10001;
   padding: 0.5rem 1rem;
   font-family: var(--font-mono);
@@ -646,7 +651,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   animation: secretToast 3s ease forwards;
 }
 @keyframes secretToast {
-  0%   { opacity: 0; transform: translate(-50%, 12px); }
+  0%   { opacity: 0; transform: translate(-50%, -12px); }
   10%  { opacity: 1; transform: translate(-50%, 0); }
   85%  { opacity: 1; transform: translate(-50%, 0); }
   100% { opacity: 0; transform: translate(-50%, 0); }
@@ -2494,6 +2499,8 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   border: 3px solid #ffe14d;
   box-shadow: 6px 6px 0 #ff5e8e;
   pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   transform: translate(-50%, -50%);
   animation: devBanner 2.4s steps(1, end) forwards;
 }
@@ -2509,4 +2516,8 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
 }
 @media (prefers-reduced-motion: reduce) {
   .dev-banner { animation: none; }
+}
+@media (max-width: 480px) {
+  .dev-hud { left: 14px; right: 14px; min-width: 0; max-width: none; }
+  .secret-toast { font-size: 0.7rem; letter-spacing: 0.06em; }
 }

@@ -174,13 +174,21 @@
         const found = window.mzSecretsFound?.() || [];
         const clues = {
           matrix: 'a film about a simulation: type its name anywhere on the page',
-          konami: 'an old cheat code still works here. it gives you 30 lives',
+          konami: 'an old cheat code still works here. it gives you 30 lives (no keyboard? type: cheat)',
           sudo: 'ask for root, and ask nicely: sudo …',
         };
         const left = Object.keys(clues).filter(k => !found.includes(k));
         line(`secrets found: ${found.length}/${Object.keys(clues).length}`, 'cmd-ok');
         if (!left.length) return line('you found them all. nice.', 'cmd-dim');
         left.forEach(k => line('  · ' + clues[k], 'cmd-dim'));
+      },
+    },
+    cheat: {
+      hidden: true,
+      run() {
+        const on = window.mzDev?.();
+        line(on ? 'cheat activated. +30 lives.' : 'cheat deactivated.', 'cmd-ok');
+        if (on) later(close);
       },
     },
     matrix: {

@@ -510,7 +510,7 @@ window.mzSecret = id => {
   t.setAttribute('role', 'status');
   t.textContent = found.length === window.mzSecrets.length
     ? `ALL ${found.length} SECRETS FOUND · NICE`
-    : `SECRET FOUND · ${found.length}/${window.mzSecrets.length} · press ? to see`;
+    : `SECRET FOUND · ${found.length}/${window.mzSecrets.length} · ${matchMedia('(hover: none)').matches ? 'terminal: hint' : 'press ? to see'}`;
   document.body.appendChild(t);
   t.addEventListener('animationend', () => t.remove());
 };
@@ -522,7 +522,7 @@ console.log(
   '%c[mz/]%c  hey, you opened the console. you\'re one of us.\n\n' +
   '  secrets on this site:\n' +
   '    · type "matrix" anywhere\n' +
-  '    · ↑ ↑ ↓ ↓ ← → ← → B A\n' +
+  '    · ↑ ↑ ↓ ↓ ← → ← → B A (on a phone: cheat, in the terminal)\n' +
   '    · ⌘K, then: sudo hire mohamed\n\n' +
   '  source: https://github.com/mohamedzeina/mohamedzeina.github.io',
   'color:#64ffda;font:700 20px monospace', 'color:#7d8aa3;font:12px monospace'
@@ -566,7 +566,7 @@ window.mzDev = (() => {
       frames = 0; last = t;
       const panel = document.querySelector('.panel[data-panel]:not([hidden])')?.dataset.panel || 'home';
       hud.querySelector('.dev-stats').textContent =
-        `FPS ${fps} · ${innerWidth}×${innerHeight} · /${panel}\n${hovered || 'hover something'}`;
+        `FPS ${fps} · ${innerWidth}×${innerHeight} · /${panel}\n${hovered || (matchMedia('(hover: none)').matches ? 'tap something' : 'hover something')}`;
     }
     raf = requestAnimationFrame(paint);
   }
@@ -589,7 +589,7 @@ window.mzDev = (() => {
       const title = document.createElement('span'); title.textContent = 'DEV MODE · LIVES 30';
       const x = document.createElement('button'); x.type = 'button'; x.textContent = 'exit'; x.addEventListener('click', () => set(false));
       head.append(title, x);
-      const stats = document.createElement('pre'); stats.className = 'dev-stats'; stats.textContent = `FPS -- · ${innerWidth}×${innerHeight}\nhover something`;
+      const stats = document.createElement('pre'); stats.className = 'dev-stats'; stats.textContent = `FPS -- · ${innerWidth}×${innerHeight}\n${matchMedia('(hover: none)').matches ? 'tap something' : 'hover something'}`;
       hud.append(head, stats);
       document.body.append(grid, hud);
       document.addEventListener('mouseover', onOver);
