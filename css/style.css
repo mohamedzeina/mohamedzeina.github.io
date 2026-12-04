@@ -512,7 +512,13 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .sys-cmd:hover { color: var(--accent); border-color: var(--accent-soft); }
 .sys-cmd kbd { font: inherit; color: var(--accent2); }
-#snd-toggle[aria-pressed="true"] .snd-state { color: var(--accent2); }
+@media (min-width: 901px) { #snd-toggle { display: inline-flex; align-items: center; gap: 0.4em; } }
+.snd-ico { width: 1.25em; height: 1.25em; flex-shrink: 0; }
+#snd-toggle .snd-waves { display: none; }
+#snd-toggle[aria-pressed="true"] .snd-waves { display: inline; }
+#snd-toggle[aria-pressed="true"] .snd-mute { display: none; }
+#snd-toggle[aria-pressed="true"] .snd-state,
+#snd-toggle[aria-pressed="true"] .snd-ico { color: var(--accent2); }
 @media (hover: none) { .sys-cmd kbd { display: none; } }
 
 /* ═══════════════════════════════════════════════════

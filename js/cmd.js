@@ -282,7 +282,7 @@
     if (!text) return;
     clearTimeout(lateScroll);
     const echo = line(text, 'cmd-echo');
-    window.mzSound?.play('key');
+    window.mzSound?.play('enter');
     history.unshift(text);
     const [name, ...args] = text.split(/\s+/);
     const cmd = commands[name.toLowerCase()];
@@ -358,6 +358,10 @@
 
   input.addEventListener('input', () => { active = 0; hIdx = -1; picked = false; suggest(); });
   input.addEventListener('keydown', e => {
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat) {
+      if (e.key.length === 1) window.mzSound?.play('type');
+      else if (e.key === 'Backspace' || e.key === 'Delete') window.mzSound?.play('erase');
+    }
     if (e.key === 'Enter') { e.preventDefault(); submit(); }
     else if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'Tab') {

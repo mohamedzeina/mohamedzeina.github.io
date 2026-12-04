@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════
    UI SOUNDS (off by default)
-   Small synthesized blips, no audio files: a tick on section switches,
+   Small synthesized blips, no audio files: a click per key typed in the
+   terminal, a tick on section switches,
    a two-tone beep when the boot gate opens, a chime for a found secret.
-   The SND button in the status bar (or "sound on|off" in the terminal)
+   The SOUND button in the status bar (or "sound on|off" in the terminal)
    toggles them; the choice is remembered in localStorage.
    window.mzSound.play(name) is a no-op while sound is off.
 ═══════════════════════════════════════════════════ */
@@ -44,6 +45,10 @@
   const SOUNDS = {
     tick: () => tone(1800, { dur: 0.035, slide: 900, vol: 0.025 }),
     key: () => tone(620, { dur: 0.02, vol: 0.015 }),
+    // one keystroke: a short, slightly random click so fast typing doesn't drone
+    type: () => tone(1400 + Math.random() * 500, { dur: 0.018, vol: 0.012, type: 'triangle' }),
+    erase: () => tone(900, { dur: 0.02, vol: 0.01, type: 'triangle' }),
+    enter: () => { tone(520, { dur: 0.04, vol: 0.02 }); tone(780, { at: 0.035, dur: 0.05, vol: 0.016, type: 'triangle' }); },
     boot: () => { tone(880, { dur: 0.12, type: 'sine', vol: 0.06 }); tone(1320, { at: 0.12, dur: 0.16, type: 'sine', vol: 0.06 }); },
     chime: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, { at: i * 0.07, dur: 0.18, type: 'triangle', vol: 0.05 })),
     off: () => tone(660, { dur: 0.09, type: 'sine', vol: 0.04, slide: 330 }),
