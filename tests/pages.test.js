@@ -60,4 +60,22 @@ module.exports = {
     await sleep(1600);
     assert.equal(await page.title(), title);
   },
+
+  async 'print: every section and entry is visible, the site chrome is not'({ open, assert }) {
+    const page = await open('/#projects');
+    await page.emulateMediaType('print');
+    const r = await page.evaluate(() => {
+      const seen = el => { const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0 && el.getBoundingClientRect().height > 0; };
+      return {
+        panels: [...document.querySelectorAll('.panel[data-panel]')].filter(p => !seen(p)).map(p => p.dataset.panel),
+        details: [...document.querySelectorAll('.md-detail')].filter(d => !seen(d)).map(d => d.id),
+        chrome: ['.sys-bar', '.navbar', '.footer', '#cmd', '.md-list', '.brief'].filter(sel => { const el = document.querySelector(sel); return el && seen(el); }),
+        bg: getComputedStyle(document.body).backgroundColor,
+      };
+    });
+    assert.deepEqual(r.panels, [], 'hidden panels');
+    assert.deepEqual(r.details, [], 'hidden jobs / projects');
+    assert.deepEqual(r.chrome, [], 'chrome still showing');
+    assert.equal(r.bg, 'rgb(255, 255, 255)');
+  },
 };

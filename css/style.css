@@ -2544,3 +2544,62 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   .dev-hud { left: 14px; right: 14px; min-width: 0; max-width: none; }
   .secret-toast { font-size: 0.7rem; letter-spacing: 0.06em; }
 }
+
+/* ═══════════════════════════════════════════════════
+   PRINT (⌘P): every section on light paper, no chrome
+═══════════════════════════════════════════════════ */
+@media print {
+  :root, html.crt {
+    --bg: #fff; --bg-deep: #fff; --surface: #fff; --surface2: #f4f4f4;
+    --border: #d0d0d0; --border-hot: #b0b0b0;
+    --text: #111; --text-muted: #444; --text-dim: #666; --white: #000;
+    --accent: #0b6e5c; --accent-dim: transparent; --accent-soft: #b0b0b0; --accent-glow: transparent;
+    --accent2: #4a6a00; --accent2-dim: transparent;
+    --lang: #111; --front: #111; --back: #111; --db: #111; --devops: #111; --embedded: #111; --ml: #111;
+    --lang-bg: transparent; --front-bg: transparent; --back-bg: transparent; --db-bg: transparent;
+    --devops-bg: transparent; --embedded-bg: transparent; --ml-bg: transparent;
+  }
+  @page { margin: 14mm 14mm 16mm; }
+  html, body, html.js, html.js body { height: auto !important; overflow: visible !important; background: #fff !important; color: var(--text); }
+  html.js body { display: block; }
+  body { font-size: 10.5pt; text-shadow: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  * { opacity: 1 !important; } /* entrance animations start from 0, and they're off on paper */
+  body::before, body::after { display: none !important; }
+
+  /* chrome and toys off */
+  .boot, .sys-bar, .navbar, .footer, .cmd, .cursor-dot, .cursor-ring, .dev-grid, .dev-hud, .dev-banner,
+  .secret-toast, .crt-flash, .hero-meta-left, .hero-codeblock, .hero-actions, .md-list, .project-preview,
+  .brief, .contact-cta, .copy-btn, .sec-num, .hero-prompt, .contact-prompt { display: none !important; }
+
+  /* every panel and every job / project, one after another */
+  main { position: static; view-transition-name: none; }
+  html.js .panel, html.js .panel[hidden] { position: static; display: block !important; overflow: visible; padding: 0 0 6mm; }
+  .md-detail[hidden] { display: block !important; visibility: visible !important; }
+  .md, .md--index { display: block; }
+  .md-detail { border: 0; padding: 0; margin: 0 0 5mm; background: none; }
+  .project-top, .exp-top, .exp-bullets li, .project-tags { break-inside: avoid; }
+  .project-top, .exp-top { break-after: avoid; }
+  .container, .hero-grid, .panel > .container, .panel > .hero-grid { max-width: none; padding: 0; margin: 0; }
+  .hero-grid { display: block; }
+  .stats-grid, .activity, .rv > span { opacity: 1 !important; transform: none !important; }
+  .stats-grid { margin-top: 4mm; }
+  .sec-head { margin: 0 0 3mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--border); break-after: avoid; }
+  .panel + .panel { border-top: 0; }
+  .cert-card, .skill-group, .edu-card { break-inside: avoid; }
+
+  /* scale the poster type down to paper */
+  .hero-name { font-size: 30pt !important; line-height: 1; margin: 0 0 2mm; }
+  .hero-subtitle { font-size: 12pt !important; }
+  .contact-title { font-size: 20pt !important; }
+  .sec-title, .sec-head h2 { font-size: 15pt !important; }
+
+  /* links: print where they go */
+  a { color: inherit; text-decoration: none; }
+  .project-links a[href^="http"]::after {
+    content: " " attr(href);
+    color: var(--text-dim);
+    font-size: 8pt;
+  }
+  .project-links .ico, .project-links .grade, .contact-socials .ico:last-child { display: none; }
+}
