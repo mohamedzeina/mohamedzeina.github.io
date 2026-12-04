@@ -621,6 +621,37 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .keys-list > div { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1rem; }
 .keys-list dt { color: var(--text); white-space: nowrap; }
 .keys-list dd { color: var(--text-muted); }
+.keys-secrets { padding: 0.8rem 1.2rem 1.1rem; border-top: 1px dashed var(--border-hot); }
+.keys-sec-head { color: var(--text-muted); margin-bottom: 0.45rem; }
+.keys-sec-head span { color: var(--accent2); font-weight: 700; }
+.keys-secrets ul { list-style: none; display: grid; gap: 0.3rem; }
+.keys-secrets li { color: var(--text-dim); letter-spacing: 0.2em; }
+.keys-secrets li::before { content: '[ ] '; letter-spacing: 0; }
+.keys-secrets li.found { color: var(--text); letter-spacing: 0; }
+.keys-secrets li.found::before { content: '[x] '; color: var(--accent); }
+.secret-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  z-index: 10001;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--bg-deep);
+  background: var(--accent2);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: secretToast 3s ease forwards;
+}
+@keyframes secretToast {
+  0%   { opacity: 0; transform: translate(-50%, 12px); }
+  10%  { opacity: 1; transform: translate(-50%, 0); }
+  85%  { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .secret-toast { animation-duration: 0.01s; animation-delay: 3s; animation-fill-mode: both; opacity: 1; } }
 .keys-list kbd {
   display: inline-block;
   min-width: 1.6em;

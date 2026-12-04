@@ -94,6 +94,7 @@
         line('available commands:');
         table(Object.entries(commands).filter(([, c]) => !c.hidden).map(([k, c]) => [k + (c.args ? ' ' + c.args : ''), c.desc]));
         line('tip: Tab completes, ↑/↓ picks, Esc closes', 'cmd-dim');
+        line('psst: not every command is listed. try: hint', 'cmd-dim');
       },
     },
     ls: {
@@ -167,6 +168,21 @@
     clear: { desc: 'clear the screen', run() { out.replaceChildren(); } },
     reboot: { desc: 'run the boot sequence again', run() { line('rebooting…', 'cmd-ok'); later(() => location.reload()); } },
     exit: { desc: 'close the terminal', run() { close(); } },
+    hint: {
+      hidden: true,
+      run() {
+        const found = window.mzSecretsFound?.() || [];
+        const clues = {
+          matrix: 'a film about a simulation: type its name anywhere on the page',
+          konami: 'an old cheat code still works here. it gives you 30 lives',
+          sudo: 'ask for root, and ask nicely: sudo …',
+        };
+        const left = Object.keys(clues).filter(k => !found.includes(k));
+        line(`secrets found: ${found.length}/${Object.keys(clues).length}`, 'cmd-ok');
+        if (!left.length) return line('you found them all. nice.', 'cmd-dim');
+        left.forEach(k => line('  · ' + clues[k], 'cmd-dim'));
+      },
+    },
     matrix: {
       hidden: true,
       run() {
@@ -182,6 +198,7 @@
         const pw = line('[sudo] password for recruiter: ');
         for (let i = 0; i < 8; i++) { await new Promise(r => setTimeout(r, 70)); pw.textContent += '•'; }
         line('access granted. opening a draft…', 'cmd-ok');
+        window.mzSecret?.('sudo');
         later(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Let's talk: a role for you")}`; });
       },
     },

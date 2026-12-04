@@ -33,6 +33,8 @@
     ['ok', `mounted /projects (${count('projects')} entries)`],
     ['ok', 'linked npm registry: iett-mcp, jsnote-zeina'],
     ['ok', 'mavlink: telemetry link up'],
+    ['ok', 'mounted /dev/matrix'],
+    ['ok', 'loaded cheat_codes: ↑↑↓↓←→←→BA'],
     ['ok', 'started open_to_work.service'],
   ];
 

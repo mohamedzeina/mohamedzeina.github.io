@@ -483,10 +483,56 @@ window.addEventListener('popstate', () => show(resolve(location.hash) || 'home',
 
 show(resolve(location.hash) || 'home', false);
 
+/* ─── secrets ───
+   Three easter eggs: "matrix", the Konami code, "sudo hire mohamed".
+   Finding one is remembered (localStorage), ticked off in the ? overlay,
+   and announced with a toast the first time. */
+window.mzSecrets = ['matrix', 'konami', 'sudo'];
+const secretsFound = () => { try { return JSON.parse(localStorage.getItem('mz.secrets') || '[]'); } catch { return []; } };
+function paintSecrets() {
+  const found = secretsFound();
+  const countEl = document.getElementById('secrets-count');
+  if (countEl) countEl.textContent = `${found.length}/${window.mzSecrets.length}`;
+  document.querySelectorAll('.keys-secrets li[data-secret]').forEach(li => {
+    const on = found.includes(li.dataset.secret);
+    li.classList.toggle('found', on);
+    li.textContent = on ? li.dataset.reveal : '???';
+  });
+}
+window.mzSecret = id => {
+  const found = secretsFound();
+  if (found.includes(id)) return;
+  found.push(id);
+  try { localStorage.setItem('mz.secrets', JSON.stringify(found)); } catch {}
+  paintSecrets();
+  const t = document.createElement('div');
+  t.className = 'secret-toast';
+  t.setAttribute('role', 'status');
+  t.textContent = found.length === window.mzSecrets.length
+    ? `ALL ${found.length} SECRETS FOUND · NICE`
+    : `SECRET FOUND · ${found.length}/${window.mzSecrets.length} · press ? to see`;
+  document.body.appendChild(t);
+  t.addEventListener('animationend', () => t.remove());
+};
+window.mzSecretsFound = secretsFound;
+paintSecrets();
+
+// For whoever opens DevTools.
+console.log(
+  '%c[mz/]%c  hey, you opened the console. you\'re one of us.\n\n' +
+  '  secrets on this site:\n' +
+  '    · type "matrix" anywhere\n' +
+  '    · ↑ ↑ ↓ ↓ ← → ← → B A\n' +
+  '    · ⌘K, then: sudo hire mohamed\n\n' +
+  '  source: https://github.com/mohamedzeina/mohamedzeina.github.io',
+  'color:#64ffda;font:700 20px monospace', 'color:#7d8aa3;font:12px monospace'
+);
+
 /* ─── easter egg: green-phosphor CRT ───
    Type "matrix" anywhere, or in the terminal.
    Toggles html.crt until reload; the flash hides the swap. */
 window.mzCRT = (on = !document.documentElement.classList.contains('crt')) => {
+  if (on) window.mzSecret('matrix');
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { root.classList.toggle('crt', on); return on; }
@@ -555,6 +601,7 @@ window.mzDev = (() => {
       hud?.remove(); grid?.remove(); hud = grid = null;
     }
     banner(on);
+    if (on) setTimeout(() => window.mzSecret('konami'), 2400);
     return on;
   }
   return (on = !root.classList.contains('dev')) => set(on);
