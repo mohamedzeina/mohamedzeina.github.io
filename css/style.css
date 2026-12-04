@@ -2301,7 +2301,7 @@ html:not(.js) .pager { visibility: hidden; }
 
 /* ═══════════════════════════════════════════════════
    EASTER EGG: GREEN-PHOSPHOR CRT
-   Type "matrix" (anywhere, or in the terminal) or the Konami code.
+   Type "matrix" anywhere, or in the terminal.
    Lasts until reload. main.js toggles html.crt.
 ═══════════════════════════════════════════════════ */
 html.crt {
@@ -2385,4 +2385,97 @@ html.crt body::before {
   html.crt body::after, html.crt body::before { animation: none; }
   html.crt body::before { display: none; }
   .crt-flash { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════
+   EASTER EGG: KONAMI CODE → CHEAT / DEV MODE
+   main.js toggles html.dev and adds .dev-grid, .dev-hud, .dev-banner.
+═══════════════════════════════════════════════════ */
+html.dev body :is(div, section, article, header, nav, footer, main, ul, li, p, h1, h2, h3, a, button, span.tag, pre) {
+  outline: 1px dashed rgba(255, 94, 142, 0.38);
+  outline-offset: -1px;
+}
+html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-banner * { outline: none; }
+.dev-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 94, 142, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 94, 142, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.dev-hud {
+  position: fixed;
+  right: 14px;
+  bottom: 64px;
+  z-index: 9996;
+  min-width: 250px;
+  max-width: min(420px, calc(100vw - 28px));
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text);
+  background: rgba(5, 11, 22, 0.92);
+  border: 1px solid #ff5e8e;
+  box-shadow: 4px 4px 0 rgba(255, 94, 142, 0.35);
+}
+.dev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0.6rem;
+  background: #ff5e8e;
+  color: #1a0710;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.dev-head button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  padding: 0 0.4rem;
+  cursor: pointer;
+}
+.dev-stats {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text-muted);
+}
+.dev-banner {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  z-index: 10001;
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  padding: 1.1rem 1.8rem;
+  font-family: var(--font-mono);
+  text-align: center;
+  color: #ffe14d;
+  background: #120614;
+  border: 3px solid #ffe14d;
+  box-shadow: 6px 6px 0 #ff5e8e;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: devBanner 2.4s steps(1, end) forwards;
+}
+.dev-banner strong { font-size: clamp(1.1rem, 3.2vw, 1.7rem); letter-spacing: 0.08em; }
+.dev-banner span { font-size: 0.8rem; letter-spacing: 0.14em; color: #ff9ec0; }
+@keyframes devBanner {
+  0%   { opacity: 0; }
+  4%   { opacity: 1; }
+  12%  { opacity: 0; }
+  18%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dev-banner { animation: none; }
 }

@@ -484,7 +484,7 @@ window.addEventListener('popstate', () => show(resolve(location.hash) || 'home',
 show(resolve(location.hash) || 'home', false);
 
 /* ─── easter egg: green-phosphor CRT ───
-   Type "matrix" anywhere (or in the terminal), or the Konami code.
+   Type "matrix" anywhere, or in the terminal.
    Toggles html.crt until reload; the flash hides the swap. */
 window.mzCRT = (on = !document.documentElement.classList.contains('crt')) => {
   const root = document.documentElement;
@@ -497,6 +497,68 @@ window.mzCRT = (on = !document.documentElement.classList.contains('crt')) => {
   flash.addEventListener('animationend', () => flash.remove());
   return on;
 };
+/* ─── easter egg: Konami code → cheat / dev mode ───
+   ↑↑↓↓←→←→BA shows a "cheat activated" banner and turns on a dev view:
+   dashed outlines on every box, a layout grid, and a HUD with FPS,
+   viewport, the open section and whatever the pointer is over.
+   The code again (or the HUD's exit button) turns it off. */
+window.mzDev = (() => {
+  const root = document.documentElement;
+  let hud, grid, raf = 0, frames = 0, last = 0, fps = 0;
+  const describe = el => {
+    if (!(el instanceof Element) || hud?.contains(el)) return '';
+    const cls = [...el.classList].slice(0, 2).map(c => '.' + c).join('');
+    const r = el.getBoundingClientRect();
+    return `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${cls}  ${Math.round(r.width)}×${Math.round(r.height)}`;
+  };
+  let hovered = '';
+  const onOver = e => { const d = describe(e.target); if (d) hovered = d; };
+  function paint(t) {
+    frames++;
+    if (t - last >= 500) {
+      fps = Math.round((frames * 1000) / (t - last));
+      frames = 0; last = t;
+      const panel = document.querySelector('.panel[data-panel]:not([hidden])')?.dataset.panel || 'home';
+      hud.querySelector('.dev-stats').textContent =
+        `FPS ${fps} · ${innerWidth}×${innerHeight} · /${panel}\n${hovered || 'hover something'}`;
+    }
+    raf = requestAnimationFrame(paint);
+  }
+  function banner(on) {
+    const b = document.createElement('div');
+    b.className = 'dev-banner';
+    b.setAttribute('role', 'status');
+    const t = document.createElement('strong'); t.textContent = on ? '★ CHEAT ACTIVATED ★' : 'CHEAT DEACTIVATED';
+    const s = document.createElement('span'); s.textContent = on ? '+30 LIVES · DEV MODE ON' : 'back to normal mode';
+    b.append(t, s);
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 2400);
+  }
+  function set(on) {
+    root.classList.toggle('dev', on);
+    if (on) {
+      grid = document.createElement('div'); grid.className = 'dev-grid';
+      hud = document.createElement('div'); hud.className = 'dev-hud';
+      const head = document.createElement('div'); head.className = 'dev-head';
+      const title = document.createElement('span'); title.textContent = 'DEV MODE · LIVES 30';
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = 'exit'; x.addEventListener('click', () => set(false));
+      head.append(title, x);
+      const stats = document.createElement('pre'); stats.className = 'dev-stats'; stats.textContent = `FPS -- · ${innerWidth}×${innerHeight}\nhover something`;
+      hud.append(head, stats);
+      document.body.append(grid, hud);
+      document.addEventListener('mouseover', onOver);
+      last = performance.now(); frames = 0;
+      raf = requestAnimationFrame(paint);
+    } else {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('mouseover', onOver);
+      hud?.remove(); grid?.remove(); hud = grid = null;
+    }
+    banner(on);
+    return on;
+  }
+  return (on = !root.classList.contains('dev')) => set(on);
+})();
 {
   const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
   let keys = [], typed = '';
@@ -511,6 +573,7 @@ window.mzCRT = (on = !document.documentElement.classList.contains('crt')) => {
     while (keys.length && KONAMI.slice(0, keys.length).join() !== keys.join()) keys.shift();
     if (keys.length > 4 && k.startsWith('arrow')) { e.preventDefault(); e.stopImmediatePropagation(); }
     typed = (typed + (k.length === 1 ? k : ' ')).slice(-6);
-    if (typed === 'matrix' || keys.length === KONAMI.length) { keys = []; typed = ''; window.mzCRT(); }
+    if (typed === 'matrix') { typed = ''; window.mzCRT(); }
+    if (keys.length === KONAMI.length) { keys = []; window.mzDev(); }
   }, true);
 }
