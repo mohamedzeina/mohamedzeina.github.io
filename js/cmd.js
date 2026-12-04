@@ -32,6 +32,35 @@
     return { name, slug: slug(name), panel, btn, detail: document.getElementById(btn.getAttribute('aria-controls')) };
   });
 
+  // Resolve a typed section name: exact name or alias first, then a unique prefix
+  // ("ab" → about, "wo" → work → experience). Returns { panel } or { options: [...] }.
+  function resolveSection(raw = '') {
+    const q = raw.toLowerCase().replace(/^\/+|\/+$/g, '');
+    if (!q) return { panel: 'home' };
+    const names = [...sections, ...Object.keys(sectionAlias)];
+    const exact = sectionAlias[q] || (sections.includes(q) ? q : null);
+    if (exact) return { panel: exact };
+    const panels = [...new Set(names.filter(n => n.startsWith(q)).map(n => sectionAlias[n] || n))];
+    return panels.length === 1 ? { panel: panels[0] } : { options: panels };
+  }
+  // Same for projects and jobs: exact slug, then unique prefix, then unique substring.
+  function resolveEntry(raw = '') {
+    const q = slug(raw);
+    if (!q) return { options: [] };
+    const exact = entries.find(e => e.slug === q);
+    if (exact) return { hit: exact };
+    for (const test of [e => e.slug.startsWith(q), e => e.slug.includes(q)]) {
+      const found = entries.filter(test);
+      if (found.length === 1) return { hit: found[0] };
+      if (found.length > 1) return { options: found.map(e => e.slug) };
+    }
+    return { options: [] };
+  }
+  const didYouMean = (cmd, what, options) =>
+    line(options.length
+      ? `${cmd}: ${what}: did you mean ${options.map(o => `${cmd} ${o}`).join(', ')}?`
+      : `${cmd}: ${what}: not found (try: ${cmd === 'open' ? 'ls projects' : 'ls'})`, 'cmd-err');
+
   /* ─── output ─── */
   function line(text = '', cls = '') {
     const row = document.createElement('div');
@@ -72,10 +101,10 @@
       desc: 'list sections, or what is in one',
       run([what]) {
         if (!what) { table(sections.map(s => [s + '/', s === 'home' ? '~' : ''])); return; }
-        const panel = sectionAlias[what] || what;
+        const { panel, options } = resolveSection(what);
+        if (!panel) return didYouMean('ls', what, options);
         const items = entries.filter(e => e.panel === panel);
-        if (!sections.includes(panel)) return line(`ls: ${what}: no such section`, 'cmd-err');
-        if (!items.length) return line(`(${panel} has no entries; try: cd ${what})`, 'cmd-dim');
+        if (!items.length) return line(`(${panel} has no entries; try: cd ${panel})`, 'cmd-dim');
         table(items.map(e => [e.slug, e.name]));
         line(`open one with: open ${items[0].slug}`, 'cmd-dim');
       },
@@ -83,9 +112,9 @@
     cd: {
       args: '<section>',
       desc: 'go to a section',
-      run([where = 'home']) {
-        const panel = sectionAlias[where] || where.replace(/\/$/, '');
-        if (!sections.includes(panel)) return line(`cd: ${where}: no such section`, 'cmd-err');
+      run([where = '']) {
+        const { panel, options } = resolveSection(where);
+        if (!panel) return didYouMean('cd', where, options);
         line(`→ /${panel}`, 'cmd-ok');
         later(() => { close(); goto(panel); });
       },
@@ -95,11 +124,11 @@
       desc: 'show a project or job',
       run([what]) {
         if (!what) return line('open: which one? try: ls projects', 'cmd-err');
-        const q = slug(what);
-        const hit = entries.find(e => e.slug === q) || entries.find(e => e.slug.startsWith(q)) || entries.find(e => e.slug.includes(q));
+        const { hit, options } = resolveEntry(what);
         if (!hit) {
-          if (sections.includes(sectionAlias[q] || q)) return commands.cd.run([q]);
-          return line(`open: ${what}: not found (try: ls projects)`, 'cmd-err');
+          const sec = resolveSection(what);
+          if (sec.panel && !options.length) return commands.cd.run([sec.panel]);
+          return didYouMean('open', what, options);
         }
         line(`→ ${hit.name}`, 'cmd-ok');
         hit.detail?.querySelectorAll('.project-links a[href], .md-detail > a[href]:not(.project-preview)').forEach(a => linkLine(a.textContent.trim().replace(/\s+/g, ' ') || a.href, a.href));
@@ -160,9 +189,10 @@
 
   /* ─── suggestions ─── */
   const suggestions = [
-    ...Object.entries(commands).filter(([k, c]) => !c.hidden && !c.args).map(([k, c]) => ({ text: k, desc: c.desc })),
+    // commands that run on their own (no args, or optional ones like ls [section])
+    ...Object.entries(commands).filter(([, c]) => !c.hidden && (!c.args || c.args.startsWith('['))).map(([k, c]) => ({ text: k, desc: c.desc })),
+    ...sections.filter(s => entries.some(e => e.panel === s)).map(s => ({ text: `ls ${s}`, desc: `list ${s}` })),
     ...sections.map(s => ({ text: `cd ${s}`, desc: 'go to section' })),
-    { text: 'ls projects', desc: 'list projects' },
     ...entries.map(e => ({ text: `open ${e.slug}`, desc: e.name })),
   ];
   let shown = [], active = 0;
@@ -171,7 +201,11 @@
 
   function suggest() {
     const q = input.value.trim().toLowerCase();
-    shown = (q ? suggestions.filter(s => s.text.includes(q) || s.desc.toLowerCase().includes(q)) : suggestions).slice(0, 7);
+    // rank: name starts with the input, then name contains it, then description matches
+    const rank = s => (s.text.startsWith(q) ? 0 : s.text.includes(q) ? 1 : s.desc.toLowerCase().includes(q) ? 2 : -1);
+    shown = (q
+      ? suggestions.map((s, i) => ({ s, i, r: rank(s) })).filter(x => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.s)
+      : suggestions).slice(0, 7);
     active = Math.min(active, Math.max(0, shown.length - 1));
     list.replaceChildren(...shown.map((s, i) => {
       const li = document.createElement('li');
@@ -191,10 +225,13 @@
   }
 
   function submit() {
-    // Enter runs what's typed; if it isn't a command, run the highlighted suggestion instead
-    const typed = input.value.trim();
-    const isCmd = commands[typed.split(/\s+/)[0]?.toLowerCase()];
-    const pick = !isCmd && shown[active] ? shown[active].text : typed;
+    // Enter runs the highlighted suggestion when the input is the start of it ("cd ab" →
+    // "cd about"), or when the input isn't a command at all; otherwise it runs what's typed.
+    const typed = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    const sel = shown[active];
+    const isCmd = commands[typed.split(' ')[0]];
+    const extends_ = sel && typed.includes(' ') && sel.text.startsWith(typed); // an argument is being typed
+    const pick = sel && (extends_ || !isCmd) ? sel.text : input.value.trim();
     input.value = '';
     hIdx = -1; active = 0;
     run(pick);
