@@ -158,6 +158,12 @@
     },
     github: { desc: 'open github', run() { line('opening github…', 'cmd-ok'); window.open(LINKS.github, '_blank', 'noopener'); } },
     linkedin: { desc: 'open linkedin', run() { line('opening linkedin…', 'cmd-ok'); window.open(LINKS.linkedin, '_blank', 'noopener'); } },
+    uptime: {
+      desc: 'session id and time since load',
+      run() {
+        line(`up ${window.mzUptime?.() ?? '00:00:00'},  1 user,  session ${window.mzSession ?? 'unknown'}`);
+      },
+    },
     clear: { desc: 'clear the screen', run() { out.replaceChildren(); } },
     reboot: { desc: 'run the boot sequence again', run() { line('rebooting…', 'cmd-ok'); later(() => location.reload()); } },
     exit: { desc: 'close the terminal', run() { close(); } },

@@ -479,6 +479,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .sys-grow { margin-left: auto; color: var(--accent); }
 .sys-val { color: var(--text); font-weight: 500; }
+#sys-session { text-transform: none; }  /* keep the 0x lowercase */
 .sys-dot {
   width: 7px; height: 7px;
   background: var(--accent2);
@@ -2218,6 +2219,10 @@ html:not(.js) .pager { visibility: hidden; }
   }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links li a { padding: 0.6rem 0.75rem; }
+}
+
+@media (max-width: 1180px) {
+  .sys-hide-md { display: none; }
 }
 
 @media (max-width: 768px) {

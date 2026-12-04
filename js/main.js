@@ -59,6 +59,35 @@ if (sysTime) {
   setInterval(tick, 1000);
 }
 
+/* ─── session id and uptime ───
+   A made-up id that lasts for the tab (it survives a reload), and the
+   time since this page loaded. Both are for flavor; cmd.js prints them
+   for "uptime". */
+window.mzSession = (() => {
+  let id;
+  try { id = sessionStorage.getItem('mz.session'); } catch {}
+  if (!id) {
+    const hex = () => Math.floor(Math.random() * 0x10000).toString(16).toUpperCase().padStart(4, '0');
+    id = `0x${hex()}-${hex()}`;
+    try { sessionStorage.setItem('mz.session', id); } catch {}
+  }
+  return id;
+})();
+window.mzUptime = () => {
+  const s = Math.floor(performance.now() / 1000);
+  return [s / 3600, (s % 3600) / 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
+};
+{
+  const sessEl = document.getElementById('sys-session');
+  const upEl = document.getElementById('sys-up');
+  if (sessEl) sessEl.textContent = window.mzSession;
+  if (upEl) {
+    const tick = () => { upEl.textContent = window.mzUptime(); };
+    tick();
+    setInterval(tick, 1000);
+  }
+}
+
 
 /* ─── stat counter (animates when home opens) ────── */
 function formatStat(value, target) {
