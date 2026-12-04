@@ -148,8 +148,9 @@
         go(SECTIONS[s], s === 'home' ? '~' : '/' + s);
       },
       cat: function (arg) {
-        if (/^res/.test(arg || '')) return go('/resume.pdf', 'resume.pdf');
-        say('cat: ' + (arg || '') + ': no such file  (try: cat resume)', 'err');
+        if (!arg) return say('cat: which file?  (try: cat resume)', 'err');
+        if (/^res/.test(arg)) return go('/resume.pdf', 'resume.pdf');
+        say('cat: ' + arg + ': no such file  (try: cat resume)', 'err');
       },
       open: function (arg) { COMMANDS.cd(arg); },
       mail: function () {

@@ -303,6 +303,7 @@
     ...entries.map(e => ({ text: `open ${e.slug}`, desc: e.name })),
   ];
   let shown = [], active = 0;
+  let picked = false; // the highlight was moved with ↑/↓ since the last edit
   const history = [];
   let hIdx = -1;
 
@@ -332,26 +333,36 @@
   }
 
   function submit() {
-    // Enter runs the highlighted suggestion when the input is the start of it ("cd ab" →
-    // "cd about"), or when the input isn't a command at all; otherwise it runs what's typed.
-    const typed = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    // What Enter runs, in order:
+    //  1. a suggestion picked with ↑/↓, as picked;
+    //  2. what's typed, if it is itself a suggestion ("ls", "cd about");
+    //  3. the highlighted suggestion, if it completes what's typed ("cat" → "cat resume",
+    //     "cd ab" → "cd about");
+    //  4. what's typed, if it starts with a command ("sudo hire mohamed", "sound on");
+    //  5. the highlighted suggestion, for anything else ("tick" → "open tickethub");
+    //  6. what's typed (prints "command not found").
+    const raw = input.value.trim();
+    const typed = raw.toLowerCase().replace(/\s+/g, ' ');
     const sel = shown[active];
-    const isCmd = commands[typed.split(' ')[0]];
-    const extends_ = sel && typed.includes(' ') && sel.text.startsWith(typed); // an argument is being typed
-    const pick = sel && (extends_ || !isCmd) ? sel.text : input.value.trim();
+    let pick = raw;
+    if (sel && picked) pick = sel.text;
+    else if (suggestions.some(s => s.text === typed)) pick = typed;
+    else if (sel && sel.text.startsWith(typed)) pick = sel.text;
+    else if (commands[typed.split(' ')[0]]) pick = raw;
+    else if (sel) pick = sel.text;
     input.value = '';
-    hIdx = -1; active = 0;
+    hIdx = -1; active = 0; picked = false;
     run(pick);
     suggest();
   }
 
-  input.addEventListener('input', () => { active = 0; hIdx = -1; suggest(); });
+  input.addEventListener('input', () => { active = 0; hIdx = -1; picked = false; suggest(); });
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); submit(); }
     else if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'Tab') {
       e.preventDefault();
-      if (shown[active]) { input.value = shown[active].text + (shown[active].text.endsWith(' ') ? '' : ' '); suggest(); }
+      if (shown[active]) { input.value = shown[active].text + (shown[active].text.endsWith(' ') ? '' : ' '); active = 0; picked = false; suggest(); }
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const dir = e.key === 'ArrowDown' ? 1 : -1;
@@ -359,6 +370,7 @@
       if (!input.value && dir < 0 && history.length) { hIdx = Math.min(history.length - 1, hIdx + 1); input.value = history[hIdx]; suggest(); return; }
       if (!shown.length) return;
       active = (active + dir + shown.length) % shown.length;
+      picked = true;
       suggest();
     } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.replaceChildren(); }
   });
