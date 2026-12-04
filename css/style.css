@@ -615,35 +615,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   pointer-events: none;
 }
 
-/* drone swarm canvas (js/swarm.js), behind the hero's content */
-.swarm-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.swarm {
-  width: 100%;
-  height: 100%;
-  display: block;
-  opacity: 0.6;
-  /* keep the swarm faint behind the name and bio, fuller toward the edges */
-  -webkit-mask-image: radial-gradient(ellipse 45% 60% at 32% 50%, rgba(0,0,0,0.35), #000 85%);
-  mask-image: radial-gradient(ellipse 45% 60% at 32% 50%, rgba(0,0,0,0.35), #000 85%);
-}
-.swarm-hud {
-  position: absolute;
-  right: 2rem;
-  bottom: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  color: var(--text-dim);
-}
-.swarm-hud[data-wp]::after { content: '  ·  ' attr(data-wp); color: var(--accent2); }
-html:not(.js) .swarm-layer { display: none; }
-@media (max-width: 768px) { .swarm-hud { display: none; } .swarm { opacity: 0.45; } }
-
 .hero-grid {
   position: relative;
   max-width: var(--max-width);

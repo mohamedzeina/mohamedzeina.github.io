@@ -31,7 +31,7 @@
     ['ok', `mounted /experience (${count('experience')} entries)`],
     ['ok', `mounted /projects (${count('projects')} entries)`],
     ['ok', 'linked npm registry: iett-mcp, jsnote-zeina'],
-    ['ok', 'mavlink: drone.swarm link up'],
+    ['ok', 'mavlink: telemetry link up'],
     ['ok', 'started open_to_work.service'],
   ];
 

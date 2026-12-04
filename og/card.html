@@ -24,7 +24,6 @@
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(ellipse 75% 80% at 30% 45%, #000 25%, transparent 80%);
   }
-  canvas { position: absolute; inset: 0; }
   .bar {
     position: absolute; top: 0; left: 0; right: 0; height: 44px;
     background: #050b16; border-bottom: 1px solid #1f3050;
@@ -57,7 +56,6 @@
 </head>
 <body>
   <div class="grid"></div>
-  <canvas id="swarm" width="1200" height="630"></canvas>
   <div class="bar">
     <span><span class="dot"></span>SYS.ONLINE</span>
     <span>LOC <b>IST / 41.0°N</b></span>
@@ -73,28 +71,5 @@
     <span class="url">mohamedzeina.github.io</span>
     <span class="stack"><b>TypeScript</b> · Node · Python · Kubernetes · MAVLink</span>
   </div>
-<script>
-  // A still frame of a drone formation on the right, with flight trails.
-  const c = document.getElementById('swarm').getContext('2d');
-  let s = 7;
-  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const cx = 930, cy = 330;
-  for (let i = 0; i < 46; i++) {
-    const a = rnd() * Math.PI * 2, r = 40 + rnd() * 190;
-    const x = cx + Math.cos(a) * r * 1.15, y = cy + Math.sin(a) * r * 0.85;
-    const h = a + Math.PI / 2 + (rnd() - 0.5) * 0.5;
-    const len = 18 + rnd() * 36;
-    const g = c.createLinearGradient(x, y, x - Math.cos(h) * len, y - Math.sin(h) * len);
-    g.addColorStop(0, 'rgba(100,255,218,0.55)');
-    g.addColorStop(1, 'rgba(100,255,218,0)');
-    c.strokeStyle = g; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(h) * len, y - Math.sin(h) * len); c.stroke();
-    const lead = i % 9 === 0;
-    c.fillStyle = lead ? '#d4ff4d' : '#64ffda';
-    c.shadowColor = c.fillStyle; c.shadowBlur = lead ? 12 : 6;
-    c.beginPath(); c.arc(x, y, lead ? 3.4 : 2.2, 0, Math.PI * 2); c.fill();
-    c.shadowBlur = 0;
-  }
-</script>
 </body>
 </html>
