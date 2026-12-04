@@ -31,6 +31,7 @@ js/live.js        GitHub and npm data
 fonts/            JetBrains Mono and Space Grotesk, served from the site, latin and latin-ext subsets
 img/previews/     project screenshots
 scripts/stamp.sh  adds a file hash to each CSS/JS link
+tests/            browser tests (npm test)
 resume.tex / .pdf the resume, and its LaTeX source
 ```
 
@@ -42,6 +43,16 @@ python3 -m http.server 8000
 ```
 
 Opening `index.html` straight from disk mostly works. Browsers block fonts loaded over `file://`, though, so use a local server.
+
+## Tests
+
+```sh
+npm install   # once: puppeteer-core, which drives your installed Chrome
+npm test      # everything, about two minutes
+npm test -- terminal   # only files whose name matches
+```
+
+The tests drive Chrome against a local server that handles missing pages the way GitHub Pages does. The GitHub and npm APIs answer with fixed sample data, so a run is offline-safe and never hits rate limits. They cover the boot loader, shortcuts, the terminal's autocomplete, live data, sound, fonts, the 404 page, phone layouts and the status bar at 14 widths. They also check that the `?v=` hashes are current. If Chrome isn't in the usual place, set `CHROME_PATH`.
 
 ## Deploying
 
