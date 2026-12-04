@@ -294,6 +294,7 @@ document.querySelectorAll('.hero-name, .sec-title, .contact-title').forEach(h =>
 
 /* ─── tabbed sections (one view, no page scroll) ──── */
 const panels = [...document.querySelectorAll('.panel[data-panel]')];
+panels.forEach(p => p.setAttribute('tabindex', '-1')); // focus targets for keyboard paging
 const order = panels.map(p => p.dataset.panel);
 const tabLinks = document.querySelectorAll('[data-tab]');
 const pagerPos = document.getElementById('pager-pos');
@@ -309,7 +310,7 @@ function resolve(hash) {
   return order.includes(key) ? key : null;
 }
 
-function show(name, push = true) {
+function show(name, push = true, focus = false) {
   if (!order.includes(name)) name = 'home';
   if (name === current) return;
   const from = order.indexOf(current);
@@ -319,6 +320,9 @@ function show(name, push = true) {
     const on = p.dataset.panel === name;
     p.hidden = !on;
     if (on) p.scrollTop = 0;
+    // Keyboard paging moves focus into the new panel, so the tab or pager button that was
+    // focused before doesn't keep its focus ring (arrow keys make browsers show it).
+    if (on && focus) p.focus({ preventScroll: true });
   });
   // Switch panels inside a view transition (see "panel transitions" in the CSS): the old
   // panel glitches out and the new one wipes in from the side you're heading towards.
@@ -354,9 +358,9 @@ function show(name, push = true) {
   }
 }
 
-function step(dir) {
+function step(dir, focus = false) {
   const idx = order.indexOf(current) + dir;
-  if (idx >= 0 && idx < order.length) show(order[idx]);
+  if (idx >= 0 && idx < order.length) show(order[idx], true, focus);
 }
 
 // any in-page link pointing at a panel switches tabs instead of scrolling
@@ -375,8 +379,8 @@ pagerNext?.addEventListener('click', () => step(1));
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1, true); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1, true); }
 });
 
 window.addEventListener('popstate', () => show(resolve(location.hash) || 'home', false));
