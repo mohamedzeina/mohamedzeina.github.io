@@ -626,3 +626,22 @@ window.mzDev = (() => {
     if (keys.length === KONAMI.length) { keys = []; window.mzDev(); }
   }, true);
 }
+
+/* ─── tab title while you're away ───
+   Switching to another tab shows "connection idle"; coming back flashes
+   "reconnected" for a moment, then the section's own title returns. */
+{
+  let saved = null, timer = 0;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (document.hidden) {
+      if (saved === null) saved = document.title;
+      document.title = '[mz/] connection idle_';
+    } else if (saved !== null) {
+      const back = saved;
+      saved = null;
+      document.title = '[mz/] reconnected ✓';
+      timer = setTimeout(() => { document.title = back; }, 1400);
+    }
+  });
+}

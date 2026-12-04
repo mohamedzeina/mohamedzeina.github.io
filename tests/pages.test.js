@@ -44,4 +44,20 @@ module.exports = {
     const hud = await fit('.dev-hud');
     assert.ok(hud.inside, 'HUD inside the screen');
   },
+
+  async 'tab title says idle while away, reconnected on return, then the section title'({ open, sleep, assert }) {
+    const page = await open('/#projects', { reducedMotion: true });
+    const title = await page.title();
+    assert.equal(title, 'projects // Mohamed Zeina');
+    const vis = hidden => page.evaluate(h => {
+      Object.defineProperty(document, 'hidden', { value: h, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+    await vis(true);
+    assert.equal(await page.title(), '[mz/] connection idle_');
+    await vis(false);
+    assert.match(await page.title(), /reconnected/);
+    await sleep(1600);
+    assert.equal(await page.title(), title);
+  },
 };
