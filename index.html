@@ -38,13 +38,16 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════ BOOT LOADER (first visit) ═══════════════════════════ -->
+  <!-- ═══════════════════════════ BOOT LOADER (every load, see js/boot.js) ═══════════════════════════ -->
   <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Loading screen: hold space to enter, or press Enter to skip" tabindex="-1">
+    <div class="boot-shutter boot-shutter--top" aria-hidden="true"></div>
+    <div class="boot-shutter boot-shutter--bottom" aria-hidden="true"></div>
+    <div class="boot-seam" aria-hidden="true"></div>
     <div class="boot-inner">
       <div class="boot-log" aria-hidden="true"></div>
       <div class="boot-gate" hidden>
         <p class="boot-prompt"><span class="prompt-arrow">&gt;</span> <span class="boot-key">HOLD <kbd>SPACE</kbd></span><span class="boot-touch">PRESS &amp; HOLD</span> TO BOOT<span class="boot-caret">_</span></p>
-        <p class="boot-bar" aria-hidden="true">[<span class="boot-meter">░░░░░░░░░░░░░░░░░░░░░░░░</span>]<span class="boot-pct">  0%</span></p>
+        <p class="boot-bar" aria-hidden="true">[<span class="boot-track"><span class="boot-fill"></span></span>]<span class="boot-pct">  0%</span></p>
         <button class="boot-skip" type="button">skip <kbd class="boot-key">enter</kbd></button>
       </div>
     </div>

@@ -15,11 +15,12 @@
 
   const log = el.querySelector('.boot-log');
   const gate = el.querySelector('.boot-gate');
-  const meter = el.querySelector('.boot-meter');
+  const track = el.querySelector('.boot-track');
+  const prompt = el.querySelector('.boot-prompt');
   const pct = el.querySelector('.boot-pct');
   const skip = el.querySelector('.boot-skip');
 
-  const CELLS = 24, FILL_MS = 1500, DRAIN_MS = 600;
+  const FILL_MS = 1500, DRAIN_MS = 600;
   let holding = false, p = 0, last = 0, done = false, raf = 0;
 
   const count = id => document.querySelectorAll(`#${id} .md-item`).length;
@@ -75,9 +76,9 @@
   })();
 
   // hold-to-boot meter: fills while held, drains when released
+  // The fill is clipped continuously (CSS --p), so it glides across the segments.
   function render() {
-    const n = Math.round(p * CELLS);
-    meter.textContent = '█'.repeat(n) + '░'.repeat(CELLS - n);
+    track.style.setProperty('--p', p.toFixed(4));
     pct.textContent = String(Math.round(p * 100)).padStart(3, ' ') + '%';
   }
 
@@ -91,24 +92,42 @@
     raf = requestAnimationFrame(loop);
   }
 
-  function boot() {
+  // Exit sequence (classes are styled in the CSS):
+  //   granted: the bar turns lime and the prompt reads ACCESS GRANTED (only after a full hold)
+  //   glitch:  the log jitters, splits and collapses
+  //   seam:    a lime line draws across the middle of the screen
+  //   open:    the screen splits along it like shutters, and the site powers on behind
+  function boot(fast = false) {
     if (done) return;
     done = true;
     cancelAnimationFrame(raf);
-    p = 1; render();
-    el.classList.add('leaving');
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('keyup', onKeyUp, true);
-    // Hand the page over halfway through the wipe, so the hero rises in as it clears.
-    setTimeout(() => { root.classList.add('booted'); finish(); }, 450);
-    setTimeout(() => el.remove(), 1000);
+
+    const granted = !fast && !gate.hidden;
+    if (granted) {
+      p = 1; render();
+      el.classList.add('granted');
+      const arrow = prompt.querySelector('.prompt-arrow');
+      prompt.replaceChildren(arrow, ' ACCESS GRANTED');
+    }
+    const at = granted ? 420 : 0;
+    const later = (ms, fn) => setTimeout(fn, at + ms);
+    later(0, () => el.classList.add('glitch'));
+    later(200, () => el.classList.add('seam'));
+    later(480, () => {
+      el.classList.add('open');
+      root.classList.add('booted', 'powering');
+      finish();
+    });
+    later(1600, () => { el.remove(); root.classList.remove('powering'); });
   }
 
   // Swallow keys while the loader is up, so ←/→ and Space don't reach the page behind it.
   function onKey(e) {
     e.stopPropagation();
     if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (!gate.hidden) holding = true; }
-    else if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); boot(); }
+    else if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); boot(true); }
   }
   function onKeyUp(e) {
     e.stopPropagation();
@@ -123,7 +142,7 @@
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, () => { holding = false; }));
   el.addEventListener('contextmenu', e => e.preventDefault()); // long-press on touch
-  skip.addEventListener('click', boot);
+  skip.addEventListener('click', () => boot(true));
 
   el.focus({ preventScroll: true });
 })();
