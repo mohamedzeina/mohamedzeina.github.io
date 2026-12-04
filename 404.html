@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- GitHub Pages serves this for any missing path, at any depth, so every URL here is absolute. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 // Mohamed Zeina</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07101e; --bg-deep: #050b16; --border: #1f3050; --border-hot: #2b426d;
+      --text: #e9eef8; --muted: #7d8aa3; --dim: #5a6a85;
+      --accent: #64ffda; --accent2: #d4ff4d; --err: #ff7b72;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      background: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      background-size: 80px 80px;
+      color: var(--text);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+      line-height: 1.7;
+    }
+    .win {
+      width: min(640px, 100%);
+      background: var(--bg-deep);
+      border: 1px solid var(--border-hot);
+      box-shadow: 8px 8px 0 var(--border);
+    }
+    .head {
+      display: flex; align-items: center; gap: 0.45rem;
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted); font-size: 0.75em;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-hot); }
+    .dot:nth-child(1) { background: #ff5e6c; } .dot:nth-child(2) { background: #e3b341; } .dot:nth-child(3) { background: #56d364; }
+    .head span:last-child { margin-left: 0.6rem; }
+    .body { padding: 1.2rem 1.3rem 1.4rem; }
+    .big { font-size: clamp(3.4rem, 12vw, 5.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: #fff; margin: 0.2rem 0 1rem; }
+    .big span { color: var(--accent2); }
+    .ps1 { color: var(--dim); } .ps1 b { color: var(--accent); font-weight: 400; } .ps1 i { color: var(--accent2); font-style: normal; }
+    .err { color: var(--err); }
+    .muted { color: var(--muted); }
+    .path { color: var(--text); word-break: break-all; }
+    ul { list-style: none; margin-top: 0.4rem; }
+    li { display: grid; grid-template-columns: 11.5em 1fr; gap: 0.5rem; }
+    a { justify-self: start; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(100,255,218,0.3); }
+    a:hover { color: var(--accent2); border-color: var(--accent2); }
+    a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+    li span { color: var(--dim); }
+    .gap { margin-top: 1rem; }
+    .caret { color: var(--accent2); animation: blink 1s steps(2, end) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+    @media (max-width: 480px) { li { grid-template-columns: 1fr; gap: 0; margin-bottom: 0.3rem; } }
+  </style>
+</head>
+<body>
+  <main class="win">
+    <div class="head" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>~/portfolio — zsh</span></div>
+    <div class="body">
+      <p class="big">404<span>.</span></p>
+      <p><span class="ps1"><b>visitor@mz</b>:<i>~</i>$</span> cd <span class="path" id="path">/that-page</span></p>
+      <p class="err">zsh: no such file or directory: <span id="path2">/that-page</span></p>
+      <p class="muted gap">This page doesn't exist, or it moved. Try one of these:</p>
+      <ul>
+        <li><a href="/" id="home">cd ~</a><span>home, press enter</span></li>
+        <li><a href="/#projects">cd projects</a><span>things I've built</span></li>
+        <li><a href="/#experience">cd work</a><span>where I've worked</span></li>
+        <li><a href="/resume.pdf">cat resume.pdf</a><span>the short version</span></li>
+        <li><a href="/#contact">mail mohamed</a><span>tell me about the broken link</span></li>
+      </ul>
+      <p class="gap"><span class="ps1"><b>visitor@mz</b>:<i>~</i>$</span> <span class="caret">_</span></p>
+    </div>
+  </main>
+  <script>
+    // Show the path that was asked for, and let Enter go home.
+    var p = decodeURIComponent(location.pathname + location.search);
+    if (p.length > 60) p = p.slice(0, 57) + '…';
+    document.getElementById('path').textContent = p;
+    document.getElementById('path2').textContent = p;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !(e.target instanceof HTMLAnchorElement)) location.href = '/';
+    });
+  </script>
+</body>
+</html>
