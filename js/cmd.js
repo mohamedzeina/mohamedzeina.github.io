@@ -102,7 +102,7 @@
           return line(`open: ${what}: not found (try: ls projects)`, 'cmd-err');
         }
         line(`→ ${hit.name}`, 'cmd-ok');
-        hit.detail?.querySelectorAll('a[href]').forEach(a => linkLine(a.textContent.trim().replace(/\s+/g, ' ') || a.href, a.href));
+        hit.detail?.querySelectorAll('.project-links a[href], .md-detail > a[href]:not(.project-preview)').forEach(a => linkLine(a.textContent.trim().replace(/\s+/g, ' ') || a.href, a.href));
         later(() => { close(); goto(hit.panel); hit.btn.click(); });
       },
     },
