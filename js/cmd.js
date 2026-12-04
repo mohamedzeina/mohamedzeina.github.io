@@ -132,6 +132,8 @@
   /* ─── commands ─── */
   const goto = name => document.querySelector(`a[data-tab="${name}"]`)?.click();
   const later = fn => setTimeout(fn, 380); // let the reply show before the palette closes
+  // Opens a mail draft. A named hook so the tests can catch it instead of the OS mail app.
+  window.mzCompose = url => { location.href = url; };
 
   const commands = {
     help: {
@@ -271,7 +273,7 @@
         for (let i = 0; i < 8; i++) { await new Promise(r => setTimeout(r, 70)); pw.textContent += '•'; }
         line('access granted. opening a draft…', 'cmd-ok');
         window.mzSecret?.('sudo');
-        later(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Let's talk: a role for you")}`; });
+        later(() => window.mzCompose(`mailto:${EMAIL}?subject=${encodeURIComponent("Let's talk: a role for you")}`));
       },
     },
   };
