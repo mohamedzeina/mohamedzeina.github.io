@@ -617,33 +617,38 @@
               <span class="md-name">TicketHub</span>
               <span class="md-sub">microservices · k8s · stripe</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
+            <button class="md-item" role="tab" id="proj-tab-8" aria-controls="proj-8">
               <span class="md-idx">02</span>
+              <span class="md-name">Steadio <span class="published-badge" title="Released for macOS">MACOS</span></span>
+              <span class="md-sub">swift · coreaudio · macos</span>
+            </button>
+            <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
+              <span class="md-idx">03</span>
               <span class="md-name">İETT MCP <span class="published-badge">NPM</span></span>
               <span class="md-sub">mcp · typescript · transit</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-2" aria-controls="proj-2">
-              <span class="md-idx">03</span>
+              <span class="md-idx">04</span>
               <span class="md-name">Hearsay <span class="live-badge" title="Has a live demo">LIVE</span></span>
               <span class="md-sub">next.js · postgres · prisma</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-3" aria-controls="proj-3">
-              <span class="md-idx">04</span>
+              <span class="md-idx">05</span>
               <span class="md-name">Dispatches <span class="live-badge" title="Has a live demo">LIVE</span></span>
               <span class="md-sub">graphql · mongodb · react</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-4" aria-controls="proj-4">
-              <span class="md-idx">05</span>
+              <span class="md-idx">06</span>
               <span class="md-name">JSNote <span class="published-badge">NPM</span></span>
               <span class="md-sub">react · esbuild-wasm · monaco</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-6" aria-controls="proj-6">
-              <span class="md-idx">06</span>
+              <span class="md-idx">07</span>
               <span class="md-name">Noblecart <span class="live-badge" title="Has a live demo">LIVE</span></span>
               <span class="md-sub">express · three.js · stripe</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-5" aria-controls="proj-5">
-              <span class="md-idx">07</span>
+              <span class="md-idx">08</span>
               <span class="md-name">Multi-Docker Fibonacci</span>
               <span class="md-sub">docker · aws · ci/cd</span>
             </button>
@@ -671,6 +676,34 @@
               <span class="tag tag-db">MongoDB</span>
               <span class="tag tag-back">Stripe</span>
               <span class="tag tag-ml">OpenTelemetry</span>
+            </div>
+          </article>
+
+          <article class="md-detail" role="tabpanel" id="proj-8" aria-labelledby="proj-tab-8" hidden>
+            <div class="project-top">
+              <h3 class="project-title">Steadio <span class="published-badge" title="Released for macOS">MACOS</span></h3>
+              <div class="project-links">
+                <a href="https://github.com/mohamedzeina/Steadio" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://mohamedzeina.github.io/Steadio/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> site</a>
+              </div>
+            </div>
+            <a class="project-preview" href="https://mohamedzeina.github.io/Steadio/" target="_blank" rel="noopener noreferrer" aria-label="Open the Steadio website">
+              <span class="pp-bar" aria-hidden="true"><span class="pp-dots"><i></i><i></i><i></i></span><span class="pp-url">mohamedzeina.github.io/Steadio</span><span class="pp-go">open ↗</span></span>
+              <img src="img/previews/steadio.webp" alt="Screenshot of the Steadio website: the app icon, a download button and the tagline" width="1280" height="800" loading="lazy" decoding="async" />
+            </a>
+            <ul class="exp-bullets">
+              <li>macOS menu bar app in <span class="accent">Swift 6 and SwiftUI</span> that keeps audio devices where the user wants them: ranked outputs and inputs, keeping the Mac's mic when AirPods connect (so music isn't dropped to call quality), rules for running apps and connected displays, and a lid-closed fallback</li>
+              <li>Built on CoreAudio's C <span class="accent">HAL API</span> behind typed wrappers and an <code class="inline-code">AsyncStream</code> of deduplicated property-listener events; works out whether macOS, the user or Steadio changed a device from timing, waits for macOS to settle before correcting it, and backs off when something keeps undoing it</li>
+              <li>Decision logic is a pure policy engine tested against a fake audio system with <span class="accent">173 Swift Testing tests</span>; ships as a universal DMG with <span class="accent">Sparkle</span> EdDSA-signed auto-updates, a Homebrew tap and its own website, with CI on GitHub Actions</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag tag-lang">Swift</span>
+              <span class="tag tag-front">SwiftUI</span>
+              <span class="tag tag-back">CoreAudio</span>
+              <span class="tag tag-back">IOKit</span>
+              <span class="tag tag-lang">Swift Concurrency</span>
+              <span class="tag tag-devops">Sparkle</span>
+              <span class="tag tag-devops">GitHub Actions</span>
             </div>
           </article>
 
