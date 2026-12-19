@@ -1,0 +1,88 @@
+module.exports = {
+  async 'tours: view images, navigate and zoom without changing panels'({ open, assert }) {
+    const page = await open('/#projects');
+    await page.click('#proj-tab-2');
+    await page.waitForFunction(() => document.querySelector('#proj-2 .tour-screen img')?.naturalWidth > 0);
+    await page.click('#proj-2 .tour-expand');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('.tour-content img')?.naturalWidth > 0);
+    assert.match(await page.$eval('#tour-title', e => e.textContent), /Hearsay .*Post/);
+    assert.equal(await page.evaluate(() => location.hash), '#projects');
+    await page.click('.tour-content button');
+    assert.equal(await page.$eval('.tour-content button', e => e.getAttribute('aria-pressed')), 'true');
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.$eval('#tour-title', e => e.textContent), /Hearsay .*Replies/);
+    await page.waitForFunction(() => document.querySelector('.tour-content img')?.naturalHeight > 0);
+    assert.equal(await page.$('.tour-content .thread-frame'), null);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#tour-viewer', { hidden: true });
+    assert.ok(await page.$eval('.thread-frame span', frame =>
+      frame.clientWidth > frame.clientHeight && frame.querySelector('img').height > frame.clientHeight));
+    await page.click('#proj-tab-6');
+    await page.waitForSelector('#proj-6 video');
+    await page.$eval('#proj-6 video', video => video.play());
+    await page.click('#proj-6 [data-media*="cart-drawer"]');
+    assert.equal(await page.$('#proj-6 video'), null);
+  },
+
+  async 'tours: mobile sample data and all Dispatches screens load'({ open, assert }) {
+    const page = await open('/#projects', { width: 320, height: 844, mobile: true, reducedMotion: true });
+    await page.select('.project-picker select', '4');
+    assert.match(await page.$eval('#proj-3 .tour-label', e => e.textContent), /Sample data/);
+    for (const button of await page.$$('#proj-3 [data-media]')) {
+      await button.tap();
+      await page.waitForFunction(() => document.querySelector('#proj-3 .tour-screen img')?.naturalWidth > 0);
+      assert.equal(await button.evaluate(e => e.getAttribute('aria-pressed')), 'true');
+    }
+    await page.tap('#proj-3 .tour-expand');
+    assert.match(await page.$eval('#tour-title', e => e.textContent), /Profile/);
+    await page.tap('[aria-label="Close preview"]');
+    assert.ok(!await page.$eval('#tour-viewer', e => e.open));
+  },
+
+  async 'checkout walkthrough cycles and engineering notes expand'({ open, assert }) {
+    const page = await open('/#projects');
+    for (const state of ['HELD', 'SOLD', 'LEFT']) {
+      await page.click('.checkout-flow button');
+      assert.equal(await page.$eval('.ticket-stub span', e => e.textContent), state);
+      assert.equal(await page.$$eval('.checkout li:not([hidden])', els => els.length), 1);
+    }
+    await page.click('#proj-1 summary');
+    assert.ok(await page.$eval('#proj-1 details', e => e.open));
+    await page.click('#proj-tab-8');
+    assert.ok(!await page.$eval('#proj-1 details', e => e.open));
+    await page.evaluate(() => document.querySelector('.project-film').play());
+    await page.click('#proj-tab-7');
+    assert.ok(await page.$eval('.project-film', e => e.paused));
+  },
+
+  async 'mobile project picker stays in sync with tabs and notebook example'({ open, assert }) {
+    const page = await open('/#projects', { mobile: true, width: 320, height: 844, reducedMotion: true });
+    const selected = () => page.$eval('#projects .md-detail:not([hidden])', e => e.id);
+    await page.tap('[aria-label="Previous project"]');
+    assert.equal(await selected(), 'proj-5');
+    await page.tap('[aria-label="Next project"]');
+    assert.equal(await selected(), 'proj-1');
+    const ids = await page.$$eval('#projects .md-item', els => els.map(e => e.getAttribute('aria-controls')));
+    for (const [i, id] of ids.entries()) {
+      await page.select('.project-picker select', String(i));
+      assert.equal(await selected(), id);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320 &&
+        document.querySelector('#projects').scrollWidth <= 320), id);
+    }
+    await page.select('.project-picker select', '5');
+    await page.tap('[aria-label="Increase seats"]');
+    assert.equal(await page.$eval('.notebook output', e => e.textContent), '100');
+    await page.tap('[aria-label="Decrease seats"]');
+    assert.equal(await page.$eval('.notebook output', e => e.textContent), '75');
+    await page.focus('#seat-count');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    assert.ok(await page.$eval('[aria-label="Decrease seats"]', e => e.disabled));
+    await page.$eval('.notebook input', e => { e.value = '4'; e.dispatchEvent(new Event('input')); });
+    assert.equal(await page.$eval('.notebook output', e => e.textContent), '100');
+    // Preserve touch emulation so a width change does not reload the document.
+    await page.setViewport({ width: 1280, height: 800, isMobile: true, hasTouch: true });
+    assert.equal(await page.$eval('#projects .md-item.active', e => e.id), 'proj-tab-4');
+  },
+};

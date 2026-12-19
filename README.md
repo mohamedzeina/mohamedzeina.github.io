@@ -9,6 +9,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
 - **Sections as panels.** About, work, education, projects and contact are tabs inside one page, and the address bar follows them (`/#projects`). Switching between them animates with the View Transitions API.
 - **Terminal.** <kbd>⌘K</kbd>, <kbd>Ctrl K</kbd> or <kbd>/</kbd> opens a small shell with suggestions as you type, <kbd>Tab</kbd> completion and command history. It has `help`, `ls`, `cd`, `open`, `cat resume`, `email` and more.
 - **Keyboard shortcuts.** <kbd>1</kbd>–<kbd>5</kbd> jump to a section, <kbd>←</kbd> <kbd>→</kbd> page between sections, <kbd>↑</kbd> <kbd>↓</kbd> move through lists, and <kbd>?</kbd> shows the full list.
+- **Product tours.** Hearsay and Noblecart use media from their project documentation. Dispatches uses the app’s React views rendered with fictional posts and profiles. Select a view, expand it, then click the image to zoom.
 - **Live data.** All of it is fetched in the visitor's browser and cached for 15 minutes:
   - the repo I pushed to most recently (GitHub API);
   - weekly npm downloads of my packages;
@@ -32,7 +33,8 @@ js/cmd.js         the terminal
 js/flight.js      interactive ground control simulation
 js/live.js        GitHub and npm data
 fonts/            JetBrains Mono and Space Grotesk, served from the site, latin and latin-ext subsets
-img/previews/     project screenshots
+js/tours.js       product galleries and expanded viewer
+img/previews/     project screenshots, recordings and posters
 scripts/stamp.sh  adds a file hash to each CSS/JS link
 tests/            browser tests (npm test)
 resume.tex / .pdf the resume, and its LaTeX source

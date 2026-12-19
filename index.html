@@ -92,7 +92,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=b153260b" />
+  <link rel="stylesheet" href="css/style.css?v=e8627f3f" />
 </head>
 <body>
 
@@ -598,46 +598,51 @@
         </header>
 
         <div class="md md--index">
+          <div class="project-picker">
+            <button type="button" aria-label="Previous project">←</button>
+            <select aria-label="Choose a project"></select>
+            <button type="button" aria-label="Next project">→</button>
+          </div>
           <div class="md-list stagger" role="tablist" aria-orientation="vertical" aria-label="Projects">
             <button class="md-item" role="tab" id="proj-tab-1" aria-controls="proj-1">
               <span class="md-idx">01</span>
               <span class="md-name">TicketHub</span>
-              <span class="md-sub">microservices · k8s · stripe</span>
+              <span class="md-sub">Ticket marketplace</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-8" aria-controls="proj-8">
               <span class="md-idx">02</span>
-              <span class="md-name">Steadio <span class="published-badge" title="Released for macOS">macOS</span></span>
-              <span class="md-sub">swift · coreaudio · macos</span>
+              <span class="md-name">Steadio</span>
+              <span class="md-sub">macOS audio routing</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
               <span class="md-idx">03</span>
-              <span class="md-name">İETT MCP <span class="published-badge">NPM</span></span>
-              <span class="md-sub">mcp · typescript · transit</span>
+              <span class="md-name">İETT MCP</span>
+              <span class="md-sub">Istanbul bus planner</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-2" aria-controls="proj-2">
               <span class="md-idx">04</span>
-              <span class="md-name">Hearsay <span class="live-badge" title="Has a live demo">LIVE</span></span>
-              <span class="md-sub">next.js · postgres · prisma</span>
+              <span class="md-name">Hearsay</span>
+              <span class="md-sub">Threaded discussions</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-3" aria-controls="proj-3">
               <span class="md-idx">05</span>
-              <span class="md-name">Dispatches <span class="live-badge" title="Has a live demo">LIVE</span></span>
-              <span class="md-sub">graphql · mongodb · react</span>
+              <span class="md-name">Dispatches</span>
+              <span class="md-sub">Social publishing</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-4" aria-controls="proj-4">
               <span class="md-idx">06</span>
-              <span class="md-name">JSNote <span class="published-badge">NPM</span></span>
-              <span class="md-sub">react · esbuild-wasm · monaco</span>
+              <span class="md-name">JSNote</span>
+              <span class="md-sub">JavaScript notebook</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-6" aria-controls="proj-6">
               <span class="md-idx">07</span>
-              <span class="md-name">Noblecart <span class="live-badge" title="Has a live demo">LIVE</span></span>
-              <span class="md-sub">express · three.js · stripe</span>
+              <span class="md-name">Noblecart</span>
+              <span class="md-sub">3D storefront</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-5" aria-controls="proj-5">
               <span class="md-idx">08</span>
               <span class="md-name">Multi-Docker Fibonacci</span>
-              <span class="md-sub">docker · aws · ci/cd</span>
+              <span class="md-sub">Deployment pipeline</span>
             </button>
           </div>
 
@@ -648,178 +653,204 @@
                 <a href="https://github.com/mohamedzeina/tickethub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
               </div>
             </div>
-            <ul class="exp-bullets">
-              <li>StubHub-style ticket marketplace built as <span class="accent">9 event-driven Node/TypeScript microservices</span> on Kubernetes with a <span class="accent">Next.js</span> front end spanning multi-seat checkout, QR admission passes, and seller payouts</li>
-              <li>Prevents overselling with an atomic compare-and-swap seat reservation and keeps per-service replicas correct under at-least-once delivery</li>
-              <li>Stripe <span class="accent">PaymentIntents with webhook-as-source-of-truth</span>, policy-windowed refunds, and <span class="accent">Stripe Connect</span> seller payouts, with idempotency and unique-index guards against duplicate webhook delivery</li>
-              <li>Checkouts traced end-to-end with <span class="accent">OpenTelemetry</span> across NATS; covered by <span class="accent">286 Jest tests</span> and a 17-suite live e2e harness</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-lang">TypeScript</span>
-              <span class="tag tag-back">Node.js</span>
-              <span class="tag tag-front">Next.js</span>
-              <span class="tag tag-devops">Kubernetes</span>
-              <span class="tag tag-back">NATS JetStream</span>
-              <span class="tag tag-db">MongoDB</span>
-              <span class="tag tag-back">Stripe</span>
-              <span class="tag tag-ml">OpenTelemetry</span>
+            <p class="project-lead">A ticket marketplace that prevents double bookings.</p>
+            <div class="project-demo checkout" data-stage="0">
+              <div class="ticket-stub" aria-hidden="true">
+                <span>LEFT</span><strong>01</strong><i></i>
+              </div>
+              <div class="checkout-flow">
+                <div class="demo-label">Checkout example <span>1 / 3</span></div>
+                <ol aria-live="polite">
+                  <li>Two buyers try to buy the last ticket at once.</li>
+                  <li hidden>Buyer A has 15 minutes to pay. Buyer B sees no tickets left.</li>
+                  <li hidden>Stripe confirms payment. Buyer A gets one QR pass.</li>
+                </ol>
+                <button type="button">Reserve →</button>
+              </div>
             </div>
+            <p class="project-desc">I used one MongoDB update to check availability and reserve the ticket. If Stripe sends the same payment confirmation twice, the buyer still gets just one ticket.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>TicketHub runs nine services. I instrumented checkout with OpenTelemetry, passed trace context through NATS JetStream headers and configured Jaeger to collect the traces. The end-to-end harness covers 17 test suites.</p>
+            </details>
+            <p class="project-stack">TypeScript · Next.js · MongoDB · NATS · Stripe · Kubernetes</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-8" aria-labelledby="proj-tab-8" hidden>
             <div class="project-top">
-              <h3 class="project-title">Steadio <span class="published-badge" title="Released for macOS">macOS</span></h3>
+              <h3 class="project-title">Steadio</h3>
               <div class="project-links">
                 <a href="https://github.com/mohamedzeina/Steadio" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
                 <a href="https://mohamedzeina.github.io/Steadio/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> site</a>
               </div>
             </div>
-            <a class="project-preview" href="https://mohamedzeina.github.io/Steadio/" target="_blank" rel="noopener noreferrer" aria-label="Open the Steadio website">
-              <span class="pp-bar" aria-hidden="true"><span class="pp-dots"><i></i><i></i><i></i></span><span class="pp-url">mohamedzeina.github.io/Steadio</span><span class="pp-go">open ↗</span></span>
-              <img src="img/previews/steadio.webp" alt="Screenshot of the Steadio website: the app icon, a download button and the tagline" width="1280" height="800" loading="lazy" decoding="async" />
-            </a>
-            <ul class="exp-bullets">
-              <li>macOS menu bar app in <span class="accent">Swift 6 and SwiftUI</span> that keeps audio devices where the user wants them: ranked outputs and inputs, keeping the Mac's mic when AirPods connect (so music isn't dropped to call quality), rules for running apps and connected displays, and a lid-closed fallback</li>
-              <li>Built on CoreAudio's C <span class="accent">HAL API</span> behind typed wrappers and an <code class="inline-code">AsyncStream</code> of deduplicated property-listener events; works out whether macOS, the user or Steadio changed a device from timing, waits for macOS to settle before correcting it, and backs off when something keeps undoing it</li>
-              <li>Decision logic is a pure policy engine tested against a fake audio system with <span class="accent">173 Swift Testing tests</span>; ships as a universal DMG with <span class="accent">Sparkle</span> EdDSA-signed auto-updates, a Homebrew tap and its own website, with CI on GitHub Actions</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-lang">Swift</span>
-              <span class="tag tag-front">SwiftUI</span>
-              <span class="tag tag-back">CoreAudio</span>
-              <span class="tag tag-back">IOKit</span>
-              <span class="tag tag-lang">Swift Concurrency</span>
-              <span class="tag tag-devops">Sparkle</span>
-              <span class="tag tag-devops">GitHub Actions</span>
-            </div>
+            <p class="project-lead">Keep music at full quality when AirPods connect.</p>
+            <video class="project-film" controls muted playsinline preload="none" poster="img/previews/steadio-poster.jpg" width="1280" height="720" aria-label="Steadio app demo, 18 seconds, silent">
+              <source src="img/previews/steadio.mp4" type="video/mp4">
+              <a href="img/previews/steadio.mp4">Watch the Steadio demo</a>
+            </video>
+            <p class="project-desc">Steadio lets you rank audio devices and keep the Mac’s microphone active. The tricky part was telling a deliberate change from an automatic switch by macOS.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>I wrapped CoreAudio events in a Swift stream and tested the routing rules against a simulated audio system in 173 tests. The app ships as a universal Mac download.</p>
+            </details>
+            <p class="project-stack">Swift · SwiftUI · CoreAudio · Sparkle</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-7" aria-labelledby="proj-tab-7" hidden>
             <div class="project-top">
-              <h3 class="project-title">İETT MCP <span class="published-badge">NPM</span></h3>
+              <h3 class="project-title">İETT MCP</h3>
               <div class="project-links">
                 <a href="https://github.com/mohamedzeina/iett-mcp" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
                 <a href="https://www.npmjs.com/package/iett-mcp" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><use href="#i-npm"/></svg> npm</a>
                 <a href="https://mcprush.com/mohamedzeina/iett-istanbul-buses-mcp" target="_blank" rel="noopener noreferrer" title="Independent security grade on mcprush"><span class="grade" aria-hidden="true">A</span> security · mcprush</a>
               </div>
             </div>
-            <ul class="exp-bullets">
-              <li>Published <code class="inline-code">iett-mcp</code> to npm and the official <span class="accent">MCP Registry</span>: a Model Context Protocol server that lets Claude, Cursor and other AI assistants answer Istanbul bus questions from live İETT data, with 9 tools for stop and place search, <span class="accent">live bus positions</span>, disruptions, timetables that flag today's cancelled departures, and <span class="accent">A-to-B trip planning with up to one change of bus</span></li>
-              <li>Wraps İETT's SOAP services with caching, stale-on-failure fallback, and a sliding-window limiter that stays under the 100-request/hour live-data quota; plans trips over <span class="accent">1,100 lines and 82k stops</span> with a forward and a backward pass per line direction that finds the best one-change route exactly, and estimates ride times from route distance calibrated on İETT's trip times</li>
-              <li>Covered by <span class="accent">268 Vitest tests</span> (unit, MCP protocol, stdio, and fast-check property tests that check the route search against brute force) plus a live audit of real trips; tag-driven GitHub Actions releases via npm trusted publishing with provenance and GitHub OIDC</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-lang">TypeScript</span>
-              <span class="tag tag-back">Node.js</span>
-              <span class="tag tag-ml">MCP</span>
-              <span class="tag tag-back">SOAP / XML</span>
-              <span class="tag tag-lang">Zod</span>
-              <span class="tag tag-devops">GitHub Actions</span>
-              <span class="tag tag-db">OpenStreetMap</span>
+            <p class="project-lead">Ask an AI assistant which Istanbul bus to take.</p>
+            <div class="project-demo trip-example">
+              <div class="demo-label">find_route <span>Sample trip</span></div>
+              <p>“How do I get from İstanbul Lounge 2 to Halkalı Marmaray?”</p>
+              <ol aria-label="Example itinerary">
+                <li>İstanbul Lounge 2 <small>Walk 300 m</small></li>
+                <li>Lale Şehir <small>Board MR40</small></li>
+                <li>Halkalı Marmaray <small>Arrive</small></li>
+              </ol>
             </div>
+            <p class="project-desc">I built an MCP server that searches stops, checks disruptions and plans trips with up to one transfer. It caches İETT data to stay within 100 live requests per hour.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>The planner scans each route in both directions to find transfers across 1,100 lines. I checked its results against a brute-force search as part of 268 tests.</p>
+            </details>
+            <p class="project-stack">TypeScript · Node.js · MCP · SOAP · OpenStreetMap</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-2" aria-labelledby="proj-tab-2" hidden>
             <div class="project-top">
               <h3 class="project-title">Hearsay</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/hearsay" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
-                <a href="https://hearsay-community.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> live</a>
+                <a href="https://github.com/mohamedzeina/hearsay" aria-label="Source on GitHub" title="Source on GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://hearsay-community.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> Open app</a>
               </div>
             </div>
-            <a class="project-preview" href="https://hearsay-community.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open the Hearsay live demo">
-              <span class="pp-bar" aria-hidden="true"><span class="pp-dots"><i></i><i></i><i></i></span><span class="pp-url">hearsay-community.vercel.app</span><span class="pp-go">open ↗</span></span>
-              <img src="img/previews/hearsay.webp" alt="Screenshot of the Hearsay home page" width="1280" height="800" loading="lazy" decoding="async" />
-            </a>
-            <ul class="exp-bullets">
-              <li>Full-stack threaded discussion app with GitHub OAuth, recursively nested comments with reply-aware delete logic, live typeahead search, and authorization-checked, Zod-validated mutations</li>
-              <li>Architected on the Next.js App Router with React Server Components and Suspense streaming for parallel post/comment/sidebar loading, React <code class="inline-code">cache()</code> for per-render query deduplication, and a custom Tailwind design system</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-front">Next.js</span>
-              <span class="tag tag-lang">TypeScript</span>
-              <span class="tag tag-db">PostgreSQL</span>
-              <span class="tag tag-back">NextAuth</span>
-              <span class="tag tag-front">Tailwind</span>
-              <span class="tag tag-db">Prisma</span>
-              <span class="tag tag-lang">Zod</span>
+            <p class="project-lead">A discussion board where replies can go as deep as the conversation.</p>
+            <div class="tour" aria-label="Hearsay product tour" role="group">
+              <div class="tour-screen"></div>
+              <div class="tour-menu">
+                <span class="tour-label">Product tour</span>
+                <button type="button" data-media="img/previews/hearsay-hero-light.webp" data-alt="Hearsay’s home feed with topics, saved posts and trending discussions" aria-pressed="true">
+                  Feed<small>Browse discussions</small>
+                </button>
+                <button type="button" data-media="img/previews/hearsay-feature-post-detail.webp" data-alt="A post about engineering habits with the author and thread map alongside it" aria-pressed="false">
+                  Post<small>Read a discussion</small>
+                </button>
+                <button type="button" data-preview="thread" data-media="img/previews/hearsay-feature-threading.webp" data-alt="Indented replies with voting and reply controls" aria-pressed="false">
+                  Replies<small>Follow nested replies</small>
+                </button>
+                <button type="button" class="tour-expand" aria-haspopup="dialog">Expand ↗</button>
+              </div>
             </div>
+            <p class="project-desc">I built nested threads, GitHub sign-in and search suggestions. When someone deletes a comment, the app checks for replies before changing the thread.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>The post, comments and sidebar load in parallel. React streams each part as it becomes ready and reuses repeated database queries during the same render.</p>
+            </details>
+            <p class="project-stack">Next.js · TypeScript · PostgreSQL · Prisma</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-3" aria-labelledby="proj-tab-3" hidden>
             <div class="project-top">
               <h3 class="project-title">Dispatches</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/dispatches" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
-                <a href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> live</a>
+                <a href="https://github.com/mohamedzeina/dispatches" aria-label="Source on GitHub" title="Source on GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> Open app</a>
               </div>
             </div>
-            <a class="project-preview" href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open the Dispatches live demo">
-              <span class="pp-bar" aria-hidden="true"><span class="pp-dots"><i></i><i></i><i></i></span><span class="pp-url">dispatches-three.vercel.app</span><span class="pp-go">open ↗</span></span>
-              <img src="img/previews/dispatches.webp" alt="Screenshot of the Dispatches sign-in page" width="1280" height="800" loading="lazy" decoding="async" />
-            </a>
-            <ul class="exp-bullets">
-              <li>GraphQL API (Express, Mongoose) with per-resolver JWT authorization (1h expiry, bcrypt hashing), server-side validation, paginated feeds, ownership-enforced post CRUD, idempotent likes via <code class="inline-code">$addToSet</code>/<code class="inline-code">$pull</code>, and Multer + Cloudinary image uploads</li>
-              <li>Recursively nested comment threads modeled as an indexed adjacency list with BFS cascade-delete; React optimistic-UI layer (likes and comments reconcile against the server with rollback and swap-stable keys) and a modal-as-route post view that syncs counts across feed and profile without refetching</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-back">Node.js</span>
-              <span class="tag tag-back">Express.js</span>
-              <span class="tag tag-back">GraphQL</span>
-              <span class="tag tag-db">MongoDB</span>
-              <span class="tag tag-front">React</span>
-              <span class="tag tag-back">JWT</span>
-              <span class="tag tag-devops">Cloudinary</span>
+            <p class="project-lead">A publishing feed where likes and replies appear immediately.</p>
+            <div class="tour" aria-label="Dispatches product tour" role="group">
+              <div class="tour-screen"></div>
+              <div class="tour-menu">
+                <span class="tour-label">Sample data</span>
+                <button type="button" data-media="img/previews/dispatches-feed.webp" data-alt="Sample Dispatches feed with two posts, a like and reply counts" aria-pressed="true">
+                  Feed<small>Posts and likes</small>
+                </button>
+                <button type="button" data-media="img/previews/dispatches-thread.webp" data-alt="Sample conversation about recording the morning ferry, with an indented reply" aria-pressed="false">
+                  Replies<small>Read the conversation</small>
+                </button>
+                <button type="button" data-media="img/previews/dispatches-profile.webp" data-alt="Sample author profile with a status, post count and recent dispatch" aria-pressed="false">
+                  Profile<small>Visit the author</small>
+                </button>
+                <button type="button" class="tour-expand" aria-haspopup="dialog">Expand ↗</button>
+              </div>
             </div>
+            <p class="project-desc">I update the interface before the server responds. If a request fails, React rolls the change back. Opening a post keeps the feed and profile counts in sync.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>I stored comments as parent–child links in MongoDB. Deleting a thread walks through its replies level by level. GraphQL checks ownership before edits and deletions.</p>
+            </details>
+            <p class="project-stack">React · GraphQL · Express · MongoDB · Cloudinary</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-4" aria-labelledby="proj-tab-4" hidden>
             <div class="project-top">
-              <h3 class="project-title">JSNote <span class="published-badge">NPM</span></h3>
+              <h3 class="project-title">JSNote</h3>
               <div class="project-links">
                 <a href="https://github.com/mohamedzeina/jsnote-zeina" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://www.npmjs.com/package/jsnote-zeina" target="_blank" rel="noopener noreferrer">npm ↗</a>
               </div>
             </div>
-            <ul class="exp-bullets">
-              <li>Published <code class="inline-code">jsnote-zeina</code> to npm as a CLI-distributed in-browser JS/JSX notebook with Monaco IntelliSense via <code class="inline-code">@typescript/ata</code>, esbuild-wasm bundling with unpkg resolution, sandboxed iframe execution, and cumulative cell scope sharing</li>
-              <li>Architected as a three-package npm workspace with Redux/Immer state, debounced persistence, and runtime-error cell attribution via source-map-js, covered by Vitest and Playwright</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-front">React</span>
-              <span class="tag tag-lang">TypeScript</span>
-              <span class="tag tag-front">Vite</span>
-              <span class="tag tag-lang">esbuild-wasm</span>
-              <span class="tag tag-front">Monaco</span>
-              <span class="tag tag-front">Redux</span>
-              <span class="tag tag-devops">npm workspaces</span>
+            <p class="project-lead">Write JavaScript and JSX in cells that share their results.</p>
+            <div class="project-demo notebook">
+              <div class="demo-label">Shared cells <span>Example</span></div>
+              <div class="notebook-cell">
+                <code><span>01</span> const seats =</code>
+                <div class="seat-stepper">
+                  <button type="button" aria-label="Decrease seats">−</button>
+                  <input id="seat-count" type="number" inputmode="numeric" value="3" min="1" max="99" aria-label="Number of seats">
+                  <button type="button" aria-label="Increase seats">+</button>
+                </div>
+              </div>
+              <div><span>02</span> seats * 25</div>
+              <output for="seat-count" aria-live="polite">75</output>
             </div>
+            <p class="project-desc">I built a browser notebook that bundles imports locally and runs code in a sandboxed frame. Each cell can use variables from earlier cells.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>Source maps connect runtime errors to the cell that caused them. The editor adds type suggestions for imported packages and saves edits after a short pause.</p>
+            </details>
+            <p class="project-stack">TypeScript · React · Monaco · esbuild-wasm · Redux</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-6" aria-labelledby="proj-tab-6" hidden>
             <div class="project-top">
               <h3 class="project-title">Noblecart</h3>
               <div class="project-links">
-                <a href="https://github.com/mohamedzeina/noblecart" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
-                <a href="https://noblecart.onrender.com" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> live</a>
+                <a href="https://github.com/mohamedzeina/noblecart" aria-label="Source on GitHub" title="Source on GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://noblecart.onrender.com" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> Open app</a>
               </div>
             </div>
-            <a class="project-preview" href="https://noblecart.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open the Noblecart live demo">
-              <span class="pp-bar" aria-hidden="true"><span class="pp-dots"><i></i><i></i><i></i></span><span class="pp-url">noblecart.onrender.com</span><span class="pp-go">open ↗</span></span>
-              <img src="img/previews/noblecart.webp" alt="Screenshot of the Noblecart storefront" width="1280" height="800" loading="lazy" decoding="async" />
-            </a>
-            <ul class="exp-bullets">
-              <li>Full-stack MVC e-commerce app with session auth (bcrypt, CSRF, Helmet hardening), role-scoped admin controls, and Cloudinary storage for images and GLB 3D models</li>
-              <li>Interactive Three.js 3D product viewer, a slide-out cart drawer with live quantity controls via Fetch API, Stripe Checkout payments, and server-side PDF invoice generation with PDFKit</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-back">Node.js</span>
-              <span class="tag tag-back">Express.js</span>
-              <span class="tag tag-db">MongoDB</span>
-              <span class="tag tag-front">Three.js</span>
-              <span class="tag tag-back">Stripe</span>
-              <span class="tag tag-front">EJS</span>
-              <span class="tag tag-devops">Cloudinary</span>
+            <p class="project-lead">Rotate a product in 3D before adding it to your cart.</p>
+            <div class="tour" aria-label="Noblecart product tour" role="group">
+              <div class="tour-screen"></div>
+              <div class="tour-menu">
+                <span class="tour-label">Product tour</span>
+                <button type="button" data-media="img/previews/noblecart-3d.mp4" data-alt="Recording of the Three.js product viewer rotating a model" aria-pressed="true">
+                  3D view<small>Product rotation</small>
+                </button>
+                <button type="button" data-media="img/previews/noblecart-homepage.webp" data-alt="Noblecart home page and category navigation" aria-pressed="false">
+                  Store<small>Storefront</small>
+                </button>
+                <button type="button" data-media="img/previews/noblecart-cart-drawer.webp" data-alt="Shopping cart drawer showing two products and the subtotal" aria-pressed="false">
+                  Cart<small>Cart drawer</small>
+                </button>
+                <button type="button" class="tour-expand" aria-haspopup="dialog">Expand ↗</button>
+              </div>
             </div>
+            <p class="project-desc">I built a Three.js viewer for product models and a cart that updates quantities without reloading the page. Stripe handles checkout and the server generates PDF invoices.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>Store admins manage photos and GLB models through Cloudinary. Role checks restrict catalog changes to admins.</p>
+            </details>
+            <p class="project-stack">Node.js · Express · Three.js · MongoDB · Stripe</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-5" aria-labelledby="proj-tab-5" hidden>
@@ -829,19 +860,17 @@
                 <a href="https://github.com/mohamedzeina/multi-docker" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
               </div>
             </div>
-            <ul class="exp-bullets">
-              <li>Microservices app containerized with Docker, orchestrated via Kubernetes, and deployed to AWS Elastic Beanstalk</li>
-              <li>Full CI/CD pipeline with Travis CI, backed by production-grade RDS &amp; ElastiCache</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tag tag-devops">Docker</span>
-              <span class="tag tag-devops">Kubernetes</span>
-              <span class="tag tag-devops">AWS</span>
-              <span class="tag tag-devops">CI/CD</span>
-              <span class="tag tag-front">React</span>
-              <span class="tag tag-db">Redis</span>
-              <span class="tag tag-db">PostgreSQL</span>
+            <p class="project-lead">A small Fibonacci calculator for testing a multi-service deployment.</p>
+            <div class="project-demo deployment">
+              <div class="demo-label">Deployment pipeline</div>
+              <ol><li>Travis CI<small>Build</small></li><li>Docker<small>Package</small></li><li>AWS<small>Deploy</small></li></ol>
             </div>
+            <p class="project-desc">I used a simple calculation to focus on the infrastructure. I packaged the services in Docker, orchestrated them with Kubernetes and deployed to AWS Elastic Beanstalk.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>Travis CI automated the build and deployment pipeline. The AWS environment used RDS and ElastiCache for managed storage and caching.</p>
+            </details>
+            <p class="project-stack">Docker · Kubernetes · AWS · Travis CI · PostgreSQL · Redis</p>
           </article>
         </div>
         <div class="project-activity">
@@ -913,6 +942,16 @@
 
   </main>
 
+  <dialog id="tour-viewer" aria-labelledby="tour-title">
+    <div class="tour-toolbar">
+      <strong id="tour-title"></strong>
+      <button type="button" aria-label="Previous view">←</button>
+      <button type="button" aria-label="Next view">→</button>
+      <button type="button" aria-label="Close preview" autofocus>×</button>
+    </div>
+    <div class="tour-content"></div>
+  </dialog>
+
   <!-- ═══════════════════════════ FOOTER / PAGER ═══════════════════════════ -->
   <footer class="footer">
     <div class="footer-inner">
@@ -933,8 +972,9 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=9b98f5e5" defer></script>
+  <script src="js/main.js?v=c98706d1" defer></script>
   <script src="js/cmd.js?v=dcb8819a" defer></script>
+  <script src="js/tours.js?v=145027d1" defer></script>
   <script src="js/flight.js?v=064e1995" defer></script>
   <script src="js/live.js?v=b06648ed" defer></script>
 </body>

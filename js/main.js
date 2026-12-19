@@ -184,13 +184,31 @@ document.querySelectorAll('.md').forEach(md => {
   const items = [...md.querySelectorAll('.md-item')];
   const details = items.map(it => document.getElementById(it.getAttribute('aria-controls')));
 
+  const picker = md.querySelector('.project-picker select');
+  if (picker) {
+    items.forEach((item, i) => {
+      const label = item.querySelector('.md-name').textContent;
+      picker.add(new Option(String(i + 1).padStart(2, '0') + ' / ' + label, i));
+    });
+    picker.addEventListener('change', () => select(picker.selectedIndex));
+    picker.previousElementSibling.addEventListener('click', () => select((picker.selectedIndex + items.length - 1) % items.length));
+    picker.nextElementSibling.addEventListener('click', () => select((picker.selectedIndex + 1) % items.length));
+  }
+
   function select(i, focus) {
+    if (picker) picker.selectedIndex = i;
     items.forEach((it, j) => {
       const on = i === j;
       it.classList.toggle('active', on);
       it.setAttribute('aria-selected', String(on));
       it.tabIndex = on ? 0 : -1;
-      if (details[j]) details[j].hidden = !on;
+      if (details[j]) {
+        details[j].hidden = !on;
+        if (!on) {
+          details[j].querySelector('video')?.pause();
+          details[j].querySelector('details')?.removeAttribute('open');
+        }
+      }
     });
     // Details stay in layout now, so restart the entrance animation by hand.
     const d = details[i];
@@ -280,6 +298,33 @@ document.querySelectorAll('.md').forEach(md => {
 });
 
 
+// Small, local examples of project behavior.
+const checkout = document.querySelector('.checkout');
+const stages = checkout.querySelectorAll('li');
+const nextStage = checkout.querySelector('button');
+nextStage.addEventListener('click', () => {
+  const step = (Number(checkout.dataset.stage) + 1) % stages.length;
+  checkout.dataset.stage = step;
+  stages.forEach((line, i) => { line.hidden = step !== i; });
+  checkout.querySelector('.demo-label span').textContent = (step + 1) + ' / ' + stages.length;
+  checkout.querySelector('.ticket-stub span').textContent = ['LEFT', 'HELD', 'SOLD'][step];
+  nextStage.textContent = ['Reserve →', 'Simulate payment →', 'Replay ↻'][step];
+});
+
+const seats = document.getElementById('seat-count');
+const [decrease, increase] = document.querySelectorAll('.seat-stepper button');
+function updateTotal() {
+  const count = seats.valueAsNumber;
+  decrease.disabled = count <= Number(seats.min);
+  increase.disabled = count >= Number(seats.max);
+  document.querySelector('.notebook output').textContent =
+    seats.value && seats.validity.valid ? String(count * 25) : 'Enter 1–99';
+}
+decrease.addEventListener('click', () => { seats.stepDown(); updateTotal(); });
+increase.addEventListener('click', () => { seats.stepUp(); updateTotal(); });
+seats.addEventListener('input', updateTotal);
+updateTotal();
+
 /* ─── heading reveals: words rise through a mask ─── */
 // Each word (or inline element, like the hero's dot) gets a clipping wrapper; CSS animates
 // the inner span up whenever its panel opens. <br>s are kept, so line breaks still hold.
@@ -327,6 +372,10 @@ function show(name, push = true, focus = false) {
   if (!order.includes(name)) name = 'home';
   if (name === current) return;
   const from = order.indexOf(current);
+  if (current === 'projects') {
+    document.getElementById('tour-viewer').close();
+    document.querySelectorAll('#projects video').forEach(video => video.pause());
+  }
   current = name;
   if (from >= 0) window.mzSound?.play('tick');
   if (from >= 0) window.mzTrack(name === 'home' ? '/' : '/#' + name);
