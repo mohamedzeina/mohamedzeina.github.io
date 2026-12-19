@@ -92,7 +92,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=1961a3a4" />
+  <link rel="stylesheet" href="css/style.css?v=33b07d8e" />
 </head>
 <body>
 
@@ -258,7 +258,7 @@
           <div class="hero-info">
             <div class="info-row">
               <span class="info-key">CURRENT</span>
-              <span class="info-val">Building distributed systems <span class="info-sep">/</span> CCNA in progress</span>
+              <span class="info-val">Building open-source projects with AI <span class="info-sep">/</span> CCNA in progress</span>
             </div>
             <div class="info-row">
               <span class="info-key">STACK</span>
@@ -298,43 +298,63 @@
           </div>
         </div>
 
-        <div class="hero-side">
-          <aside class="hero-codeblock" aria-hidden="true">
-            <div class="code-head">
-              <span class="code-dot"></span>
-              <span class="code-dot"></span>
-              <span class="code-dot"></span>
-              <span class="code-file">~/profile.js</span>
-            </div>
-            <pre class="code-body"><span class="code-ln">1</span><span class="c-key">const</span> <span class="c-var">dev</span> = {
-<span class="code-ln">2</span>  name<span class="c-pun">:</span> <span class="c-str">'Mohamed Zeina'</span>,
-<span class="code-ln">3</span>  role<span class="c-pun">:</span> <span class="c-str">'Software Engineer'</span>,
-<span class="code-ln">4</span>  edu<span class="c-pun">:</span>  <span class="c-str">'MSc CS, Sabancı'</span>,
-<span class="code-ln">5</span>  gpa<span class="c-pun">:</span>  <span class="c-num">3.91</span>,
-<span class="code-ln">6</span>  stack<span class="c-pun">:</span> [<span class="c-str">'ts'</span>, <span class="c-str">'node'</span>, <span class="c-str">'py'</span>],
-<span class="code-ln">7</span>  ships<span class="c-pun">:</span> <span class="c-kw">true</span>,
-<span class="code-ln">8</span>}<span class="c-pun">;</span>
-<span class="code-ln">9</span>
-<span class="code-ln">10</span><span class="c-com">// shipping to production since 2019</span></pre>
-          </aside>
-
-          <div class="stats-grid" aria-label="Snapshot">
-            <div class="stat-cell">
-              <div class="stat-num" data-count="3.91">3.91</div>
-              <div class="stat-lbl">GPA / 4.0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-num" data-count="6">6</div>
-              <div class="stat-lbl">YRS SHIPPING</div>
-              <a class="stat-sub" id="gh-contrib" href="https://github.com/mohamedzeina" target="_blank" rel="noopener noreferrer" hidden></a>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-num" data-count="2">2</div>
-              <div class="stat-lbl">NPM PACKAGES</div>
-              <div class="stat-sub" id="npm-dl" hidden></div>
-            </div>
+        <aside class="station" aria-label="Simulated drone ground control station" hidden>
+          <div class="station-head">
+            <strong>GROUND CONTROL</strong>
+            <span>SIMULATION</span>
+            <button type="button" class="flight-toggle" aria-label="Pause simulation"></button>
           </div>
-        </div>
+          <div class="flight-map" role="group" aria-label="Select a drone to inspect its simulated telemetry">
+            <canvas width="1000" height="640" aria-hidden="true"></canvas>
+            <span class="map-north" aria-hidden="true">↑ N</span>
+            <span class="map-scale" aria-hidden="true">50 m</span>
+            <template id="aircraft">
+              <button type="button" class="aircraft">
+                <svg viewBox="-16 -16 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M-8 -8L8 8M8 -8L-8 8" stroke-width="3"/>
+                  <rect x="-3" y="-5" width="6" height="10" rx="2" fill="currentColor"/>
+                  <circle cx="-8" cy="-8" r="5"/><circle cx="8" cy="-8" r="5"/>
+                  <circle cx="-8" cy="8" r="5"/><circle cx="8" cy="8" r="5"/>
+                  <path d="M-3 -10L0 -15L3 -10Z" stroke="none" fill="currentColor"/>
+                </svg>
+                <span></span>
+              </button>
+            </template>
+          </div>
+          <dl class="flight-data">
+            <div><dt>Drone</dt><dd></dd></div>
+            <div><dt>Altitude</dt><dd></dd></div>
+            <div><dt>Speed</dt><dd></dd></div>
+            <div><dt>Heading</dt><dd></dd></div>
+          </dl>
+          <div class="flight-mode">
+            <span role="status">AUTO · UAV 03</span>
+            <button type="button" aria-expanded="false" aria-controls="flight-pad">Manual control</button>
+          </div>
+          <div id="flight-pad" hidden>
+            <div class="pilot-layout">
+              <div class="pilot-move" role="group" aria-label="Move relative to drone heading">
+                <button type="button" data-key="w" aria-label="Forward">W</button>
+                <button type="button" data-key="a" aria-label="Strafe left">A</button>
+                <button type="button" data-key="s" aria-label="Backward">S</button>
+                <button type="button" data-key="d" aria-label="Strafe right">D</button>
+              </div>
+              <div class="pilot-turn">
+                <span>Turn</span>
+                <button type="button" data-key="arrowleft" aria-label="Turn left"><span aria-hidden="true">↑</span></button>
+                <button type="button" data-key="arrowright" aria-label="Turn right"><span aria-hidden="true">↑</span></button>
+                <span>Altitude</span>
+                <button type="button" data-key="arrowup" aria-label="Climb"><span aria-hidden="true">↑</span></button>
+                <button type="button" data-key="arrowdown" aria-label="Descend"><span aria-hidden="true">↑</span></button>
+              </div>
+            </div>
+            <p>Hold to fly · W follows the nose · Release to hover</p>
+          </div>
+          <div class="station-foot">
+            <span>Select a drone</span>
+            <a href="#experience">My work at Energco →</a>
+          </div>
+        </aside>
 
       </div>
     </section>
@@ -862,6 +882,10 @@
             </div>
           </article>
         </div>
+        <div class="project-activity">
+          <a id="gh-contrib" href="https://github.com/mohamedzeina" target="_blank" rel="noopener noreferrer" hidden></a>
+          <span id="npm-dl" hidden></span>
+        </div>
       </div>
     </section>
 
@@ -947,8 +971,9 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=0f0219cc" defer></script>
+  <script src="js/main.js?v=1f858180" defer></script>
   <script src="js/cmd.js?v=dcb8819a" defer></script>
-  <script src="js/live.js?v=b9d4e950" defer></script>
+  <script src="js/flight.js?v=064e1995" defer></script>
+  <script src="js/live.js?v=b06648ed" defer></script>
 </body>
 </html>

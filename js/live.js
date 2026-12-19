@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════
    LIVE TELEMETRY
-   Two public, CORS-enabled APIs, fetched in the browser:
+   Three public, CORS-enabled APIs, fetched in the browser:
    - GitHub: the most recently pushed repo (this site's own repo is
      skipped), shown in the status bar as "PUSH <repo> · 3h ago".
    - npm: last week's downloads across the published packages, shown
-     under the NPM PACKAGES stat.
-   - GitHub contributions in the last year, shown under YRS SHIPPING
+     in Projects.
+   - GitHub contributions in the last year, shown in Projects
      (github-contributions-api.jogruber.de reads the public contribution
      calendar; GitHub's own API needs a token for it).
    Results are cached in localStorage for 15 minutes (GitHub allows 60

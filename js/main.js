@@ -107,32 +107,6 @@ window.mzUptime = () => {
 }
 
 
-/* ─── stat counter (animates when home opens) ────── */
-function formatStat(value, target) {
-  const t = target !== undefined ? target : value;
-  if (String(t).includes('.')) return value.toFixed(2);
-  return Math.floor(value).toString();
-}
-
-function animateStats() {
-  document.querySelectorAll('.stat-num').forEach(el => {
-    const target = parseFloat(el.dataset.count);
-    if (Number.isNaN(target)) return;
-    if (reducedMotion) { el.textContent = formatStat(target); return; }
-    const duration = 1100;
-    const start = performance.now() + 500; // wait for the panel to settle
-    function step(now) {
-      const t = Math.max(0, Math.min((now - start) / duration, 1));
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = formatStat(target * eased, target);
-      if (t < 1) requestAnimationFrame(step);
-      else el.textContent = formatStat(target);
-    }
-    requestAnimationFrame(step);
-  });
-}
-
-
 /* ─── custom cursor (desktop only) ───────────────── */
 const cursorDot = document.getElementById('cursor-dot');
 const cursorRing = document.getElementById('cursor-ring');
@@ -169,7 +143,7 @@ if (cursorDot && cursorRing && supportsHover && !reducedMotion) {
   tick();
 
   // expand on interactive elements (delegated, so hidden/re-shown panels work)
-  const interactive = 'a, button, .skill-group, .edu-card, .cert-card, .stat-cell';
+  const interactive = 'a, button, .skill-group, .edu-card, .cert-card';
   document.addEventListener('mouseover', (e) => {
     document.body.classList.toggle('cursor-hover', !!e.target.closest(interactive));
   });
@@ -443,7 +417,6 @@ function show(name, push = true, focus = false) {
 
   document.title = name === 'home' ? baseTitle : `${name} // Mohamed Zeina`;
   document.body.classList.remove('cursor-hover');
-  if (name === 'home') (window.mzBoot || Promise.resolve()).then(animateStats);
 
   if (push) {
     const url = name === 'home' ? location.pathname + location.search : '#' + name;

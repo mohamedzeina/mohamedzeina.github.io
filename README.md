@@ -5,6 +5,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
 ## What's in it
 
 - **Boot loader.** A short, skippable intro opens automatically once per tab session. Run `reboot` for the full hold-to-boot sequence. Reduced-motion users skip both.
+- **Ground control.** Five simulated drones fly over a fictional map. Select one for altitude, speed and heading. Choose Manual control to fly the selected drone with WASD, turn with left/right and climb or descend with up/down. Hold the on-screen buttons on touchscreens. Release to hover and use Escape or Return to auto to rejoin the route. The pause button freezes the simulation, and reduced motion starts it paused. All flight data stays local.
 - **Sections as panels.** About, work, education, projects and contact are tabs inside one page, and the address bar follows them (`/#projects`). Switching between them animates with the View Transitions API.
 - **Terminal.** <kbd>⌘K</kbd>, <kbd>Ctrl K</kbd> or <kbd>/</kbd> opens a small shell with suggestions as you type, <kbd>Tab</kbd> completion and command history. It has `help`, `ls`, `cd`, `open`, `cat resume`, `email` and more.
 - **Keyboard shortcuts.** <kbd>1</kbd>–<kbd>5</kbd> jump to a section, <kbd>←</kbd> <kbd>→</kbd> page between sections, <kbd>↑</kbd> <kbd>↓</kbd> move through lists, and <kbd>?</kbd> shows the full list.
@@ -28,6 +29,7 @@ js/sound.js       UI sounds
 js/boot.js        boot loader; window.mzBoot resolves when the site is up
 js/main.js        panels, shortcuts, status bar, contact brief
 js/cmd.js         the terminal
+js/flight.js      interactive ground control simulation
 js/live.js        GitHub and npm data
 fonts/            JetBrains Mono and Space Grotesk, served from the site, latin and latin-ext subsets
 img/previews/     project screenshots
