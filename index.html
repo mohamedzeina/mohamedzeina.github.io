@@ -92,7 +92,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=33b07d8e" />
+  <link rel="stylesheet" href="css/style.css?v=b153260b" />
 </head>
 <body>
 
@@ -194,14 +194,10 @@
   <!-- ═══════════════════════════ TOP STATUS BAR ═══════════════════════════ -->
   <div class="sys-bar">
     <div class="sys-bar-inner">
-      <span class="sys-item"><span class="sys-dot"></span>SYS.ONLINE</span>
-      <span class="sys-item sys-hide-md">SESSION <span class="sys-val" id="sys-session">0x0000-0000</span></span>
-      <span class="sys-item sys-hide-sm" id="sys-push">VER <span class="sys-val">v3.0</span></span>
-      <span class="sys-item sys-grow" id="sys-time">--:--:--</span>
-      <span class="sys-item sys-hide-md" title="Time since this page loaded">UP <span class="sys-val" id="sys-up">00:00:00</span></span>
+      <a class="sys-item availability" href="#contact"><span class="sys-dot"></span>Open to work</a>
+      <span class="sys-item sys-hide-sm" id="sys-push"></span>
       <button class="sys-item sys-cmd" id="cmd-open" type="button" title="Open the command terminal">&gt;_ CMD <kbd class="cmd-key">⌘K</kbd></button>
       <button class="sys-item sys-cmd" id="snd-toggle" type="button" aria-pressed="false" aria-label="Sound" title="Turn UI sounds on or off"><svg class="snd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="snd-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-mute" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd-label">SOUND <span class="snd-state">OFF</span></span></button>
-      <span class="sys-item"><span class="sys-lbl">STATUS </span><span class="sys-val sys-blink">OPEN_TO_WORK</span></span>
     </div>
   </div>
 
@@ -228,59 +224,25 @@
     <section id="home" class="panel panel-hero" data-panel="home" aria-label="Home">
       <div class="hero-grid">
 
-        <div class="hero-meta-left" aria-hidden="true">
-          <div class="hero-label">
-            <span class="hero-label-bar"></span>
-            <span class="hero-label-text">// portfolio.v3</span>
-          </div>
-          <div class="hero-vert">SOFTWARE_ENGINEER</div>
-        </div>
-
         <div class="hero-content">
-          <p class="hero-prompt">
-            <span class="prompt-arrow">&gt;</span> sys.boot --user=mohamed
-            <span class="prompt-ok">[OK]</span>
-          </p>
-
           <h1 class="hero-name">MOHAMED<br>ZEINA<span class="hero-dot">.</span></h1>
 
-          <h2 class="hero-subtitle">
-            <span class="sub-bracket">{</span>
-            <span id="typing-text"></span><span class="cursor" id="cursor">_</span>
-            <span class="sub-bracket">}</span>
-          </h2>
+          <p class="hero-subtitle"><span class="prompt-arrow" aria-hidden="true">&gt;</span> Software Engineer</p>
 
           <p class="hero-bio">
-            I’m a software engineer in Istanbul. I built a <span class="bio-accent">ground control station for five drones</span>
+            I’m based in Istanbul. I built a <span class="bio-accent">ground control station for five drones</span>
             and published a tool that helps people plan bus trips across the city.
           </p>
 
-          <div class="hero-info">
-            <div class="info-row">
-              <span class="info-key">CURRENT</span>
-              <span class="info-val">Building open-source projects with AI <span class="info-sep">/</span> CCNA in progress</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">STACK</span>
-              <span class="info-val">TypeScript · React · Node · Python · Kubernetes · MAVLink</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">BASE</span>
-              <span class="info-val">Istanbul, TR<span class="info-sep">/</span>open to relocation</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">LANG</span>
-              <span class="info-val">العربية <span class="info-pct">native</span> <span class="info-sep">/</span> English <span class="info-pct">fluent</span></span>
-            </div>
-          </div>
+          <p class="hero-current"><span>Now</span> <span>Building open-source projects with AI and studying for the CCNA.</span></p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
-              <span>view_work</span>
+              <span>View projects</span>
               <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
             </a>
             <a href="#contact" class="btn btn-outline">
-              <span>get_in_touch</span>
+              <span>Contact</span>
               <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
             </a>
           </div>
@@ -954,14 +916,14 @@
   <!-- ═══════════════════════════ FOOTER / PAGER ═══════════════════════════ -->
   <footer class="footer">
     <div class="footer-inner">
-      <span class="footer-copy">© 2026 Mohamed Zeina <span class="footer-dim">· HTML · CSS · JS</span></span>
+      <span class="footer-copy">© 2026 Mohamed Zeina</span>
       <div class="pager">
         <button class="pager-btn" id="pager-prev" aria-label="Previous section"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg></button>
         <span class="pager-pos" id="pager-pos" aria-live="polite">00 / 05</span>
         <button class="pager-btn" id="pager-next" aria-label="Next section"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
         <span class="pager-hint">use <kbd>←</kbd> <kbd>→</kbd> · <button class="keys-hint" id="keys-open" type="button" title="Show keyboard shortcuts"><kbd>?</kbd> keys</button></span>
       </div>
-      <span class="footer-status"><span class="sys-dot"></span>ONLINE</span>
+      <span class="footer-status">Istanbul <time id="sys-time"></time></span>
     </div>
   </footer>
 
@@ -971,7 +933,7 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=1f858180" defer></script>
+  <script src="js/main.js?v=9b98f5e5" defer></script>
   <script src="js/cmd.js?v=dcb8819a" defer></script>
   <script src="js/flight.js?v=064e1995" defer></script>
   <script src="js/live.js?v=b06648ed" defer></script>

@@ -42,14 +42,29 @@ module.exports = {
     assert.deepEqual(bad, []);
   },
 
+  async 'home: both actions precede the flight map on phones and availability opens Contact'({ open, assert }) {
+    const page = await open('/', { width: 390, height: 844, mobile: true });
+    for (const width of [320, 390, 480]) {
+      await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
+      const fits = await page.evaluate(() => {
+        const [projects, contact] = [...document.querySelectorAll('.hero-actions a')].map(a => a.getBoundingClientRect());
+        return projects.top === contact.top && contact.right <= innerWidth &&
+          contact.bottom <= document.querySelector('.station').getBoundingClientRect().top;
+      });
+      assert.ok(fits, 'actions fit at ' + width);
+    }
+    await page.tap('.availability');
+    await page.waitForSelector('#contact', { visible: true });
+  },
+
   async 'session id survives a reload; uptime counts'({ open, sleep, assert }) {
     const page = await open('/');
-    const id = await page.$eval('#sys-session', e => e.textContent);
+    const id = await page.evaluate(() => window.mzSession);
     assert.match(id, /^0x[0-9A-F]{4}-[0-9A-F]{4}$/);
     await sleep(1200);
-    assert.notEqual(await page.$eval('#sys-up', e => e.textContent), '00:00:00');
+    assert.notEqual(await page.evaluate(() => window.mzUptime()), '00:00:00');
     await page.reload({ waitUntil: 'networkidle0' });
-    assert.equal(await page.$eval('#sys-session', e => e.textContent), id);
+    assert.equal(await page.evaluate(() => window.mzSession), id);
   },
 
   async 'sound: silent while off; the toggle, typing and Enter make sound once on'({ open, sleep, assert }) {

@@ -22,56 +22,15 @@ document.addEventListener('click', e => {
   else if (/^https?:/.test(href) && !href.includes(location.host)) window.mzTrack('out/' + new URL(href).host.replace(/^www\./, ''), true);
 }, true);
 
-/* ─── typing animation ───────────────────────────── */
-const roles = [
-  'full_stack.engineer',
-  'embedded.developer',
-  'ml.privacy.researcher',
-  'open_source.contributor',
-];
-
-const typingEl = document.getElementById('typing-text');
-
-if (typingEl) {
-  if (reducedMotion) {
-    typingEl.textContent = roles[0];
-  } else {
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function type() {
-      const current = roles[roleIndex];
-      typingEl.textContent = isDeleting
-        ? current.slice(0, --charIndex)
-        : current.slice(0, ++charIndex);
-
-      let delay = isDeleting ? 45 : 85;
-
-      if (!isDeleting && charIndex === current.length) {
-        delay = 1800;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 400;
-      }
-      setTimeout(type, delay);
-    }
-    (window.mzBoot || Promise.resolve()).then(() => setTimeout(type, 900));
-  }
-}
-
-
-/* ─── system clock (top bar) ─────────────────────── */
+// Show Istanbul time even when the visitor is in another time zone.
 const sysTime = document.getElementById('sys-time');
 if (sysTime) {
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit',
+  });
   const tick = () => {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const ss = String(now.getSeconds()).padStart(2, '0');
-    sysTime.textContent = `${hh}:${mm}:${ss} UTC+3`;
+    const time = clock.format(new Date());
+    if (sysTime.textContent !== time) sysTime.textContent = time;
   };
   tick();
   setInterval(tick, 1000);
@@ -95,17 +54,6 @@ window.mzUptime = () => {
   const s = Math.floor(performance.now() / 1000);
   return [s / 3600, (s % 3600) / 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
 };
-{
-  const sessEl = document.getElementById('sys-session');
-  const upEl = document.getElementById('sys-up');
-  if (sessEl) sessEl.textContent = window.mzSession;
-  if (upEl) {
-    const tick = () => { upEl.textContent = window.mzUptime(); };
-    tick();
-    setInterval(tick, 1000);
-  }
-}
-
 
 /* ─── custom cursor (desktop only) ───────────────── */
 const cursorDot = document.getElementById('cursor-dot');
