@@ -77,16 +77,22 @@
 
   <script>
     document.documentElement.classList.add('js');
-    // The boot loader runs on every load, except for reduced motion, and once right after the
-    // 404 page (it sets mz.skipboot), so a visitor who hit a dead end goes straight in.
+    // A short intro once per tab. The terminal can request the full sequence.
     var skipBoot = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try { if (sessionStorage.getItem('mz.skipboot')) { sessionStorage.removeItem('mz.skipboot'); skipBoot = true; } } catch (e) {}
+    try {
+      const replay = sessionStorage.getItem('mz.reboot');
+      sessionStorage.removeItem('mz.reboot');
+      if (replay) document.documentElement.classList.add('replay-boot');
+      else if (sessionStorage.getItem('mz.booted') || sessionStorage.getItem('mz.skipboot')) skipBoot = true;
+      sessionStorage.removeItem('mz.skipboot');
+      sessionStorage.setItem('mz.booted', '1');
+    } catch (e) {}
     if (skipBoot) document.documentElement.classList.add('booted');
   </script>
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=d8e78b06" />
+  <link rel="stylesheet" href="css/style.css?v=1961a3a4" />
 </head>
 <body>
 
@@ -115,8 +121,8 @@
   </svg>
 
 
-  <!-- ═══════════════════════════ BOOT LOADER (every load, see js/boot.js) ═══════════════════════════ -->
-  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Loading screen: hold space to enter, or press Enter to skip" tabindex="-1">
+  <!-- ═══════════════════════════ BOOT LOADER (see js/boot.js) ═══════════════════════════ -->
+  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Loading portfolio. Press Enter to skip." tabindex="-1">
     <div class="boot-shutter boot-shutter--top" aria-hidden="true"></div>
     <div class="boot-shutter boot-shutter--bottom" aria-hidden="true"></div>
     <div class="boot-seam" aria-hidden="true"></div>
@@ -126,8 +132,8 @@
       <div class="boot-gate" hidden>
         <p class="boot-prompt"><span class="prompt-arrow">&gt;</span> <span class="boot-key">HOLD <kbd>SPACE</kbd></span><span class="boot-touch">PRESS &amp; HOLD</span> TO BOOT<span class="boot-caret">_</span></p>
         <p class="boot-bar" aria-hidden="true">[<span class="boot-track"><span class="boot-fill"></span></span>]<span class="boot-pct">  0%</span></p>
-        <button class="boot-skip" type="button">skip <kbd class="boot-key">enter</kbd></button>
       </div>
+      <button class="boot-skip" type="button">Skip <kbd class="boot-key">enter</kbd></button>
     </div>
   </div>
 
@@ -194,7 +200,7 @@
       <span class="sys-item sys-grow" id="sys-time">--:--:--</span>
       <span class="sys-item sys-hide-md" title="Time since this page loaded">UP <span class="sys-val" id="sys-up">00:00:00</span></span>
       <button class="sys-item sys-cmd" id="cmd-open" type="button" title="Open the command terminal">&gt;_ CMD <kbd class="cmd-key">⌘K</kbd></button>
-      <button class="sys-item sys-cmd" id="snd-toggle" type="button" aria-pressed="true" aria-label="Sound" title="Turn UI sounds on or off"><svg class="snd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="snd-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-mute" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd-label">SOUND <span class="snd-state">ON</span></span></button>
+      <button class="sys-item sys-cmd" id="snd-toggle" type="button" aria-pressed="false" aria-label="Sound" title="Turn UI sounds on or off"><svg class="snd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="snd-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-mute" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd-label">SOUND <span class="snd-state">OFF</span></span></button>
       <span class="sys-item"><span class="sys-lbl">STATUS </span><span class="sys-val sys-blink">OPEN_TO_WORK</span></span>
     </div>
   </div>
@@ -940,10 +946,10 @@
   <!-- GoatCounter (privacy-friendly analytics). Sections are hash URLs, so count them as paths. -->
   <script>window.goatcounter = { path: p => p + location.hash };</script>
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <script src="js/sound.js?v=0cefc030" defer></script>
-  <script src="js/boot.js?v=caf2b326" defer></script>
+  <script src="js/sound.js?v=278a88c7" defer></script>
+  <script src="js/boot.js?v=ee2bcd60" defer></script>
   <script src="js/main.js?v=0f0219cc" defer></script>
-  <script src="js/cmd.js?v=5fa1b01d" defer></script>
+  <script src="js/cmd.js?v=dcb8819a" defer></script>
   <script src="js/live.js?v=b9d4e950" defer></script>
 </body>
 </html>

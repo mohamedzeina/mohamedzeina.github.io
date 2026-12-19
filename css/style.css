@@ -306,13 +306,19 @@ html.js .boot.open {          /* .open keeps it on screen while the shutters par
 .boot.granted .boot-track { filter: drop-shadow(0 0 6px rgba(212, 255, 77, 0.55)); }
 .boot.granted .boot-prompt, .boot.granted .boot-pct { color: var(--accent2); }
 .boot-pct { color: var(--text); margin-left: 0.6ch; white-space: pre; }
+html:not(.replay-boot) .boot-log { min-height: 6em; }
+html:not(.replay-boot) .boot-shutter { transition-duration: 0.4s; }
+html:not(.replay-boot) .boot.open { pointer-events: none; }
+html:not(.replay-boot) .boot.open .boot-inner { opacity: 0; }
 .boot-skip {
-  margin-top: 1.4rem;
+  margin-top: 1rem;
+  min-height: 44px;
+  min-width: 44px;
   background: none;
   border: 0;
   font: inherit;
-  font-size: 0.8em;
-  color: var(--text-dim);
+  font-size: 1em;
+  color: var(--text-muted);
   letter-spacing: 0.1em;
   cursor: pointer;
 }

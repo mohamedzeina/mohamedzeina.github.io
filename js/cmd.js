@@ -232,7 +232,14 @@
       },
     },
     clear: { desc: 'clear the screen', run() { out.replaceChildren(); } },
-    reboot: { desc: 'run the boot sequence again', run() { line('rebooting…', 'cmd-ok'); later(() => location.reload()); } },
+    reboot: {
+      desc: 'replay the full boot sequence',
+      run() {
+        try { sessionStorage.setItem('mz.reboot', '1'); } catch {}
+        line('rebooting…', 'cmd-ok');
+        later(() => location.reload());
+      },
+    },
     exit: { desc: 'close the terminal', run() { close(); } },
     hint: {
       hidden: true,

@@ -3,8 +3,21 @@
 const booted = page => page.evaluate(() => document.documentElement.classList.contains('booted') && !document.getElementById('boot'));
 
 module.exports = {
-  async 'boot: holding Space fills the bar smoothly and opens the site'({ open, sleep, assert }) {
+  async 'boot: auto-opens once, muted, with an immediate skip option'({ open, assert }) {
     const page = await open('/', { boot: true });
+    assert.ok(await page.$eval('.boot-skip', b => b.offsetHeight >= 44));
+    assert.equal(await page.$eval('#snd-toggle', b => b.getAttribute('aria-pressed')), 'false');
+    await page.waitForSelector('#boot', { hidden: true, timeout: 2200 });
+    assert.ok(await booted(page));
+    await page.reload();
+    assert.ok(await booted(page));
+  },
+
+  async 'boot: reboot restores the full hold-to-boot sequence'({ open, sleep, cmd, assert }) {
+    const page = await open('/', { boot: true });
+    await page.keyboard.press('Enter');
+    await sleep(600);
+    await cmd(page, 'reboot');
     await page.waitForSelector('.boot-gate:not([hidden])', { timeout: 15000 });
     await page.keyboard.down('Space');
     await sleep(500);
@@ -22,9 +35,7 @@ module.exports = {
 
   async 'boot: Enter skips it; reduced motion never shows it'({ open, sleep, assert }) {
     let page = await open('/', { boot: true });
-    await sleep(800);
     await page.keyboard.press('Enter');
-    await sleep(2000);
     assert.ok(await booted(page), 'Enter skips');
     page = await open('/', { boot: true, reducedMotion: true });
     assert.ok(await booted(page), 'reduced motion skips');

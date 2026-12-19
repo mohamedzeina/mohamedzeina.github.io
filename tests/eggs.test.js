@@ -92,6 +92,7 @@ module.exports = {
     const logs = [];
     const page = await open('/', { boot: true });
     page.on('console', m => logs.push(m.text()));
+    await page.evaluate(() => sessionStorage.setItem('mz.reboot', '1'));
     await page.reload({ waitUntil: 'networkidle0' });
     await page.waitForSelector('.boot-gate:not([hidden])', { timeout: 15000 });
     const boot = await page.$$eval('.boot-line', ls => ls.map(l => l.textContent).join('\n'));

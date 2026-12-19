@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   UI SOUNDS (on by default; the speaker button or "sound off" mutes)
+   UI SOUNDS (off by default)
    Small synthesized blips, no audio files: a click per key typed in the
    terminal, a tick on section switches,
    a two-tone beep when the boot gate opens, a chime for a found secret.
@@ -14,8 +14,8 @@
 
 (() => {
   const KEY = 'mz.sound';
-  let on = true;
-  try { on = localStorage.getItem(KEY) !== 'off'; } catch {}
+  let on = false;
+  try { on = localStorage.getItem(KEY) === 'on'; } catch {}
   let ctx = null, master = null;
   const VOLUME = 2.6; // overall level; the limiter keeps the loud moments from clipping
 

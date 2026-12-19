@@ -105,14 +105,15 @@ module.exports = {
     assert.deepEqual(unversioned, [], 'links without ?v=');
   },
 
-  async 'sound is on for a first visit; the boot hum, granted beep and opening whoosh play'({ open, sleep, assert }) {
-    const page = await open('/', { boot: true });
+  async 'sound opt-in persists on reboot; the boot hum, granted beep and opening whoosh play'({ open, sleep, assert }) {
+    const page = await open('/', { boot: true, storage: { 'mz.sound': 'on' } });
     await page.evaluateOnNewDocument(() => {
       window.__made = { osc: 0, noise: 0 };
       const o = AudioContext.prototype.createOscillator, n = AudioContext.prototype.createBufferSource;
       AudioContext.prototype.createOscillator = function () { window.__made.osc++; return o.call(this); };
       AudioContext.prototype.createBufferSource = function () { window.__made.noise++; return n.call(this); };
     });
+    await page.evaluate(() => sessionStorage.setItem('mz.reboot', '1'));
     await page.reload({ waitUntil: 'networkidle0' });
     assert.deepEqual(await page.$eval('#snd-toggle', b => [b.getAttribute('aria-pressed'), b.textContent.trim()]), ['true', 'SOUND ON']);
     await page.waitForSelector('.boot-gate:not([hidden])', { timeout: 15000 });

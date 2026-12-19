@@ -4,7 +4,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
 
 ## What's in it
 
-- **Boot loader.** A short boot log, then you hold <kbd>Space</kbd> (or press and hold on a phone) to open the site. Reduced-motion users skip it.
+- **Boot loader.** A short, skippable intro opens automatically once per tab session. Run `reboot` for the full hold-to-boot sequence. Reduced-motion users skip both.
 - **Sections as panels.** About, work, education, projects and contact are tabs inside one page, and the address bar follows them (`/#projects`). Switching between them animates with the View Transitions API.
 - **Terminal.** <kbd>⌘K</kbd>, <kbd>Ctrl K</kbd> or <kbd>/</kbd> opens a small shell with suggestions as you type, <kbd>Tab</kbd> completion and command history. It has `help`, `ls`, `cd`, `open`, `cat resume`, `email` and more.
 - **Keyboard shortcuts.** <kbd>1</kbd>–<kbd>5</kbd> jump to a section, <kbd>←</kbd> <kbd>→</kbd> page between sections, <kbd>↑</kbd> <kbd>↓</kbd> move through lists, and <kbd>?</kbd> shows the full list.
@@ -15,7 +15,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
 - **Analytics.** [GoatCounter](https://www.goatcounter.com) counts each section as a page view, plus a few events: terminal command names (never what was typed), secrets found, outbound links, resume and email clicks. It sets no cookies and collects no personal data, so there's no consent banner.
 - **Contact brief.** Chips for full-time, contract or collaboration fill in a ready-made email.
 - **404 page.** It works as a shell too: `cd projects` takes you back into the site.
-- **UI sounds.** Generated with Web Audio and on by default. The boot loader hums while you hold Space and whooshes open, and the terminal clicks as you type. The speaker button in the status bar, or `sound off` in the terminal, mutes them. Browsers stay silent until the visitor's first key press or tap.
+- **UI sounds.** Generated with Web Audio and off by default. The full boot loader hums while you hold Space and whooshes open, and the terminal clicks as you type. The speaker button in the status bar, or `sound on` in the terminal, enables them. Browsers stay silent until the visitor's first key press or tap.
 - There are also a few things left for you to find.
 
 ## Layout

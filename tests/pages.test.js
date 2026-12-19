@@ -15,7 +15,7 @@ module.exports = {
     const s = await page.evaluate(() => ({ url: location.pathname + location.hash, booted: document.documentElement.classList.contains('booted'), boot: !!document.getElementById('boot') }));
     assert.deepEqual(s, { url: '/#projects', booted: true, boot: false }, 'skipped the loader once');
     await page.reload({ waitUntil: 'networkidle0' });
-    assert.ok(await page.$('#boot'), 'and shows it again on the next load');
+    assert.equal(await page.$('#boot'), null, 'stays skipped this session');
   },
 
   async '404: unknown commands and sections say so'({ open, assert }) {

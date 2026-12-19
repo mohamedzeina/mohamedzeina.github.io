@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════
-   BOOT SEQUENCE (every page load)
+   BOOT SEQUENCE (automatic intro or full terminal replay)
    The <head> script adds html.booted when the loader should be skipped
-   (reduced motion). window.mzBoot
+   (return visits or reduced motion). window.mzBoot
    resolves once the site is up, so main.js can start its animations then.
 ═══════════════════════════════════════════════════ */
 
@@ -69,8 +69,35 @@
     }
   }
 
-  // print the log, then open the gate
+  const replay = root.classList.contains('replay-boot');
+
+  // Use elapsed time so slow frames never extend the log.
+  function intro(now) {
+    const messages = ['MZ-BIOS v3.0', 'mounted /experience', 'mounted /projects', 'mavlink: telemetry link up'];
+    p = Math.min(1, (now - t0) / 1250);
+    while (log.childElementCount < messages.length && log.childElementCount <= p * messages.length) {
+      const row = document.createElement('div');
+      row.className = 'boot-line';
+      const tag = document.createElement('span');
+      tag.className = 'boot-ok';
+      tag.textContent = '[  OK  ]';
+      row.append(tag, ' ', messages[log.childElementCount]);
+      log.appendChild(row);
+    }
+    render();
+    if (p >= 1) return boot();
+    raf = requestAnimationFrame(intro);
+  }
+
+  // Only an explicit reboot waits for a hold.
+
   (async () => {
+    if (!replay) {
+      gate.hidden = false;
+      prompt.replaceChildren(prompt.querySelector('.prompt-arrow'), ' STARTING PORTFOLIO', prompt.querySelector('.boot-caret'));
+      intro(performance.now());
+      return;
+    }
     await sleep(300);
     for (const line of lines) {
       if (done) return;
@@ -113,7 +140,18 @@
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('keyup', onKeyUp, true);
 
-    const granted = !fast && !gate.hidden;
+    if (fast || !replay) {
+      root.classList.add('booted');
+      if (fast) el.remove();
+      else {
+        el.classList.add('open');
+        setTimeout(() => el.remove(), 420);
+      }
+      finish();
+      return;
+    }
+
+    const granted = !gate.hidden;
     if (granted) {
       p = 1; render();
       el.classList.add('granted');
@@ -137,7 +175,7 @@
   // Swallow keys while the loader is up, so ←/→ and Space don't reach the page behind it.
   function onKey(e) {
     e.stopPropagation();
-    if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (!gate.hidden) holding = true; }
+    if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (!replay) boot(true); else if (!gate.hidden) holding = true; }
     else if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); boot(true); }
   }
   function onKeyUp(e) {
@@ -148,7 +186,7 @@
   window.addEventListener('keyup', onKeyUp, true);
 
   el.addEventListener('pointerdown', e => {
-    if (e.target.closest('.boot-skip') || gate.hidden) return;
+    if (!replay || e.target.closest('.boot-skip') || gate.hidden) return;
     holding = true;
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, () => { holding = false; }));
