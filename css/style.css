@@ -1206,121 +1206,56 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
 .role-work dd { color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
 .role-demo { display: inline-block; padding-top: 0.6rem; font: 0.85rem var(--font-mono); color: var(--accent); }
 .role-demo:hover { color: var(--accent2); }
-.exp-date {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-.exp-type {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent2);
-  background: var(--accent2-dim);
-  border: 1px solid rgba(212, 255, 77, 0.3);
-  padding: 0.2rem 0.6rem;
-  letter-spacing: 0.12em;
-}
-/* ═══════════════════════════════════════════════════
-   EDUCATION
-═══════════════════════════════════════════════════ */
-.edu-grid {
+
+/* ─── education ─── */
+.education {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.55;
 }
-.edu-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 2rem 1.75rem 1.75rem;
-  transition: all var(--transition);
-  overflow: hidden;
-}
-.edu-card:hover {
-  border-color: var(--accent);
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 var(--border-hot);
-}
-.edu-corner {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-}
-.edu-corner-tl {
-  top: -1px; left: -1px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
-}
-.edu-corner-br {
-  bottom: -1px; right: -1px;
-  border-bottom: 2px solid var(--accent2);
-  border-right: 2px solid var(--accent2);
-}
-.edu-stamp {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--bg);
-  background: var(--accent2);
-  padding: 0.25rem 0.65rem;
-  letter-spacing: 0.1em;
-}
-.edu-degree {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 0.4rem;
-  padding-right: 4rem;
-  line-height: 1.3;
-}
-.edu-school {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
-  margin-bottom: 0.25rem;
-  letter-spacing: 0.06em;
-}
-.edu-meta {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
-  letter-spacing: 0.03em;
-}
-.edu-highlights {
+.academic-record header, .ccna {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
 }
-.edu-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--bg-deep);
-  border: 1px solid var(--border-hot);
-  padding: 0.25rem 0.6rem;
-  letter-spacing: 0.06em;
-}
-.edu-badge-hot {
-  color: var(--accent2);
-  border-color: rgba(212, 255, 77, 0.35);
-  background: var(--accent2-dim);
-}
-.edu-thesis {
-  font-size: 0.85rem;
+.academic-record header { padding-bottom: 0.85rem; }
+.academic-record h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); color: var(--white); }
+.academic-record header p, .degree-dates, .ccna p {
+  font: 0.83rem/1.5 var(--font-mono);
   color: var(--text-muted);
-  line-height: 1.6;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--border);
 }
+.academic-record article {
+  border-top: 1px dashed var(--border);
+  padding: 1rem 0;
+  font-size: 0.95rem;
+}
+.academic-record article:last-child { padding-bottom: 0; }
+.academic-record h4, .ccna h3 { font-size: 1.05rem; font-weight: 600; color: var(--white); }
+.degree-dates { margin: 0.2rem 0 0.6rem; }
+.academic-record strong { color: var(--accent); font-weight: 600; }
+.degree-honors { margin-top: 0.25rem; font-size: 0.9rem; color: var(--text-muted); }
+.thesis {
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.thesis h3 { font: 0.86rem var(--font-mono); color: var(--accent); }
+.thesis-topic {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--white);
+  text-wrap: balance;
+  margin: 1rem 0;
+}
+.thesis-methods { margin-top: 0.8rem; }
+.ccna { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.ccna time { color: var(--accent2); }
 
 /* ═══════════════════════════════════════════════════
    PROJECTS
@@ -2008,47 +1943,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
 .notebook output { color: var(--accent2); border-top: 1px solid var(--border); padding-top: 0.5rem; }
 .notebook output::before { content: '→ '; }
 
-/* ─── education + cert ─── */
-.edu-grid { gap: 1.25rem; }
-.cert-card {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 1.25rem;
-  background: var(--surface);
-  border: 1px dashed var(--border-hot);
-  padding: 1.1rem 1.5rem;
-  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-}
-.cert-card:hover {
-  border-color: var(--accent2);
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 var(--border-hot);
-}
-.cert-icon {
-  width: 46px; height: 46px;
-  display: grid;
-  place-items: center;
-  font-size: 1.2rem;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-soft);
-}
-.cert-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-}
-.cert-name { font-size: 1.05rem; font-weight: 700; color: var(--white); line-height: 1.35; }
-.cert-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
-}
-
 /* ─── contact ─── */
 .contact-wrapper {
   max-width: none;
@@ -2175,7 +2069,7 @@ html:not(.js) .pager { visibility: hidden; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .about-wrapper { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .edu-grid { grid-template-columns: 1fr; }
+  .education { grid-template-columns: 1fr; gap: 1.4rem; }
   .contact-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
 
   .md { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -2253,8 +2147,7 @@ html:not(.js) .pager { visibility: hidden; }
 
   .role-work > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .role-lead { font-size: 1rem; }
-  .cert-card { grid-template-columns: auto 1fr; }
-  .cert-meta { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+
 
   .footer { display: none; }
 
@@ -2552,7 +2445,7 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   .station, .project-activity, .project-demo, .project-film, .project-picker { display: none !important; }
   .sec-head { margin: 0 0 3mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--border); break-after: avoid; }
   .panel + .panel { border-top: 0; }
-  .cert-card, .skill-group, .edu-card { break-inside: avoid; }
+  .education article, .skill-group { break-inside: avoid; }
 
   /* scale the poster type down to paper */
   .hero-name { font-size: 30pt !important; line-height: 1; margin: 0 0 2mm; }

@@ -91,7 +91,7 @@ if (cursorDot && cursorRing && supportsHover && !reducedMotion) {
   tick();
 
   // expand on interactive elements (delegated, so hidden/re-shown panels work)
-  const interactive = 'a, button, .edu-card, .cert-card';
+  const interactive = 'a, button';
   document.addEventListener('mouseover', (e) => {
     document.body.classList.toggle('cursor-hover', !!e.target.closest(interactive));
   });
