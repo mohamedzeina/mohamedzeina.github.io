@@ -3,6 +3,26 @@
 const booted = page => page.evaluate(() => document.documentElement.classList.contains('booted') && !document.getElementById('boot'));
 
 module.exports = {
+  async 'mobile navigation fits all five links and keeps manual flight above the map'({ open, assert }) {
+    const page = await open('/', { width: 320, height: 700, mobile: true, reducedMotion: true });
+    for (const width of [320, 360, 375, 390, 430, 480, 768, 900]) {
+      await page.setViewport({ width, height: width === 320 ? 568 : width <= 375 ? 667 : 844, isMobile: true, hasTouch: true });
+      const fits = await page.$eval('.nav-links', nav => {
+        const boxes = [...nav.querySelectorAll('a')].map(a => a.getBoundingClientRect());
+        return nav.scrollWidth <= nav.clientWidth && boxes.length === 5 &&
+          boxes.every(b => b.top === boxes[0].top && b.height >= 44 && b.width >= 44 &&
+            b.left >= 0 && b.right <= innerWidth);
+      });
+      assert.ok(fits, 'visible tap targets at ' + width);
+      assert.ok(await page.$eval('.flight-mode button', button =>
+        button.getBoundingClientRect().bottom <= Math.min(innerHeight,
+          document.querySelector('.flight-map').getBoundingClientRect().top)), 'manual control at ' + width);
+    }
+    await page.setViewport({ width: 320, height: 700, isMobile: true, hasTouch: true });
+    await page.tap('.nav-links [href="#contact"]');
+    await page.waitForSelector('#contact', { visible: true });
+  },
+
   async 'work: phone tabs fit, switch roles and open the flight map'({ open, assert }) {
     const page = await open('/#experience', { width: 320, height: 700, mobile: true, reducedMotion: true });
     assert.ok(await page.$eval('.roles .md-list', e => e.scrollWidth <= e.clientWidth));
