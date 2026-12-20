@@ -822,38 +822,21 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
    SECTION HEADERS (brutalist)
 ═══════════════════════════════════════════════════ */
 .sec-head {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.5rem;
-  align-items: center;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
   margin-bottom: clamp(1rem, 3vh, 2rem);
   padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--border);
 }
-.sec-index {
-  font-family: var(--font-mono);
-  font-weight: 800;
-  font-size: clamp(2.6rem, 7vh, 4.5rem);
-  line-height: 0.85;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
-  letter-spacing: -0.04em;
-  user-select: none;
-}
-.sec-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-.sec-tag {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
+.sec-head > span {
+  color: var(--accent);
+  font: 500 1em/1 var(--font-mono);
 }
 .sec-title {
   font-family: var(--font-sans);
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-size: inherit;
   font-weight: 800;
   color: var(--white);
   letter-spacing: 0.02em;
@@ -1195,37 +1178,34 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
 }
 
 /* ═══════════════════════════════════════════════════
-   EXPERIENCE TIMELINE (brutalist cards)
+   EXPERIENCE
 ═══════════════════════════════════════════════════ */
-.exp-body { padding: 1.5rem 1.75rem; }
-.exp-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
+.roles .md-name { display: block; }
+.exp-top { margin-bottom: 1.15rem; }
+.exp-org, .role-meta { font: 0.8rem/1.6 var(--font-mono); color: var(--text-muted); }
+.exp-org { color: var(--accent); }
+.exp-org span { color: var(--text-muted); }
 .exp-title {
-  font-size: 1.1rem;
-  font-weight: 700;
+  margin: 0.4rem 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--white);
-  margin-bottom: 0.3rem;
-  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-.exp-org {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
+.role-lead { font-size: 1.06rem; line-height: 1.55; margin-bottom: 1rem; }
+.role-lead strong { color: var(--accent2); font-weight: 600; }
+.role-work > div {
+  display: grid;
+  grid-template-columns: 6.3rem 1fr;
+  gap: 0.45rem;
+  border-top: 1px dashed var(--border);
+  padding-block: 0.75rem;
 }
-.exp-loc { color: var(--text-muted); font-weight: 400; }
-.exp-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
+.role-work dt { color: var(--accent); font: 0.8rem/1.8 var(--font-mono); }
+.role-work dd { color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+.role-demo { display: inline-block; padding-top: 0.6rem; font: 0.85rem var(--font-mono); color: var(--accent); }
+.role-demo:hover { color: var(--accent2); }
 .exp-date {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1242,33 +1222,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   padding: 0.2rem 0.6rem;
   letter-spacing: 0.12em;
 }
-.exp-type-alt {
-  color: var(--ml);
-  background: var(--ml-bg);
-  border-color: rgba(210, 168, 255, 0.3);
-}
-.exp-bullets {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-.exp-bullets li {
-  position: relative;
-  padding-left: 1.4rem;
-  color: var(--text-muted);
-  font-size: 0.93rem;
-  line-height: 1.65;
-}
-.exp-bullets li::before {
-  content: '▸';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-size: 0.85rem;
-  top: 0.15rem;
-}
-
 /* ═══════════════════════════════════════════════════
    EDUCATION
 ═══════════════════════════════════════════════════ */
@@ -1753,8 +1706,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
 .md > .md-detail::after,
 .md .md-detail *::before,
 .md .md-detail *::after { transition-property: none !important; }
-.md-detail .exp-bullets { margin-bottom: 1.25rem; }
-.md-detail .exp-bullets:last-child { margin-bottom: 0; }
 
 .project-top { margin-bottom: 1.1rem; gap: 1rem; flex-wrap: wrap; }
 .project-links { gap: 0.6rem; flex-wrap: wrap; }
@@ -2261,7 +2212,12 @@ html:not(.js) .pager { visibility: hidden; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links li a { padding: 0.6rem 0.75rem; }
 
-  html.js .md--index .md-list { display: none; }
+  html.js .md--index:not(.roles) .md-list { display: none; }
+  .roles .md-item { flex: 1; min-width: 0; display: block; text-align: center; padding: 0.75rem 0; }
+  .roles .md-name { font-size: 0.88rem; }
+  .roles :is(.md-idx, .md-sub, .md-name span) { display: none; }
+  .roles .md-item::before { inset: auto 0 0; }
+  #experience .container { margin-block: 0; }
   html.js .project-picker {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr) 44px;
@@ -2291,12 +2247,12 @@ html:not(.js) .pager { visibility: hidden; }
   .nav-container { padding-left: 1rem; padding-right: 1rem; }
   .container { padding: 0 1.25rem; }
   .panel-hero { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-  .sec-head { gap: 1rem; }
+  .sec-head { font-size: clamp(1.12rem, 6.25vw, 1.6rem); }
   .nav-links li a .nav-num, .nav-links li a .nav-slash { display: none; }
 
 
-  .exp-top { flex-direction: column; gap: 0.5rem; }
-  .exp-meta { align-items: center; flex-direction: row; }
+  .role-work > div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .role-lead { font-size: 1rem; }
   .cert-card { grid-template-columns: auto 1fr; }
   .cert-meta { grid-column: 1 / -1; flex-direction: row; align-items: center; }
 
@@ -2348,23 +2304,18 @@ html:not(.js) .pager { visibility: hidden; }
   .about-text p { margin-bottom: 0.7rem; line-height: 1.6; }
   .skills-container .skill-group { padding: 0.45rem 0.85rem; }
   .hero-bio { font-size: 0.95rem; line-height: 1.6; }
-  .exp-bullets li { font-size: 0.88rem; line-height: 1.55; }
+  .role-work > div { padding-block: 0.5rem; }
   .about-text p { font-size: 0.93rem; }
 }
 
 /* very short screens */
 @media (min-width: 901px) and (max-height: 700px) {
-  .sec-index { font-size: 2.4rem; }
-  .sec-title { font-size: 1.6rem; }
-  .sec-tag { display: none; }
+  .sec-head { font-size: 1.6rem; }
   .hero-bio { margin-bottom: 0.7rem; }
   .hero-socials { display: none; }
   .md-item { padding: 0.5rem 0.9rem; }
   .md-list { gap: 0.4rem; }
-  .exp-bullets { gap: 0.35rem; }
-  .exp-bullets li { font-size: 0.84rem; line-height: 1.5; }
   .project-top { margin-bottom: 0.7rem; }
-  .md-detail .exp-bullets { margin-bottom: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2584,7 +2535,7 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
 
   /* chrome and toys off */
   .boot, .sys-bar, .navbar, .footer, .cmd, .cursor-dot, .cursor-ring, .dev-grid, .dev-hud, .dev-banner,
-  .secret-toast, .crt-flash, .hero-actions, .md-list, .tour, #tour-viewer,
+  .secret-toast, .crt-flash, .hero-actions, .md-list, .role-demo, .tour, #tour-viewer,
   .brief, .contact-cta, .copy-btn, .sec-num, .contact-prompt { display: none !important; }
 
   /* every panel and every job / project, one after another */
@@ -2593,7 +2544,7 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   .md-detail[hidden] { display: block !important; visibility: visible !important; }
   .md, .md--index { display: block; }
   .md-detail { border: 0; padding: 0; margin: 0 0 5mm; background: none; }
-  .project-top, .exp-top, .exp-bullets li, .project-stack { break-inside: avoid; }
+  .project-top, .exp-top, .role-work > div, .project-stack { break-inside: avoid; }
   .project-top, .exp-top { break-after: avoid; }
   .container, .hero-grid, .panel > .container, .panel > .hero-grid { max-width: none; padding: 0; margin: 0; }
   .hero-grid { display: block; }
@@ -2607,7 +2558,7 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   .hero-name { font-size: 30pt !important; line-height: 1; margin: 0 0 2mm; }
   .hero-subtitle { font-size: 12pt !important; }
   .contact-title { font-size: 20pt !important; }
-  .sec-title, .sec-head h2 { font-size: 15pt !important; }
+  .sec-head { font-size: 15pt !important; }
 
   /* links: print where they go */
   a { color: inherit; text-decoration: none; }

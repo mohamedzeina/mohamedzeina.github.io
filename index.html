@@ -92,7 +92,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=35395763" />
+  <link rel="stylesheet" href="css/style.css?v=b15d4764" />
 </head>
 <body>
 
@@ -325,11 +325,8 @@
     <section id="about" class="panel" data-panel="about" aria-labelledby="about-title">
       <div class="container">
         <header class="sec-head">
-          <div class="sec-index" aria-hidden="true">01</div>
-          <div class="sec-meta">
-            <span class="sec-tag">// section</span>
-            <h2 class="sec-title" id="about-title">ABOUT &amp; SKILLS</h2>
-          </div>
+          <span aria-hidden="true">//</span>
+          <h2 class="sec-title" id="about-title">ABOUT &amp; SKILLS</h2>
         </header>
 
         <div class="about-wrapper">
@@ -364,7 +361,7 @@
             </div>
             <div class="skill-group">
               <h3>Embedded systems &amp; vision</h3>
-              <a href="#home">Drone demo <span aria-hidden="true">→</span></a>
+              <a href="#home" data-drone-demo>Drone demo <span aria-hidden="true">→</span></a>
               <p>Raspberry Pi · Linux · OpenCV · YOLOv8 · MAVLink</p>
             </div>
             <div class="skill-group">
@@ -387,85 +384,89 @@
     <section id="experience" class="panel" data-panel="experience" aria-labelledby="exp-title">
       <div class="container">
         <header class="sec-head">
-          <div class="sec-index" aria-hidden="true">02</div>
-          <div class="sec-meta">
-            <span class="sec-tag">// section</span>
-            <h2 class="sec-title" id="exp-title">EXPERIENCE</h2>
-          </div>
+          <span aria-hidden="true">//</span>
+          <h2 class="sec-title" id="exp-title">EXPERIENCE</h2>
         </header>
 
-        <div class="md">
+        <div class="md md--index roles">
           <div class="md-list stagger" role="tablist" aria-orientation="vertical" aria-label="Roles">
             <button class="md-item" role="tab" id="exp-tab-1" aria-controls="exp-1">
               <span class="md-idx">01</span>
               <span class="md-name">Energco</span>
-              <span class="md-sub">AUG 2025 → APR 2026</span>
+              <span class="md-sub">Aug 2025 – Apr 2026</span>
             </button>
             <button class="md-item" role="tab" id="exp-tab-2" aria-controls="exp-2">
               <span class="md-idx">02</span>
-              <span class="md-name">Sabancı University</span>
-              <span class="md-sub">SEP 2021 → JAN 2024</span>
+              <span class="md-name">Sabancı<span> University</span></span>
+              <span class="md-sub">Sep 2021 – Jan 2024</span>
             </button>
             <button class="md-item" role="tab" id="exp-tab-3" aria-controls="exp-3">
               <span class="md-idx">03</span>
-              <span class="md-name">Interact Technologies</span>
-              <span class="md-sub">JUL 2019 → SEP 2019</span>
+              <span class="md-name">Interact<span> Technologies</span></span>
+              <span class="md-sub">Jul 2019 – Sep 2019</span>
             </button>
           </div>
 
           <article class="md-detail" role="tabpanel" id="exp-1" aria-labelledby="exp-tab-1">
-            <div class="exp-top">
+            <header class="exp-top">
+              <p class="exp-org">Energco <span>// ZAIM Teknopark, Istanbul</span></p>
+              <h3 class="exp-title">Embedded Systems &amp; Full Stack Software Engineer</h3>
+              <p class="role-meta">Contract <span>·</span> Aug 2025 – Apr 2026</p>
+            </header>
+            <p class="role-lead">As the sole developer, I built and deployed a ground station to coordinate <strong>five drones</strong> and stream video at <strong>30 FPS</strong>.</p>
+            <dl class="role-work">
               <div>
-                <h3 class="exp-title">Embedded Systems &amp; Full Stack Software Engineer</h3>
-                <p class="exp-org">Energco <span class="exp-loc">// ZAIM Teknopark, Istanbul</span></p>
+                <dt>Controls</dt>
+                <dd>Built a React map and a FastAPI backend for manual flight, GPS navigation and live telemetry over WebSockets.</dd>
               </div>
-              <div class="exp-meta">
-                <span class="exp-date">AUG 2025 → APR 2026</span>
-                <span class="exp-type">CONTRACT</span>
+              <div>
+                <dt>Network</dt>
+                <dd>Set up a wireless bridge for video and MAVLink on Raspberry Pi. Wrote the logic to reconnect after signal loss.</dd>
               </div>
-            </div>
-            <ul class="exp-bullets">
-              <li><span class="accent">Sole developer</span> of the entire full-stack system &mdash; architected, built, and deployed the complete backend and frontend for a multi-drone platform coordinating <span class="accent">5 UAVs</span> with real-time 30 FPS video streaming, live telemetry via WebSockets, and fault-tolerant reconnection &amp; failsafe handling</li>
-              <li>Developed a Ground Control Station using <span class="accent">React</span> and <span class="accent">Python FastAPI</span> with real-time map interface, manual flight controls, and remote GPS navigation</li>
-              <li>Implemented <span class="accent">YOLOv8</span> object detection with PID-controlled flight for real-time subject tracking; calculated target GPS from gimbal angles, GPS, and rangefinder data to autonomously dispatch mini drones</li>
-              <li>Configured bridged wireless network between GCS and drones; set up embedded Linux on Raspberry Pi for video streaming and MAVLink communication</li>
-            </ul>
+              <div>
+                <dt>Vision</dt>
+                <dd>Paired YOLOv8 with a PID controller to track a subject. Combined GPS, gimbal angles and rangefinder readings to guide other drones to the subject.</dd>
+              </div>
+            </dl>
+            <a class="role-demo" href="#home" data-drone-demo>Try the drone simulation <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="md-detail" role="tabpanel" id="exp-2" aria-labelledby="exp-tab-2" hidden>
-            <div class="exp-top">
+            <header class="exp-top">
+              <p class="exp-org">Sabancı University <span>// Istanbul</span></p>
+              <h3 class="exp-title">Teaching Assistant</h3>
+              <p class="role-meta">Introduction to Computing <span>·</span> Sep 2021 – Jan 2024</p>
+            </header>
+            <p class="role-lead">I helped <strong>50+ students</strong> learn C++ each week in recitations and office hours.</p>
+            <dl class="role-work">
               <div>
-                <h3 class="exp-title">Teaching Assistant — Introduction to Computing</h3>
-                <p class="exp-org">Sabancı University <span class="exp-loc">// Istanbul</span></p>
+                <dt>Coursework</dt>
+                <dd>Designed and graded 30+ programming assignments and exams.</dd>
               </div>
-              <div class="exp-meta">
-                <span class="exp-date">SEP 2021 → JAN 2024</span>
-                <span class="exp-type exp-type-alt">TA</span>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Tutored <span class="accent">50+ students</span> weekly in <span class="accent">C++</span> programming during recitations and office hours</li>
-              <li>Designed and evaluated <span class="accent">30+ assignments</span> and exams aligned with course learning objectives</li>
-            </ul>
+            </dl>
           </article>
 
           <article class="md-detail" role="tabpanel" id="exp-3" aria-labelledby="exp-tab-3" hidden>
-            <div class="exp-top">
+            <header class="exp-top">
+              <p class="exp-org">Interact Technologies <span>// Istanbul</span></p>
+              <h3 class="exp-title">Full Stack Software Engineer</h3>
+              <p class="role-meta">Internship <span>·</span> Jul 2019 – Sep 2019</p>
+            </header>
+            <p class="role-lead">I worked on therapy software, from TCP/IP communication to the animations patients used to learn exercises.</p>
+            <dl class="role-work">
               <div>
-                <h3 class="exp-title">Full Stack Software Engineer</h3>
-                <p class="exp-org">Interact Technologies <span class="exp-loc">// Istanbul</span></p>
+                <dt>Networking</dt>
+                <dd>Built the TCP/IP connection with a 99.9% transmission success rate.</dd>
               </div>
-              <div class="exp-meta">
-                <span class="exp-date">JUL 2019 → SEP 2019</span>
-                <span class="exp-type">INTERN</span>
+              <div>
+                <dt>Interface</dt>
+                <dd>Cut load time by 40%. Created eight 3D animations that reduced the time patients needed to learn exercises by 25%.</dd>
               </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Implemented TCP/IP protocol achieving <span class="accent">99.9%</span> data transmission success</li>
-              <li>Reduced GUI load time by <span class="accent">40%</span> through code optimization</li>
-              <li>Designed a NoSQL document database schema supporting <span class="accent">500+ patient records</span>, enabling downstream reporting</li>
-              <li>Designed 8 3D animations that decreased therapy learning time by <span class="accent">25%</span></li>
-            </ul>
+              <div>
+                <dt>Data</dt>
+                <dd>Designed a NoSQL schema for reporting on 500+ patient records.</dd>
+              </div>
+            </dl>
           </article>
         </div>
       </div>
@@ -475,11 +476,8 @@
     <section id="education" class="panel" data-panel="education" aria-labelledby="edu-title">
       <div class="container">
         <header class="sec-head">
-          <div class="sec-index" aria-hidden="true">03</div>
-          <div class="sec-meta">
-            <span class="sec-tag">// section</span>
-            <h2 class="sec-title" id="edu-title">EDUCATION &amp; CERTS</h2>
-          </div>
+          <span aria-hidden="true">//</span>
+          <h2 class="sec-title" id="edu-title">EDUCATION &amp; CERTS</h2>
         </header>
 
         <div class="edu-grid stagger">
@@ -530,11 +528,8 @@
     <section id="projects" class="panel" data-panel="projects" aria-labelledby="proj-title">
       <div class="container">
         <header class="sec-head">
-          <div class="sec-index" aria-hidden="true">04</div>
-          <div class="sec-meta">
-            <span class="sec-tag">// section</span>
-            <h2 class="sec-title" id="proj-title">PROJECTS</h2>
-          </div>
+          <span aria-hidden="true">//</span>
+          <h2 class="sec-title" id="proj-title">PROJECTS</h2>
         </header>
 
         <div class="md md--index">
@@ -912,7 +907,7 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=7a8c736f" defer></script>
+  <script src="js/main.js?v=e47ca5a7" defer></script>
   <script src="js/cmd.js?v=dcb8819a" defer></script>
   <script src="js/tours.js?v=145027d1" defer></script>
   <script src="js/flight.js?v=064e1995" defer></script>

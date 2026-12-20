@@ -3,6 +3,23 @@
 const booted = page => page.evaluate(() => document.documentElement.classList.contains('booted') && !document.getElementById('boot'));
 
 module.exports = {
+  async 'work: phone tabs fit, switch roles and open the flight map'({ open, assert }) {
+    const page = await open('/#experience', { width: 320, height: 700, mobile: true, reducedMotion: true });
+    assert.ok(await page.$eval('.roles .md-list', e => e.scrollWidth <= e.clientWidth));
+    await page.tap('#exp-tab-2');
+    await page.waitForSelector('#exp-2', { visible: true });
+    await page.focus('#exp-tab-2');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForSelector('#exp-3', { visible: true });
+    await page.tap('#exp-tab-1');
+    await page.tap('.role-demo');
+    await page.waitForSelector('#home', { visible: true });
+    assert.ok(await page.$eval('.flight-map', e => {
+      const rect = e.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight;
+    }));
+  },
+
   async 'skills open the matching example and update the project picker'({ open, assert }) {
     const page = await open('/#about', { width: 390, height: 844, mobile: true, reducedMotion: true });
     for (const id of ['proj-7', 'proj-5', 'proj-1', 'exp-1', 'home']) {

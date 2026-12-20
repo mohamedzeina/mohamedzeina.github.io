@@ -227,7 +227,12 @@ document.querySelectorAll('.md').forEach(md => {
     it.addEventListener('click', () => select(i));
     it.addEventListener('keydown', e => {
       const n = items.length;
-      // ←/→ stay free for switching sections (see the pager hint).
+      if (list.getAttribute('aria-orientation') === 'horizontal' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+        select((i + (e.key === 'ArrowLeft' ? -1 : 1) + n) % n, true);
+        return;
+      }
       const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
@@ -270,6 +275,7 @@ document.querySelectorAll('.md').forEach(md => {
 
   function fit() {
     if (!panel || panel.hidden) return;
+    list.setAttribute('aria-orientation', isHorizontal() ? 'horizontal' : 'vertical');
     if (narrow.matches) {
       list.style.maxHeight = '';
     } else {
@@ -368,7 +374,7 @@ function resolve(hash) {
   return order.includes(key) ? key : null;
 }
 
-function show(name, push = true, focus = false) {
+function show(name, push = true, focus = false, target = null) {
   if (!order.includes(name)) name = 'home';
   if (name === current) return;
   const from = order.indexOf(current);
@@ -387,6 +393,7 @@ function show(name, push = true, focus = false) {
     // Keyboard paging moves focus into the new panel, so the tab or pager button that was
     // focused before doesn't keep its focus ring (arrow keys make browsers show it).
     if (on && focus) p.focus({ preventScroll: true });
+    if (on && target) target.scrollIntoView({ block: 'center', behavior: 'instant' });
   });
   // Switch panels inside a view transition (see "panel transitions" in the CSS): the old
   // panel glitches out and the new one wipes in from the side you're heading towards.
@@ -434,7 +441,8 @@ document.addEventListener('click', e => {
   if (!name) return;
   e.preventDefault();
   if (a.dataset.example) document.getElementById(a.dataset.example)?.click();
-  show(name, true, a.matches('.skill-group a'));
+  const demo = a.hasAttribute('data-drone-demo') ? document.querySelector('.station') : null;
+  show(name, true, !!demo || a.matches('.skill-group a'), demo);
 });
 
 pagerPrev?.addEventListener('click', () => step(-1));
