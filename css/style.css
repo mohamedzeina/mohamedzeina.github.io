@@ -891,7 +891,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   opacity: 0;
   animation: fadeInUp 0.7s cubic-bezier(0.2,0.8,0.2,1) 0.2s forwards;
 }
-.hero-name .hero-dot { color: var(--accent2); }
 
 .hero-subtitle {
   font: 500 clamp(1rem, 1.65vw, 1.3rem) var(--font-mono);
@@ -909,7 +908,15 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.65;
 }
-.bio-accent { color: var(--text); font-weight: 500; }
+.hero-location { color: var(--text-muted); white-space: nowrap; }
+.hero-bio a, .hero-current a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 0.2em;
+}
+.hero-bio a:hover, .hero-current a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .hero-current {
   display: flex;
   align-items: baseline;
@@ -2222,6 +2229,7 @@ html:not(.js) .pager { visibility: hidden; }
 
 @media (max-width: 360px) {
   .sys-bar-inner { gap: 0.7rem !important; }
+  .hero-location { font-size: 0.85rem; }
 }
 
 @media (max-width: 768px) {

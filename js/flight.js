@@ -273,7 +273,9 @@
   toggle.addEventListener('click', () => { paused = !paused; sync(); });
   motion.addEventListener('change', () => { paused = motion.matches; sync(); });
   document.addEventListener('visibilitychange', sync);
-  station.querySelector('a').addEventListener('click', () => document.getElementById('exp-tab-1').click());
+  document.querySelectorAll('#home a[href="#experience"]').forEach(link => {
+    link.addEventListener('click', () => document.getElementById('exp-tab-1').click());
+  });
   sync();
   window.mzBoot.then(() => {
     new IntersectionObserver(([entry]) => {

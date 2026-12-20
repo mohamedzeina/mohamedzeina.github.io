@@ -8,6 +8,37 @@ const countTones = page => page.evaluate(() => {
 const tones = page => page.evaluate(() => window.__tones);
 
 module.exports = {
+  async 'homepage links open the relevant work and project panels'({ open, assert }) {
+    const page = await open('/#experience', { reducedMotion: true });
+    await page.click('#exp-tab-2');
+    await page.click('.nav-logo');
+    for (const [href, id] of [['#experience', 'exp-1'], ['#projects/iett-mcp', 'proj-7'], ['#projects/castle-rysen', 'proj-9']]) {
+      await page.click('#home .hero-content a[href="' + href + '"]');
+      await page.waitForSelector('#' + id, { visible: true });
+      assert.equal(await page.evaluate(() => location.hash), href);
+      await page.goBack();
+    }
+  },
+
+  async 'search and sharing metadata describe the portfolio and reference a local preview'({ open, assert }) {
+    const page = await open('/');
+    const result = await page.evaluate(async () => {
+      const meta = key => document.querySelector(`meta[name="${key}"], meta[property="${key}"]`).content;
+      const image = new Image();
+      image.src = new URL(meta('og:image')).pathname;
+      await image.decode();
+      const person = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'][0];
+      return {
+        consistent: ['og:', 'twitter:'].every(prefix =>
+          meta(prefix + 'title') === document.title && meta(prefix + 'description') === meta('description') &&
+          meta(prefix + 'image') === meta('og:image') && meta(prefix + 'image:alt').length > 0),
+        size: [image.naturalWidth, image.naturalHeight],
+        title: person.jobTitle,
+      };
+    });
+    assert.deepEqual(result, { consistent: true, size: [1200, 630], title: 'Software Engineer' });
+  },
+
   async 'contact: copy email and select it if clipboard access fails'({ open, assert }) {
     const page = await open('/#contact');
     const address = await page.$eval('#email-address', a => a.textContent);

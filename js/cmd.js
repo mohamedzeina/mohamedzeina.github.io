@@ -188,9 +188,8 @@
       desc: 'who is this',
       run() {
         line('mohamed zeina: software engineer, istanbul');
-        line('full-stack and embedded. msc cs, sabancı (gpa 3.91).', 'cmd-dim');
-        line('builds multi-drone systems, event-driven microservices,', 'cmd-dim');
-        line('and mcp servers that ship to npm.', 'cmd-dim');
+        line('built a ground station for five drones and an istanbul bus planner for ai assistants.', 'cmd-dim');
+        line('studying for the ccna. try: open castle-rysen', 'cmd-dim');
       },
     },
     resume: {
