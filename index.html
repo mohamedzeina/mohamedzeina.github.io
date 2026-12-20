@@ -102,7 +102,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=a9cb93cb" />
+  <link rel="stylesheet" href="css/style.css?v=229e23f7" />
 </head>
 <body>
 
@@ -617,6 +617,7 @@
             <div class="project-top">
               <h3 class="project-title">Castle Rysen</h3>
               <div class="project-links">
+                <button class="net-expand" aria-haspopup="dialog" aria-controls="net-viewer">Expand ⤢</button>
                 <a href="https://academy.networkchuck.com/course/cisco-ccna" target="_blank" rel="noopener noreferrer">Course ↗</a>
               </div>
             </div>
@@ -628,9 +629,14 @@
                 <button aria-pressed="false">Diagnostics</button>
               </div>
               <div class="net-plan" hidden></div>
-              <div class="net-bar"><span>Coffee Shop</span><span>Fallout Shelter</span></div>
-              <div class="net-map">
-                <svg class="net-wires" aria-hidden="true"></svg>
+              <div class="net-bar">
+                <span>Coffee Shop</span>
+                <span>Fallout Shelter</span>
+              </div>
+              <div class="net-viewport">
+                <div class="net-map">
+                  <svg class="net-wires" aria-hidden="true"></svg>
+                </div>
               </div>
               <div class="net-hint">Select a device to inspect its role or IOS configuration.</div>
               <div class="net-tools" hidden>
@@ -923,6 +929,18 @@
     <div class="tour-content"></div>
   </dialog>
 
+  <dialog id="net-viewer" aria-label="Castle Rysen network lab">
+    <header>
+      <strong>Castle Rysen</strong>
+      <div class="net-zoom" role="group" aria-label="Map zoom">
+        <button aria-label="Zoom out">−</button>
+        <button aria-label="Fit map">Fit</button>
+        <button aria-label="Zoom in">+</button>
+      </div>
+      <button class="net-close" autofocus>Close ×</button>
+    </header>
+  </dialog>
+
   <!-- ═══════════════════════════ FOOTER / PAGER ═══════════════════════════ -->
   <footer class="footer">
     <div class="footer-inner">
@@ -943,10 +961,10 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=3b3a5c56" defer></script>
+  <script src="js/main.js?v=543471b3" defer></script>
   <script src="js/cmd.js?v=823f2004" defer></script>
   <script src="js/tours.js?v=145027d1" defer></script>
-  <script src="js/network.js?v=731d309d" defer></script>
+  <script src="js/network.js?v=ddd9cd92" defer></script>
   <script src="js/flight.js?v=974e5754" defer></script>
   <script src="js/live.js?v=b06648ed" defer></script>
 </body>

@@ -1,4 +1,33 @@
 module.exports = {
+  async 'expanded network supports zoom, nested inspection and Escape without losing diagnostics'({ open, assert }) {
+    const page = await open('/#projects/castle-rysen', { reducedMotion: true });
+    await page.click('.net-nav button:last-child');
+    await page.select('.net-tools select', 'nat');
+    await page.click('.net-expand');
+    await page.click('[aria-label="Zoom in"]');
+    assert.ok(await page.$eval('#net-viewer .net-viewport', el => el.scrollWidth > el.clientWidth && el.scrollLeft > 0));
+    await page.click('[aria-label="Fit map"]');
+    await page.click('[aria-label="Inspect FS-RTR1"]');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.net-dialog', { hidden: true });
+    assert.ok(await page.$eval('#net-viewer', el => el.open));
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#proj-9 .net-map', { visible: true });
+    assert.equal(await page.$eval('.net-tools select', el => el.value), 'nat');
+    assert.ok(await page.$eval('.net-expand', el => el === document.activeElement));
+  },
+
+  async 'expanded mobile map fits all devices and returns from subnetting'({ open, assert }) {
+    const page = await open('/#projects/castle-rysen', { width: 320, height: 568, mobile: true, reducedMotion: true });
+    await page.tap('.net-expand');
+    assert.ok(await page.$eval('#net-viewer .net-viewport', el =>
+      el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight + 1));
+    await page.tap('.net-nav button:nth-child(2)');
+    await page.tap('.net-plan summary');
+    await page.tap('.net-close');
+    await page.waitForSelector('#proj-9 .net-plan details[open]', { visible: true });
+  },
+
   async 'deep links reveal the active project on short screens'({ open, assert }) {
     const page = await open('/#projects/multi-docker-fibonacci', { height: 650, reducedMotion: true });
     await page.waitForFunction(() => document.querySelector('#projects .md-list').scrollTop > 0);

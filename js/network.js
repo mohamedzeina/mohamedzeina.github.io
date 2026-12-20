@@ -138,12 +138,53 @@ ${limit}`;
   dialog.addEventListener('keydown', e => e.stopPropagation());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
+  // Move the same lab into the modal so diagnostics and open subnet rows survive.
+  const viewer = document.getElementById('net-viewer');
+  const viewport = lab.querySelector('.net-viewport');
+  const expand = document.querySelector('.net-expand');
+  const placeholder = document.createElement('div');
+  placeholder.className = 'net-lab';
+  const [minus, fit, plus] = viewer.querySelectorAll('.net-zoom button');
+  let zoom = 1;
+  function scaleMap(next) {
+    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+    const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+    zoom = next;
+    map.style.setProperty('--scale', zoom);
+    minus.disabled = zoom === 1;
+    plus.disabled = zoom === 2;
+    fit.textContent = zoom === 1 ? 'Fit' : zoom * 100 + '%';
+    viewport.scrollLeft = viewport.scrollWidth * x - viewport.clientWidth / 2;
+    viewport.scrollTop = viewport.scrollHeight * y - viewport.clientHeight / 2;
+  }
+  plus.onclick = () => scaleMap(zoom + 0.25);
+  minus.onclick = () => scaleMap(zoom - 0.25);
+  fit.onclick = () => {
+    scaleMap(1);
+    viewport.scrollTo(0, 0);
+  };
+  expand.onclick = () => {
+    placeholder.style.height = lab.offsetHeight + 'px';
+    lab.replaceWith(placeholder);
+    viewer.append(lab);
+    viewer.showModal();
+    scaleMap(1);
+    viewport.scrollTo(0, 0);
+    draw();
+  };
+  viewer.querySelector('.net-close').onclick = () => viewer.close();
+  viewer.addEventListener('keydown', e => e.stopPropagation());
+  viewer.addEventListener('close', () => {
+    map.style.removeProperty('--scale');
+    placeholder.replaceWith(lab);
+    expand.focus({preventScroll:true});
+    draw();
+  });
+
   const buttons = devices.map(([name,type,wide,narrow,detail,config]) => {
     const b = document.createElement('button');
     b.setAttribute('aria-label','Inspect '+name);
     b.setAttribute('aria-haspopup','dialog');
-    b.style.setProperty('--wide',wide.join(' / '));
-    b.style.setProperty('--narrow',narrow.join(' / '));
     b.style.setProperty('--x',wide[0]);
     b.style.setProperty('--y',wide[1]);
     b.style.setProperty('--mx',narrow[0]);
@@ -173,6 +214,15 @@ ${limit}`;
     const line = document.createElementNS(wires.namespaceURI,'path');
     wires.append(line);
     return line;
+  });
+  // Highlight direct links only, leaving diagnostic routes intact.
+  function traceNeighbors(index) {
+    links.forEach(([a,b], i) => lines[i].classList.toggle('neighbor', a === index || b === index));
+  }
+  buttons.forEach((button, i) => {
+    button.onpointerenter = e => { if (e.pointerType === 'mouse') traceNeighbors(i); };
+    button.onfocus = () => traceNeighbors(i);
+    button.onpointerleave = button.onblur = () => traceNeighbors(-1);
   });
   function coords(i) {
     const b = buttons[i];
@@ -294,7 +344,8 @@ ${limit}`;
     stop();
     nav.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     plan.hidden = index!==1;
-    map.hidden = lab.querySelector('.net-bar').hidden = index===1;
+    viewport.hidden = lab.querySelector('.net-bar').hidden = index===1;
+    viewer.querySelector('.net-zoom').hidden = index===1;
     hint.hidden = index!==0;
     tools.hidden = log.hidden = index!==2;
     lab.classList.toggle('diagnosing',index===2);

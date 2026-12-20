@@ -1816,6 +1816,90 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   .net-mode {margin-left:0}
 }
 
+/* Expanded Castle Rysen lab */
+.net-expand, #net-viewer header button {
+  background: transparent;
+  border: 1px solid var(--border-hot);
+  color: var(--accent);
+  font: 0.8rem var(--font-mono);
+  cursor: pointer;
+  padding: 0.45rem 0.65rem;
+}
+.net-expand:hover, #net-viewer header button:hover:not(:disabled) { background: var(--accent-dim); }
+.net-lab:not(.diagnosing) .net-wires .neighbor { stroke: var(--accent); stroke-width: 2.5; }
+#net-viewer {
+  width: min(1440px, 96vw);
+  height: min(1000px, 94dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--border-hot);
+  background: var(--bg-deep);
+  color: var(--text);
+  font: 0.95rem var(--font-mono);
+  overscroll-behavior: contain;
+}
+#net-viewer[open], #net-viewer .net-lab { display: flex; flex-direction: column; }
+#net-viewer::backdrop { background: rgb(0 5 12 / 90%); }
+#net-viewer header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-hot);
+}
+#net-viewer header strong { margin-right: auto; }
+.net-zoom:not([hidden]) { display: flex; }
+#net-viewer header button { height: 40px; min-width: 40px; }
+#net-viewer header button:disabled { opacity: 0.4; cursor: default; }
+.net-zoom button:nth-child(2) { width: 64px; }
+#net-viewer .net-lab { flex: 1; min-height: 0; margin: 0; border: 0; font-size: 0.9rem; }
+#net-viewer .net-plan { overflow: auto; }
+#net-viewer .net-viewport {
+  flex: 1;
+  min-height: 160px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#net-viewer .net-map, #net-viewer .net-map * { transition-property: none; }
+#net-viewer .net-map {
+  width: calc(100% * var(--scale, 1));
+  height: calc(100% * var(--scale, 1));
+  min-height: calc(340px * var(--scale, 1));
+  grid-auto-rows: 1fr;
+}
+#net-viewer .net-map button { font-size: calc(clamp(12px, 1.4cqw, 16px) * var(--scale, 1)); }
+#net-viewer .net-map button svg { width: 3em; height: 2.5em; }
+#net-viewer .net-bar { font-size: 0.85rem; padding: 0.55rem 1rem; }
+#net-viewer .net-hint { text-align: center; border-top: 1px solid var(--border-hot); }
+#net-viewer .net-log { min-height: 5.5rem; }
+@container (max-width: 560px) {
+  #net-viewer .net-map { min-height: calc(432px * var(--scale, 1)); }
+  #net-viewer .net-map button { font-size: calc(clamp(11px, min(3.25cqw, 1.5dvh), 13px) * var(--scale, 1)); }
+  #net-viewer .net-nav, #net-viewer .net-plan { font-size: clamp(11px, 3.5cqw, 14px); }
+  #net-viewer .net-hint, #net-viewer .net-bar { font-size: 0.75rem; }
+  #net-viewer .net-log { min-height: 7.5rem; }
+}
+@media (max-width: 760px), (max-height: 520px) {
+  #net-viewer { width: 100%; height: 100dvh; border: 0; }
+  #net-viewer header { position: sticky; top: 0; z-index: 2; gap: 0.4rem; padding: 0.35rem; font-size: 0.8rem; }
+  #net-viewer header button { padding: 0 0.4rem; }
+  .net-zoom button:nth-child(2) { width: 52px; }
+}
+
+@media (max-height: 640px) {
+  #net-viewer .net-hint { display: none; }
+  #net-viewer .net-bar { padding-block: 0.35rem; }
+}
+@media (max-height: 520px) {
+  #net-viewer .net-lab { flex: none; min-height: calc(100dvh - 52px); }
+  #net-viewer .net-viewport { flex: none; height: max(255px, 100dvh - 130px); }
+  #net-viewer .net-map { min-height: calc(255px * var(--scale, 1)); }
+  #net-viewer .net-map button { font-size: calc(12px * var(--scale, 1)); }
+}
+
 /* Live project tours */
 .md--index .project-links a:has(use[href="#i-arrow-up-right-from-square"]) {
   color: var(--accent);
@@ -2497,7 +2581,7 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   .container, .hero-grid, .panel > .container, .panel > .hero-grid { max-width: none; padding: 0; margin: 0; }
   .hero-grid { display: block; }
   .activity, .rv > span { opacity: 1 !important; transform: none !important; }
-  .station, .net-lab, .project-activity, .project-demo, .project-film, .project-picker { display: none !important; }
+  .station, .net-lab, .net-expand, #net-viewer, .project-activity, .project-demo, .project-film, .project-picker { display: none !important; }
   .sec-head { margin: 0 0 3mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--border); break-after: avoid; }
   .panel + .panel { border-top: 0; }
   .education article, .skill-group { break-inside: avoid; }

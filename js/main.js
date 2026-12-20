@@ -379,6 +379,7 @@ function show(route, push = true, focus = false, target = null) {
   const from = order.indexOf(current);
   if (current === 'projects') {
     document.getElementById('tour-viewer').close();
+    document.querySelectorAll('.net-dialog[open], #net-viewer[open]').forEach(dialog => dialog.close());
     document.querySelectorAll('#projects video').forEach(video => video.pause());
   }
   const project = name === 'projects' && selectProject(route.slice('projects/'.length));
