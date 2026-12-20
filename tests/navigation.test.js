@@ -3,6 +3,21 @@
 const booted = page => page.evaluate(() => document.documentElement.classList.contains('booted') && !document.getElementById('boot'));
 
 module.exports = {
+  async 'skills open the matching example and update the project picker'({ open, assert }) {
+    const page = await open('/#about', { width: 390, height: 844, mobile: true, reducedMotion: true });
+    for (const id of ['proj-7', 'proj-5', 'proj-1', 'exp-1', 'home']) {
+      const selector = id === 'home' ? '[href="#home"]' : '[data-example="' + id.replace('-', '-tab-') + '"]';
+      await page.tap('.skill-group a' + selector);
+      await page.waitForSelector('#' + id, { visible: true });
+      if (id.startsWith('proj')) {
+        const label = await page.$eval('.project-picker select', e => e.selectedOptions[0].text);
+        assert.ok(label.endsWith(await page.$eval('#' + id + ' .project-title', e => e.textContent)));
+      }
+      await page.goBack();
+      await page.waitForSelector('#about', { visible: true });
+    }
+  },
+
   async 'boot: auto-opens once, muted, with an immediate skip option'({ open, assert }) {
     const page = await open('/', { boot: true });
     assert.ok(await page.$eval('.boot-skip', b => b.offsetHeight >= 44));

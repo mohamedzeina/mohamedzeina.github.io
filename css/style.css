@@ -819,31 +819,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 
 /* ═══════════════════════════════════════════════════
-   TAGS
-═══════════════════════════════════════════════════ */
-.tag {
-  display: inline-block;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-sharp);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  letter-spacing: 0.02em;
-  transition: all var(--transition-fast);
-}
-.tag:hover { transform: translateY(-1px); }
-
-.tag-lang     { color: var(--lang);     background: var(--lang-bg);     border-color: rgba(121,192,255,0.25); }
-.tag-front    { color: var(--front);    background: var(--front-bg);    border-color: rgba(86,211,100,0.25); }
-.tag-back     { color: var(--back);     background: var(--back-bg);     border-color: rgba(100,255,218,0.25); }
-.tag-db       { color: var(--db);       background: var(--db-bg);       border-color: rgba(227,179,65,0.25); }
-.tag-devops   { color: var(--devops);   background: var(--devops-bg);   border-color: rgba(255,123,114,0.25); }
-.tag-embedded { color: var(--embedded); background: var(--embedded-bg); border-color: rgba(255,166,87,0.25); }
-.tag-ml       { color: var(--ml);       background: var(--ml-bg);       border-color: rgba(210,168,255,0.25); }
-
-/* ═══════════════════════════════════════════════════
    SECTION HEADERS (brutalist)
 ═══════════════════════════════════════════════════ */
 .sec-head {
@@ -1217,68 +1192,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   font-weight: 700;
   margin-right: 0.1em;
   vertical-align: -0.05em;
-}
-
-.skills-container {
-  columns: 2;
-  column-gap: 0.8rem;
-}
-.skill-group {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 0.8rem 0.95rem;
-  margin-bottom: 0.8rem;
-  break-inside: avoid;
-  transition: all var(--transition);
-  position: relative;
-}
-.skill-group::before {
-  content: '';
-  position: absolute;
-  top: -1px; left: -1px;
-  width: 14px; height: 14px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-.skill-group::after {
-  content: '';
-  position: absolute;
-  bottom: -1px; right: -1px;
-  width: 14px; height: 14px;
-  border-bottom: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-.skill-group:hover {
-  border-color: var(--accent);
-  background: var(--surface2);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--border-hot);
-}
-.skill-group:hover::before,
-.skill-group:hover::after { opacity: 1; }
-
-.skill-group-title {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text);
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.skill-group-title .ico {
-  color: var(--accent);
-  font-size: 0.85em;
-}
-.skill-tags { display: flex; flex-wrap: wrap; gap: 0.32rem; }
-.skill-tags .tag {
-  padding: 0.2rem 0.5rem;
-  font-size: 0.7rem;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -1674,37 +1587,42 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   border-top: 2px solid var(--accent);
   border-left: 2px solid var(--accent);
 }
-.skills-container .skill-group {
+.skill-group {
   display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  align-items: start;
-  gap: 0.9rem;
-  margin: 0;
-  background: transparent;
-  border: none;
-  border-bottom: 1px dashed var(--border);
-  padding: 0.6rem 0.95rem;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+  padding: 0.95rem 1.2rem;
+  position: relative;
 }
-.skills-container .skill-group:last-child { border-bottom: none; }
-.skills-container .skill-group::before,
-.skills-container .skill-group::after { display: none; }
-.skills-container .skill-group:hover {
-  transform: none;
-  box-shadow: none;
-  background: var(--surface2);
+.skill-group + .skill-group { border-top: 1px dashed var(--border); }
+.skill-group:has(a:hover, a:focus-visible) { background: var(--surface2); }
+.skill-group h3 { font-size: 1rem; font-weight: 600; color: var(--white); }
+.skill-group a {
+  color: var(--accent);
+  font: 0.8rem var(--font-mono);
+  white-space: nowrap;
 }
-.skills-container .skill-group-title {
-  margin: 0;
-  padding-top: 0.25rem;
-  font-size: 0.68rem;
-  line-height: 1.35;
-  align-items: flex-start;
+.skill-group a::after { content: ''; position: absolute; inset: 0; }
+.skill-group a:hover { color: var(--accent2); }
+.skill-group p, .skill-group small {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
-.skills-container .skill-group-title .ico { width: 1em; margin-top: 0.15em; }
+.skill-group small, .skill-languages span {
+  color: var(--accent2);
+  font: 0.76rem/1.6 var(--font-mono);
+}
 .about-text p { margin-bottom: 0.9rem; line-height: 1.7; }
 .lead-quote { margin-bottom: 1.25rem !important; }
-.skill-group { margin-bottom: 0.7rem; padding: 0.7rem 0.9rem; }
-.skill-group-title { margin-bottom: 0.5rem; }
+.about-text .skill-languages {
+  margin: 1.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.skill-languages span { display: block; margin-bottom: 0.3rem; }
 
 /* ─── master / detail (experience + projects) ─── */
 .md {
@@ -2412,7 +2330,8 @@ html:not(.js) .pager { visibility: hidden; }
   .notebook-cell { gap: 0.3rem 0.45rem; }
   .seat-stepper button { width: 2.25rem; }
   .nav-links li a { padding: 0.6rem 0.55rem; font-size: 0.78rem; }
-  .skills-container .skill-group { grid-template-columns: 1fr; gap: 0.4rem; }
+  .skill-group { padding: 0.9rem; grid-template-columns: 1fr; }
+  .skill-group a { grid-row: 4; margin-top: 0.2rem; }
 }
 
 /* short-but-wide screens (e.g. 1366×768 laptops) */
@@ -2446,8 +2365,6 @@ html:not(.js) .pager { visibility: hidden; }
   .exp-bullets li { font-size: 0.84rem; line-height: 1.5; }
   .project-top { margin-bottom: 0.7rem; }
   .md-detail .exp-bullets { margin-bottom: 0.9rem; }
-  .skills-container .tag { font-size: 0.66rem; padding: 0.15rem 0.4rem; }
-  .skill-group-title { margin-bottom: 0.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

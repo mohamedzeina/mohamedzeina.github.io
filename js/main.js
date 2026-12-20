@@ -91,7 +91,7 @@ if (cursorDot && cursorRing && supportsHover && !reducedMotion) {
   tick();
 
   // expand on interactive elements (delegated, so hidden/re-shown panels work)
-  const interactive = 'a, button, .skill-group, .edu-card, .cert-card';
+  const interactive = 'a, button, .edu-card, .cert-card';
   document.addEventListener('mouseover', (e) => {
     document.body.classList.toggle('cursor-hover', !!e.target.closest(interactive));
   });
@@ -433,7 +433,8 @@ document.addEventListener('click', e => {
   const name = resolve(a.getAttribute('href'));
   if (!name) return;
   e.preventDefault();
-  show(name);
+  if (a.dataset.example) document.getElementById(a.dataset.example)?.click();
+  show(name, true, a.matches('.skill-group a'));
 });
 
 pagerPrev?.addEventListener('click', () => step(-1));
