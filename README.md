@@ -9,13 +9,14 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
 - **Sections as panels.** About, work, education, projects and contact are tabs inside one page, and the address bar follows them (`/#projects`). Switching between them animates with the View Transitions API.
 - **Terminal.** <kbd>⌘K</kbd>, <kbd>Ctrl K</kbd> or <kbd>/</kbd> opens a small shell with suggestions as you type, <kbd>Tab</kbd> completion and command history. It has `help`, `ls`, `cd`, `open`, `cat resume`, `email` and more.
 - **Keyboard shortcuts.** <kbd>1</kbd>–<kbd>5</kbd> jump to a section, <kbd>←</kbd> <kbd>→</kbd> page between sections, <kbd>↑</kbd> <kbd>↓</kbd> move through lists, and <kbd>?</kbd> shows the full list.
+- **Castle Rysen.** Run `open castle-rysen` in the terminal. Explore 22 devices, selected IOS configuration lines and the subnet plan for the Coffee Shop and Fallout Shelter. Diagnostics replays Packet Tracer pings and models HSRP failover locally. I built the network from scratch over three months in NetworkChuck Academy’s Fall Into CCNA course.
 - **Product tours.** Hearsay and Noblecart use media from their project documentation. Dispatches uses the app’s React views rendered with fictional posts and profiles. Select a view, expand it, then click the image to zoom.
 - **Live data.** All of it is fetched in the visitor's browser and cached for 15 minutes:
   - the repo I pushed to most recently (GitHub API);
   - weekly npm downloads of my packages;
   - GitHub contributions in the last year.
 - **Analytics.** [GoatCounter](https://www.goatcounter.com) counts each section as a page view, plus a few events: terminal command names (never what was typed), secrets found, outbound links, resume and email clicks. It sets no cookies and collects no personal data, so there's no consent banner.
-- **Contact brief.** Chips for full-time, contract or collaboration fill in a ready-made email.
+- **Contact brief.** Visitors can copy the address or draft an email with a topic and an optional message.
 - **404 page.** It works as a shell too: `cd projects` takes you back into the site.
 - **UI sounds.** Generated with Web Audio and off by default. The full boot loader hums while you hold Space and whooshes open, and the terminal clicks as you type. The speaker button in the status bar, or `sound on` in the terminal, enables them. Browsers stay silent until the visitor's first key press or tap.
 - There are also a few things left for you to find.

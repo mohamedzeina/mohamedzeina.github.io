@@ -8,6 +8,36 @@ const countTones = page => page.evaluate(() => {
 const tones = page => page.evaluate(() => window.__tones);
 
 module.exports = {
+  async 'contact: copy email and select it if clipboard access fails'({ open, assert }) {
+    const page = await open('/#contact');
+    const address = await page.$eval('#email-address', a => a.textContent);
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async text => { window.copiedText = text; };
+    });
+    await page.click('.btn-copy');
+    assert.equal(await page.evaluate(() => window.copiedText), address);
+    assert.equal(await page.$eval('.copy-label', e => e.textContent), 'Copied');
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+    });
+    await page.click('.btn-copy');
+    assert.equal(await page.evaluate(() => getSelection().toString()), address);
+    assert.equal(await page.$('.btn-copy.copied'), null);
+  },
+
+  async 'contact: mobile draft uses the selected topic and keeps the direct link separate'({ open, assert }) {
+    const page = await open('/#contact', { width: 320, height: 700, mobile: true, reducedMotion: true });
+    await page.tap('#brief summary');
+    await page.select('#brief-kind', 'full_time');
+    const message = 'C++ & AI #2?';
+    await page.type('#brief-note', message);
+    const draft = new URL(await page.$eval('#brief-send', a => a.href));
+    assert.equal(draft.searchParams.get('subject'), 'Full-time role');
+    assert.equal(draft.searchParams.get('body'), 'Hi Mohamed,\n\n' + message);
+    assert.equal(await page.$eval('#email-address', a => a.href), 'mailto:' + draft.pathname);
+    assert.ok(await page.$eval('#contact', el => el.scrollWidth <= el.clientWidth));
+  },
+
   async 'live data: last push, npm downloads and contributions render'({ open, sleep, assert }) {
     const page = await open('/');
     await sleep(500);

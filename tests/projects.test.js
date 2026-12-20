@@ -1,4 +1,50 @@
 module.exports = {
+  async 'Castle Rysen draws links and lets inspection interrupt a ping'({ open, assert }) {
+    const page = await open('/#projects');
+    await page.click('#proj-tab-9');
+    await page.waitForFunction(() => document.querySelector('.net-wires path')?.getTotalLength() > 0);
+    assert.ok(await page.$$eval('.net-wires path', paths =>
+      paths.length === 26 && paths.every(path => path.getTotalLength() > 0)));
+    await page.click('.net-nav button:last-child');
+    await page.click('.net-ping');
+    await page.waitForSelector('.net-map i:not([hidden])');
+    await page.click('[aria-label="Inspect Patron"]');
+    assert.equal(await page.$eval('.net-map i', dot => dot.hidden), true);
+    assert.match(await page.$eval('.net-dialog p', el => el.textContent), /10.0.18.34/);
+    await page.keyboard.press('Escape');
+    await page.click('.net-ping');
+    await page.waitForSelector('.net-log[data-status="pass"]');
+  },
+
+  async 'Castle Rysen replays routing, NAT and isolation on mobile with reduced motion'({ open, assert }) {
+    const page = await open('/#projects', { width: 320, height: 844, mobile: true, reducedMotion: true });
+    await page.select('.project-picker select', '2');
+    const result = () => page.$eval('.net-log strong', el => el.textContent);
+    assert.equal(await page.$$eval('.net-map button', nodes => nodes.length), 22);
+    await page.tap('[aria-label="Inspect FS-RTR1"]');
+    assert.match(await page.$eval('.net-dialog pre', el => el.textContent), /standby 40 priority 105/);
+    await page.tap('.net-dialog button');
+    await page.tap('.net-nav button:nth-child(2)');
+    await page.tap('.net-plan summary');
+    assert.match(await page.$eval('.net-plan details p', el => el.textContent), /10.0.18.31/);
+    await page.tap('.net-nav button:last-child');
+    for (const scenario of ['ospf', 'nat']) {
+      await page.select('.net-tools select', scenario);
+      await page.tap('.net-mode button:first-child');
+      assert.equal(await result(), '0/4 replies');
+      await page.tap('.net-mode button:last-child');
+      assert.equal(await result(), '4/4 replies');
+    }
+    await page.select('.net-tools select', 'acl');
+    assert.equal(await result(), 'Blocked');
+    await page.select('.net-tools select', 'hsrp');
+    await page.tap('.net-ping');
+    assert.equal(await result(), 'FS-RTR2 active');
+    await page.tap('.net-ping');
+    assert.equal(await result(), 'FS-RTR1 active');
+    assert.ok(await page.$eval('.net-lab', lab => lab.scrollWidth <= lab.clientWidth));
+  },
+
   async 'tours: view images, navigate and zoom without changing panels'({ open, assert }) {
     const page = await open('/#projects');
     await page.click('#proj-tab-2');
@@ -27,7 +73,7 @@ module.exports = {
 
   async 'tours: mobile sample data and all Dispatches screens load'({ open, assert }) {
     const page = await open('/#projects', { width: 320, height: 844, mobile: true, reducedMotion: true });
-    await page.select('.project-picker select', '4');
+    await page.select('.project-picker select', '5');
     assert.match(await page.$eval('#proj-3 .tour-label', e => e.textContent), /Sample data/);
     for (const button of await page.$$('#proj-3 [data-media]')) {
       await button.tap();
@@ -70,7 +116,7 @@ module.exports = {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320 &&
         document.querySelector('#projects').scrollWidth <= 320), id);
     }
-    await page.select('.project-picker select', '5');
+    await page.select('.project-picker select', '6');
     await page.tap('[aria-label="Increase seats"]');
     assert.equal(await page.$eval('.notebook output', e => e.textContent), '100');
     await page.tap('[aria-label="Decrease seats"]');

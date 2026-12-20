@@ -17,7 +17,7 @@ document.addEventListener('click', e => {
   if (!a) return;
   const href = a.getAttribute('href');
   if (/resume\.pdf$/.test(href)) window.mzTrack('click/resume.pdf', true);
-  else if (a.id === 'brief-send') window.mzTrack('contact/brief-' + (document.querySelector('.brief-chip[aria-checked="true"]')?.dataset.kind || 'none'), true);
+  else if (a.id === 'brief-send') window.mzTrack('contact/brief-' + (document.getElementById('brief-kind')?.value || 'none'), true);
   else if (href.startsWith('mailto:')) window.mzTrack('contact/mailto', true);
   else if (/^https?:/.test(href) && !href.includes(location.host)) window.mzTrack('out/' + new URL(href).host.replace(/^www\./, ''), true);
 }, true);
@@ -98,86 +98,49 @@ if (cursorDot && cursorRing && supportsHover && !reducedMotion) {
 }
 
 
-/* ─── copy-to-clipboard buttons ──────────────────── */
-document.querySelectorAll('.btn-copy').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const text = btn.dataset.copy;
-    if (!text) return;
+/* ─── contact ─── */
+(() => {
+  const address = document.getElementById('email-address');
+  const copy = document.querySelector('.btn-copy');
+  const label = copy.querySelector('.copy-label');
+  const icon = copy.querySelector('use');
+  let reset;
+  copy.addEventListener('click', async () => {
     window.mzTrack('contact/copy-email', true);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(address.textContent);
+      label.textContent = 'Copied';
+      icon.setAttribute('href', '#i-check');
+      copy.classList.add('copied');
     } catch {
-      // fallback
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch {}
-      document.body.removeChild(ta);
+      window.getSelection().selectAllChildren(address);
+      copy.classList.remove('copied');
+      icon.setAttribute('href', '#i-copy');
+      label.textContent = 'Address selected';
     }
-    const label = btn.querySelector('.copy-label');
-    const use = btn.querySelector('.ico use');
-    if (!label) return;
-    const originalText = label.textContent;
-    const originalIcon = use ? use.getAttribute('href') : '';
-    label.textContent = 'copied_';
-    if (use) use.setAttribute('href', '#i-check');
-    btn.classList.add('copied');
-    setTimeout(() => {
-      label.textContent = originalText;
-      if (use) use.setAttribute('href', originalIcon);
-      btn.classList.remove('copied');
-    }, 1500);
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      label.textContent = 'Copy';
+      icon.setAttribute('href', '#i-copy');
+      copy.classList.remove('copied');
+    }, 2000);
   });
-});
 
-
-
-
-/* ─── contact brief: the chips and note write say_hello()'s email ─── */
-(() => {
   const send = document.getElementById('brief-send');
   const note = document.getElementById('brief-note');
-  const chips = [...document.querySelectorAll('.brief-chip')];
-  if (!send || !note || !chips.length) return;
-  const to = send.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
-  const subjects = {
-    full_time: 'Full-time role',
-    contract: 'Contract work',
-    collab: 'Collaboration idea',
-    hi: 'Hi Mohamed',
-  };
-  let kind = null;
-
+  const topic = document.getElementById('brief-kind');
   function update() {
-    const line = note.value.trim().replace(/\s+/g, ' ');
-    const short = line.length > 60 ? line.slice(0, 57) + '…' : line;
-    let subject = kind ? subjects[kind] : 'Hello from your portfolio';
-    if (short && kind !== 'hi') subject += `: ${short}`;
-    // greeting, the note (or a blank line to write in), then where it came from
-    const body = ['Hi Mohamed,', '', line, '', '', '(sent from mohamedzeina.github.io)'].join('\n');
-    send.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const subject = topic.value === 'hi' ? 'Hi Mohamed' : topic.selectedOptions[0].text;
+    const body = ['Hi Mohamed,', '', note.value.trim()].join('\n');
+    send.href = address.href + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
-
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    kind = kind === chip.dataset.kind ? null : chip.dataset.kind; // click again to clear
-    chips.forEach(c => c.setAttribute('aria-checked', String(c.dataset.kind === kind)));
-    update();
-    note.focus();
-  }));
-  // ←/→ move between chips (they're a radio group); the page's own ←/→ paging skips buttons here
-  chips.forEach((chip, i) => chip.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault(); e.stopPropagation();
-    chips[(i + (e.key === 'ArrowRight' ? 1 : -1) + chips.length) % chips.length].focus();
-  }));
+  topic.addEventListener('change', update);
   note.addEventListener('input', update);
-  note.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); send.click(); } });
+  note.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send.click(); }
+  });
   update();
 })();
-
 
 /* ─── list / detail switchers (experience, projects) ─ */
 document.querySelectorAll('.md').forEach(md => {
@@ -334,7 +297,7 @@ updateTotal();
 /* ─── heading reveals: words rise through a mask ─── */
 // Each word (or inline element, like the hero's dot) gets a clipping wrapper; CSS animates
 // the inner span up whenever its panel opens. <br>s are kept, so line breaks still hold.
-document.querySelectorAll('.hero-name, .sec-title, .contact-title').forEach(h => {
+document.querySelectorAll('.hero-name, .sec-title').forEach(h => {
   let i = 0;
   const wrap = node => {
     const outer = document.createElement('span');

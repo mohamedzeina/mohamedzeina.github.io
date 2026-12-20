@@ -92,7 +92,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=53f12085" />
+  <link rel="stylesheet" href="css/style.css?v=e5805da0" />
 </head>
 <body>
 
@@ -539,33 +539,38 @@
               <span class="md-name">Steadio</span>
               <span class="md-sub">macOS audio routing</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
+            <button class="md-item" role="tab" id="proj-tab-9" aria-controls="proj-9">
               <span class="md-idx">03</span>
+              <span class="md-name">Castle Rysen</span>
+              <span class="md-sub">Multi-site network lab</span>
+            </button>
+            <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
+              <span class="md-idx">04</span>
               <span class="md-name">İETT MCP</span>
               <span class="md-sub">Istanbul bus planner</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-2" aria-controls="proj-2">
-              <span class="md-idx">04</span>
+              <span class="md-idx">05</span>
               <span class="md-name">Hearsay</span>
               <span class="md-sub">Threaded discussions</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-3" aria-controls="proj-3">
-              <span class="md-idx">05</span>
+              <span class="md-idx">06</span>
               <span class="md-name">Dispatches</span>
               <span class="md-sub">Social publishing</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-4" aria-controls="proj-4">
-              <span class="md-idx">06</span>
+              <span class="md-idx">07</span>
               <span class="md-name">JSNote</span>
               <span class="md-sub">JavaScript notebook</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-6" aria-controls="proj-6">
-              <span class="md-idx">07</span>
+              <span class="md-idx">08</span>
               <span class="md-name">Noblecart</span>
               <span class="md-sub">3D storefront</span>
             </button>
             <button class="md-item" role="tab" id="proj-tab-5" aria-controls="proj-5">
-              <span class="md-idx">08</span>
+              <span class="md-idx">09</span>
               <span class="md-name">Multi-Docker Fibonacci</span>
               <span class="md-sub">Deployment pipeline</span>
             </button>
@@ -620,6 +625,53 @@
               <p>I wrapped CoreAudio events in a Swift stream and tested the routing rules against a simulated audio system in 173 tests. The app ships as a universal Mac download.</p>
             </details>
             <p class="project-stack">Swift · SwiftUI · CoreAudio · Sparkle</p>
+          </article>
+
+          <article class="md-detail" role="tabpanel" id="proj-9" aria-labelledby="proj-tab-9" hidden>
+            <div class="project-top">
+              <h3 class="project-title">Castle Rysen</h3>
+              <div class="project-links">
+                <a href="https://academy.networkchuck.com/course/cisco-ccna" target="_blank" rel="noopener noreferrer">Course ↗</a>
+              </div>
+            </div>
+            <p class="project-lead">I designed the subnets and configured both networks from scratch over three months in Cisco Packet Tracer.</p>
+            <div class="net-lab" role="group" aria-label="Castle Rysen network lab">
+              <div class="net-nav" role="group" aria-label="Network views">
+                <button aria-pressed="true">Topology</button>
+                <button aria-pressed="false">Subnetting</button>
+                <button aria-pressed="false">Diagnostics</button>
+              </div>
+              <div class="net-plan" hidden></div>
+              <div class="net-bar"><span>Coffee Shop</span><span>Fallout Shelter</span></div>
+              <div class="net-map">
+                <svg class="net-wires" aria-hidden="true"></svg>
+              </div>
+              <div class="net-hint">Select a device to inspect its role or IOS configuration.</div>
+              <div class="net-tools" hidden>
+                <select aria-label="Ping scenario">
+                  <option value="ospf">OSPF · Patron → FS-RTR1</option>
+                  <option value="nat">NAT · Admin → ISP</option>
+                  <option value="acl">ACL · Patron → Admin</option>
+                  <option value="hsrp">HSRP · Gateway failover</option>
+                </select>
+                <div class="net-mode" role="group" aria-label="Network configuration">
+                  <button type="button" aria-pressed="false">Before</button>
+                  <button type="button" aria-pressed="true">After</button>
+                </div>
+                <button class="net-ping" type="button">▶ Ping</button>
+              </div>
+              <div class="net-log" hidden role="status" aria-atomic="true">
+                <div><code></code><strong></strong></div>
+                <p></p>
+              </div>
+            </div>
+            <p class="project-desc">I linked the Coffee Shop and Fallout Shelter over a serial WAN. At the shelter, each access switch has two uplinks and each VLAN has a redundant gateway.</p>
+            <details class="project-notes">
+              <summary>Lab notes</summary>
+              <p>I built Castle Rysen during NetworkChuck Academy’s Fall Into CCNA course. Diagnostics replays Packet Tracer pings from before and after troubleshooting. HSRP failover is a simulation based on gateway priorities. With DHCP snooping disabled in the lab, Admin leased 10.0.18.8 and Patron leased 10.0.18.34. Both could reach their gateways.</p>
+              <p>Advertising the Patron subnet in OSPF area 1 restored the return path. Marking FS-RTR1’s serial interface as NAT inside let both clients reach the simulated ISP. The café access list still blocked Patron pings to Admin.</p>
+            </details>
+            <p class="project-stack">Cisco IOS · IPv6 · VLANs · LACP · Rapid PVST+ · HSRP · DHCP · OSPF · NAT · ACLs</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-7" aria-labelledby="proj-tab-7" hidden>
@@ -808,58 +860,45 @@
     <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
     <section id="contact" class="panel" data-panel="contact" aria-labelledby="contact-heading">
       <div class="container">
+        <header class="sec-head">
+          <span aria-hidden="true">//</span>
+          <h2 class="sec-title" id="contact-heading">CONTACT</h2>
+        </header>
         <div class="contact-wrapper">
-          <div class="contact-left">
-            <p class="contact-prompt">
-              <span class="prompt-arrow">&gt;</span> mailto::open --to=mohamed
-            </p>
-            <h2 class="contact-title" id="contact-heading">GET IN<br><span class="contact-spark">TOUCH.</span></h2>
-          </div>
-          <div class="contact-right">
-            <p class="contact-bio">
-              I’m looking for roles in full-stack development, embedded systems, AI engineering,
-              or network engineering. I’m studying for the CCNA and I’m open to relocating.
-            </p>
-            <div class="brief" id="brief">
-              <p class="brief-label" id="brief-label">// what's this about?</p>
-              <div class="brief-chips" role="radiogroup" aria-labelledby="brief-label">
-                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="full_time">full_time</button>
-                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="contract">contract</button>
-                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="collab">collab</button>
-                <button type="button" class="brief-chip" role="radio" aria-checked="false" data-kind="hi">just_saying_hi</button>
-              </div>
-              <label class="brief-line">
-                <span class="prompt-arrow" aria-hidden="true">&gt;</span>
-                <input type="text" id="brief-note" maxlength="160" autocomplete="off" placeholder="role or idea (optional)" aria-label="A line about the role or idea (optional)" />
-              </label>
-            </div>
-            <div class="contact-cta">
-              <a href="mailto:mohamed.zeina.cv@gmail.com" class="btn btn-primary" id="brief-send">
-                <span>say_hello()</span>
-                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-paper-plane"/></svg>
-              </a>
-              <button class="btn btn-outline btn-copy" data-copy="mohamed.zeina.cv@gmail.com" aria-label="Copy email">
-                <span class="copy-label">copy_email</span>
+          <div class="contact-intro">
+            <p class="contact-location">I’m based in Istanbul and open to relocating.</p>
+            <p class="contact-bio">I’m looking for roles in full-stack development, embedded systems, AI engineering or network engineering.</p>
+            <div class="contact-email">
+              <a id="email-address" href="mailto:mohamed.zeina.cv@gmail.com">mohamed.zeina.cv@gmail.com</a>
+              <button type="button" class="btn-copy" aria-label="Copy email address">
                 <svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+                <span class="copy-label" role="status">Copy</span>
               </button>
             </div>
-            <div class="contact-socials">
-              <a href="https://github.com/mohamedzeina" target="_blank" rel="noopener noreferrer">
-                <span class="cs-key">git</span>
-                <span class="cs-val">github.com/mohamedzeina</span>
-                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/mohamed--zeina" target="_blank" rel="noopener noreferrer">
-                <span class="cs-key">in</span>
-                <span class="cs-val">linkedin.com/in/mohamed--zeina</span>
-                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg>
-              </a>
-              <a href="mailto:mohamed.zeina.cv@gmail.com">
-                <span class="cs-key">@</span>
-                <span class="cs-val">mohamed.zeina.cv@gmail.com</span>
-                <svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg>
-              </a>
-            </div>
+            <details class="brief" id="brief">
+              <summary>Draft an email</summary>
+              <label for="brief-kind">Topic</label>
+              <select id="brief-kind">
+                <option value="hi">Just saying hi</option>
+                <option value="full_time">Full-time role</option>
+                <option value="contract">Contract work</option>
+                <option value="collab">Collaboration idea</option>
+              </select>
+              <label for="brief-note">Message (optional)</label>
+              <input type="text" id="brief-note" maxlength="160" autocomplete="off" placeholder="A line about the role or idea">
+              <a href="mailto:mohamed.zeina.cv@gmail.com" class="btn btn-primary" id="brief-send">Open in email app →</a>
+            </details>
+          </div>
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/mohamed--zeina" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span><span>in/mohamed--zeina</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/mohamedzeina" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span><span>@mohamedzeina</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer">
+              <span>Résumé</span><span>resume.pdf</span><span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </div>
@@ -897,9 +936,10 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=4338c263" defer></script>
+  <script src="js/main.js?v=b60aae7a" defer></script>
   <script src="js/cmd.js?v=dcb8819a" defer></script>
   <script src="js/tours.js?v=145027d1" defer></script>
+  <script src="js/network.js?v=731d309d" defer></script>
   <script src="js/flight.js?v=064e1995" defer></script>
   <script src="js/live.js?v=b06648ed" defer></script>
 </body>
