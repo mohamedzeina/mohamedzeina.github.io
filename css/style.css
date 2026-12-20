@@ -730,8 +730,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   position: relative;
 }
 .nav-links li a { display: inline-block; white-space: nowrap; }
-.nav-links li a .nav-num { color: var(--accent); }
-.nav-links li a .nav-slash { color: var(--text-dim); margin: 0 4px; }
 .nav-links li a.active::after {
   content: '';
   position: absolute;
@@ -745,7 +743,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   background: var(--accent-dim);
   border-color: var(--accent-soft);
 }
-.nav-links li a.active .nav-num { color: var(--accent2); }
 
 .btn-resume {
   font-family: var(--font-mono);
@@ -781,18 +778,7 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   border: 1.5px solid transparent;
   border-radius: var(--radius-sharp);
   letter-spacing: 0.03em;
-  position: relative;
-  overflow: hidden;
 }
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.18), transparent);
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
-}
-.btn:hover::after { transform: translateX(100%); }
 
 .btn-primary {
   background: var(--accent);
@@ -803,8 +789,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
   background: var(--accent2);
   border-color: var(--accent2);
   color: var(--bg);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--accent);
 }
 .btn-outline {
   background: transparent;
@@ -813,8 +797,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 .btn-outline:hover {
   background: var(--accent-dim);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--border-hot);
 }
 .btn-large {
   padding: 1.1rem 2.5rem;
@@ -852,19 +834,6 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .panel-hero {
   padding-left: 2rem !important;
   padding-right: 2rem !important;
-}
-.panel-hero::before {
-  /* grid backdrop */
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(100,255,218,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100,255,218,0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%);
-  pointer-events: none;
 }
 .hero-grid {
   position: relative;
@@ -1454,18 +1423,8 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
 /* ─── about ─── */
 .about-wrapper { gap: clamp(2rem, 4vw, 3.5rem); grid-template-columns: 0.9fr 1.4fr; }
 .skills-container {
-  columns: auto;
   background: var(--surface);
   border: 1px solid var(--border);
-  position: relative;
-}
-.skills-container::before {
-  content: '';
-  position: absolute;
-  top: -1px; left: -1px;
-  width: 16px; height: 16px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
 }
 .skill-group {
   display: grid;
@@ -1609,14 +1568,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   position: relative;
   animation: fadeInUp 0.35s ease;
 }
-.md-detail::after {
-  content: '';
-  position: absolute;
-  bottom: -1px; right: -1px;
-  width: 16px; height: 16px;
-  border-bottom: 2px solid var(--accent2);
-  border-right: 2px solid var(--accent2);
-}
 /* All details share one grid cell, so the cell is as tall as the tallest one and the
    section keeps its height (and its vertical centring) whichever item is selected.
    Unselected details stay in layout but invisible, which also removes them from the
@@ -1629,8 +1580,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
    screen (or the new panel's text hidden) for a moment. Hover colours still animate. */
 .md .md-detail * { transition-property: color, background-color, border-color, box-shadow, transform, opacity !important; }
 .md > .md-detail,
-.md > .md-detail::before,
-.md > .md-detail::after,
 .md .md-detail *::before,
 .md .md-detail *::after { transition-property: none !important; }
 
@@ -1883,7 +1832,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
 .tour-screen {
   min-width: 0;
   height: clamp(245px, 33vh, 380px);
-  background: radial-gradient(var(--border) 0.8px, transparent 1px) 0 0 / 14px 14px;
 }
 .tour-screen :is(button, img, video) {
   display: block;
@@ -2003,8 +1951,6 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   justify-content: center;
   gap: 1rem;
   padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
-  background-image: radial-gradient(var(--border) 0.8px, transparent 1px);
-  background-size: 14px 14px;
 }
 .project-demo ol { list-style: none; }
 .demo-label {
@@ -2200,7 +2146,6 @@ html:not(.js) .pager { visibility: hidden; }
     font-size: clamp(0.78rem, 3.6vw, 0.93rem);
     letter-spacing: 0;
   }
-  .nav-links li a .nav-num, .nav-links li a .nav-slash { display: none; }
 
   html.js .md--index:not(.roles) .md-list { display: none; }
   .roles .md-item { flex: 1; min-width: 0; display: block; text-align: center; padding: 0.75rem 0; }
