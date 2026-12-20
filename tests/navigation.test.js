@@ -22,8 +22,10 @@ module.exports = {
 
   async 'skills open the matching example and update the project picker'({ open, assert }) {
     const page = await open('/#about', { width: 390, height: 844, mobile: true, reducedMotion: true });
-    for (const id of ['proj-7', 'proj-5', 'proj-1', 'proj-9', 'home']) {
-      const selector = id === 'home' ? '[href="#home"]' : '[data-example="' + id.replace('-', '-tab-') + '"]';
+    for (const [id, slug] of Object.entries({
+      'proj-7': 'iett-mcp', 'proj-5': 'multi-docker-fibonacci', 'proj-1': 'tickethub', 'proj-9': 'castle-rysen', home: null,
+    })) {
+      const selector = id === 'home' ? '[href="#home"]' : '[href="#projects/' + slug + '"]';
       await page.tap('.skill-group a' + selector);
       await page.waitForSelector('#' + id, { visible: true });
       if (id.startsWith('proj')) {
@@ -108,7 +110,7 @@ module.exports = {
     await page.keyboard.press('ArrowDown'); await sleep(300);
     const sel = await page.$eval('[data-panel=projects] .md-item[aria-selected=true]', e => e.id);
     assert.equal(sel, items[1]);
-    assert.equal((await state(page)).hash, '#projects');
+    assert.equal((await state(page)).hash, '#projects/castle-rysen');
   },
 
   async 'every section opens from its URL'({ open, assert }) {

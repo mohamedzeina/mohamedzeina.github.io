@@ -29,7 +29,7 @@
     const nameEl = btn.querySelector('.md-name');
     const name = [...nameEl.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join('').trim();
     const panel = btn.closest('.panel').dataset.panel;
-    return { name, slug: slug(name), panel, btn, detail: document.getElementById(btn.getAttribute('aria-controls')) };
+    return { name, slug: btn.dataset.slug || slug(name), panel, btn, detail: document.getElementById(btn.getAttribute('aria-controls')) };
   });
 
   // Resolve a typed section name: exact name or alias first, then a unique prefix
@@ -181,7 +181,7 @@
         }
         line(`→ ${hit.name}`, 'cmd-ok');
         hit.detail?.querySelectorAll('.project-links a[href], .md-detail > a[href]:not(.project-preview)').forEach(a => linkLine(a.textContent.trim().replace(/\s+/g, ' ') || a.href, a.href));
-        later(() => { close(); goto(hit.panel); hit.btn.click(); });
+        later(() => { close(); if (hit.panel !== 'projects') goto(hit.panel); hit.btn.click(); });
       },
     },
     whoami: {

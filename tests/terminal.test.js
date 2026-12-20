@@ -15,8 +15,8 @@ const ENTER_CASES = [
   ['cd pro', 'cd projects', s => s.hash === '#projects'],
   ['cd work', 'cd work', s => s.hash === '#experience'],
   ['cd xyz', 'cd xyz', s => s.out.includes('not found')],
-  ['open hea', 'open hearsay', s => s.hash === '#projects'],
-  ['open tick', 'open tickethub', s => s.hash === '#projects'],
+  ['open hea', 'open hearsay', s => s.hash === '#projects/hearsay'],
+  ['open tick', 'open tickethub', s => s.hash === '#projects/tickethub'],
   ['op', /^open \S+/, () => true],
   ['l', 'ls', s => s.out.includes('projects/')],
   ['ls', 'ls', s => s.out.includes('projects/')],
@@ -36,7 +36,7 @@ const ENTER_CASES = [
   ['hint', 'hint', s => s.out.includes('secrets found')],
   ['matrix', 'matrix', s => s.crt],
   ['matrix', 'matrix', s => !s.crt],
-  ['tick', 'open tickethub', s => s.hash === '#projects'],
+  ['tick', 'open tickethub', s => s.hash === '#projects/tickethub'],
   ['xyzzy', 'xyzzy', s => s.out.includes('command not found')],
 ];
 

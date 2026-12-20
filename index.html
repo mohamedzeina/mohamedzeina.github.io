@@ -92,7 +92,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=e5805da0" />
+  <link rel="stylesheet" href="css/style.css?v=5a7995bb" />
 </head>
 <body>
 
@@ -348,12 +348,12 @@
           <div class="skills-container stagger">
             <div class="skill-group">
               <h3>Full-stack development</h3>
-              <a href="#projects" data-example="proj-tab-1">TicketHub <span aria-hidden="true">→</span></a>
+              <a href="#projects/tickethub">TicketHub <span aria-hidden="true">→</span></a>
               <p>React · Next.js · Node.js · PostgreSQL · MongoDB</p>
             </div>
             <div class="skill-group">
               <h3>AI &amp; machine learning</h3>
-              <a href="#projects" data-example="proj-tab-7">İETT MCP <span aria-hidden="true">→</span></a>
+              <a href="#projects/iett-mcp">İETT MCP <span aria-hidden="true">→</span></a>
               <p>MCP servers · Tool calling · YOLOv8 · GANs</p>
             </div>
             <div class="skill-group">
@@ -363,12 +363,12 @@
             </div>
             <div class="skill-group">
               <h3>Networking</h3>
-              <a href="#projects" data-example="proj-tab-9">Castle Rysen <span aria-hidden="true">→</span></a>
+              <a href="#projects/castle-rysen">Castle Rysen <span aria-hidden="true">→</span></a>
               <p>IPv4/IPv6 · Subnetting · VLANs · OSPF · HSRP · ACLs</p>
             </div>
             <div class="skill-group">
               <h3>Cloud &amp; deployment</h3>
-              <a href="#projects" data-example="proj-tab-5">Pipeline <span aria-hidden="true">→</span></a>
+              <a href="#projects/multi-docker-fibonacci">Pipeline <span aria-hidden="true">→</span></a>
               <p>Docker · Kubernetes · AWS · GitHub Actions</p>
             </div>
           </div>
@@ -525,47 +525,48 @@
             <button type="button" aria-label="Next project">→</button>
           </div>
           <div class="md-list stagger" role="tablist" aria-orientation="vertical" aria-label="Projects">
-            <button class="md-item" role="tab" id="proj-tab-1" aria-controls="proj-1">
+            <button class="md-item" role="tab" id="proj-tab-1" data-slug="tickethub" aria-controls="proj-1">
               <span class="md-idx">01</span>
               <span class="md-name">TicketHub</span>
               <span class="md-sub">Ticket marketplace</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-8" aria-controls="proj-8">
+            <button class="md-item" role="tab" id="proj-tab-9" data-slug="castle-rysen" aria-controls="proj-9">
               <span class="md-idx">02</span>
-              <span class="md-name">Steadio</span>
-              <span class="md-sub">macOS audio routing</span>
-            </button>
-            <button class="md-item" role="tab" id="proj-tab-9" aria-controls="proj-9">
-              <span class="md-idx">03</span>
               <span class="md-name">Castle Rysen</span>
               <span class="md-sub">Multi-site network lab</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-7" aria-controls="proj-7">
-              <span class="md-idx">04</span>
+            <button class="md-item" role="tab" id="proj-tab-7" data-slug="iett-mcp" aria-controls="proj-7">
+              <span class="md-idx">03</span>
               <span class="md-name">İETT MCP</span>
               <span class="md-sub">Istanbul bus planner</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-2" aria-controls="proj-2">
+            <button class="md-item" role="tab" id="proj-tab-8" data-slug="steadio" aria-controls="proj-8">
+              <span class="md-idx">04</span>
+              <span class="md-name">Steadio</span>
+              <span class="md-sub">macOS audio routing</span>
+            </button>
+            <span class="project-divider" aria-hidden="true">// Other projects</span>
+            <button class="md-item" role="tab" id="proj-tab-4" data-slug="jsnote" aria-controls="proj-4">
               <span class="md-idx">05</span>
-              <span class="md-name">Hearsay</span>
-              <span class="md-sub">Threaded discussions</span>
-            </button>
-            <button class="md-item" role="tab" id="proj-tab-3" aria-controls="proj-3">
-              <span class="md-idx">06</span>
-              <span class="md-name">Dispatches</span>
-              <span class="md-sub">Social publishing</span>
-            </button>
-            <button class="md-item" role="tab" id="proj-tab-4" aria-controls="proj-4">
-              <span class="md-idx">07</span>
               <span class="md-name">JSNote</span>
               <span class="md-sub">JavaScript notebook</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-6" aria-controls="proj-6">
-              <span class="md-idx">08</span>
+            <button class="md-item" role="tab" id="proj-tab-2" data-slug="hearsay" aria-controls="proj-2">
+              <span class="md-idx">06</span>
+              <span class="md-name">Hearsay</span>
+              <span class="md-sub">Threaded discussions</span>
+            </button>
+            <button class="md-item" role="tab" id="proj-tab-6" data-slug="noblecart" aria-controls="proj-6">
+              <span class="md-idx">07</span>
               <span class="md-name">Noblecart</span>
               <span class="md-sub">3D storefront</span>
             </button>
-            <button class="md-item" role="tab" id="proj-tab-5" aria-controls="proj-5">
+            <button class="md-item" role="tab" id="proj-tab-3" data-slug="dispatches" aria-controls="proj-3">
+              <span class="md-idx">08</span>
+              <span class="md-name">Dispatches</span>
+              <span class="md-sub">Social publishing</span>
+            </button>
+            <button class="md-item" role="tab" id="proj-tab-5" data-slug="multi-docker-fibonacci" aria-controls="proj-5">
               <span class="md-idx">09</span>
               <span class="md-name">Multi-Docker Fibonacci</span>
               <span class="md-sub">Deployment pipeline</span>
@@ -600,27 +601,6 @@
               <p>TicketHub runs nine services. I instrumented checkout with OpenTelemetry, passed trace context through NATS JetStream headers and configured Jaeger to collect the traces. The end-to-end harness covers 17 test suites.</p>
             </details>
             <p class="project-stack">TypeScript · Next.js · MongoDB · NATS · Stripe · Kubernetes</p>
-          </article>
-
-          <article class="md-detail" role="tabpanel" id="proj-8" aria-labelledby="proj-tab-8" hidden>
-            <div class="project-top">
-              <h3 class="project-title">Steadio</h3>
-              <div class="project-links">
-                <a href="https://github.com/mohamedzeina/Steadio" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
-                <a href="https://mohamedzeina.github.io/Steadio/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> site</a>
-              </div>
-            </div>
-            <p class="project-lead">Keep music at full quality when AirPods connect.</p>
-            <video class="project-film" controls muted playsinline preload="none" poster="img/previews/steadio-poster.jpg" width="1280" height="720" aria-label="Steadio app demo, 18 seconds, silent">
-              <source src="img/previews/steadio.mp4" type="video/mp4">
-              <a href="img/previews/steadio.mp4">Watch the Steadio demo</a>
-            </video>
-            <p class="project-desc">Steadio lets you rank audio devices and keep the Mac’s microphone active. The tricky part was telling a deliberate change from an automatic switch by macOS.</p>
-            <details class="project-notes">
-              <summary>Engineering notes</summary>
-              <p>I wrapped CoreAudio events in a Swift stream and tested the routing rules against a simulated audio system in 173 tests. The app ships as a universal Mac download.</p>
-            </details>
-            <p class="project-stack">Swift · SwiftUI · CoreAudio · Sparkle</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-9" aria-labelledby="proj-tab-9" hidden>
@@ -697,6 +677,57 @@
             <p class="project-stack">TypeScript · Node.js · MCP · SOAP · OpenStreetMap</p>
           </article>
 
+          <article class="md-detail" role="tabpanel" id="proj-8" aria-labelledby="proj-tab-8" hidden>
+            <div class="project-top">
+              <h3 class="project-title">Steadio</h3>
+              <div class="project-links">
+                <a href="https://github.com/mohamedzeina/Steadio" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://mohamedzeina.github.io/Steadio/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> site</a>
+              </div>
+            </div>
+            <p class="project-lead">Keep music at full quality when AirPods connect.</p>
+            <video class="project-film" controls muted playsinline preload="none" poster="img/previews/steadio-poster.jpg" width="1280" height="720" aria-label="Steadio app demo, 18 seconds, silent">
+              <source src="img/previews/steadio.mp4" type="video/mp4">
+              <a href="img/previews/steadio.mp4">Watch the Steadio demo</a>
+            </video>
+            <p class="project-desc">Steadio lets you rank audio devices and keep the Mac’s microphone active. The tricky part was telling a deliberate change from an automatic switch by macOS.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>I wrapped CoreAudio events in a Swift stream and tested the routing rules against a simulated audio system in 173 tests. The app ships as a universal Mac download.</p>
+            </details>
+            <p class="project-stack">Swift · SwiftUI · CoreAudio · Sparkle</p>
+          </article>
+
+          <article class="md-detail" role="tabpanel" id="proj-4" aria-labelledby="proj-tab-4" hidden>
+            <div class="project-top">
+              <h3 class="project-title">JSNote</h3>
+              <div class="project-links">
+                <a href="https://github.com/mohamedzeina/jsnote-zeina" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://www.npmjs.com/package/jsnote-zeina" target="_blank" rel="noopener noreferrer">npm ↗</a>
+              </div>
+            </div>
+            <p class="project-lead">Write JavaScript and JSX in cells that share their results.</p>
+            <div class="project-demo notebook">
+              <div class="demo-label">Shared cells <span>Example</span></div>
+              <div class="notebook-cell">
+                <code><span>01</span> const seats =</code>
+                <div class="seat-stepper">
+                  <button type="button" aria-label="Decrease seats">−</button>
+                  <input id="seat-count" type="number" inputmode="numeric" value="3" min="1" max="99" aria-label="Number of seats">
+                  <button type="button" aria-label="Increase seats">+</button>
+                </div>
+              </div>
+              <div><span>02</span> seats * 25</div>
+              <output for="seat-count" aria-live="polite">75</output>
+            </div>
+            <p class="project-desc">I built a browser notebook that bundles imports locally and runs code in a sandboxed frame. Each cell can use variables from earlier cells.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>Source maps connect runtime errors to the cell that caused them. The editor adds type suggestions for imported packages and saves edits after a short pause.</p>
+            </details>
+            <p class="project-stack">TypeScript · React · Monaco · esbuild-wasm · Redux</p>
+          </article>
+
           <article class="md-detail" role="tabpanel" id="proj-2" aria-labelledby="proj-tab-2" hidden>
             <div class="project-top">
               <h3 class="project-title">Hearsay</h3>
@@ -730,69 +761,6 @@
             <p class="project-stack">Next.js · TypeScript · PostgreSQL · Prisma</p>
           </article>
 
-          <article class="md-detail" role="tabpanel" id="proj-3" aria-labelledby="proj-tab-3" hidden>
-            <div class="project-top">
-              <h3 class="project-title">Dispatches</h3>
-              <div class="project-links">
-                <a href="https://github.com/mohamedzeina/dispatches" aria-label="Source on GitHub" title="Source on GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
-                <a href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> Open app</a>
-              </div>
-            </div>
-            <p class="project-lead">A publishing feed where likes and replies appear immediately.</p>
-            <div class="tour" aria-label="Dispatches product tour" role="group">
-              <div class="tour-screen"></div>
-              <div class="tour-menu">
-                <span class="tour-label">Sample data</span>
-                <button type="button" data-media="img/previews/dispatches-feed.webp" data-alt="Sample Dispatches feed with two posts, a like and reply counts" aria-pressed="true">
-                  Feed<small>Posts and likes</small>
-                </button>
-                <button type="button" data-media="img/previews/dispatches-thread.webp" data-alt="Sample conversation about recording the morning ferry, with an indented reply" aria-pressed="false">
-                  Replies<small>Read the conversation</small>
-                </button>
-                <button type="button" data-media="img/previews/dispatches-profile.webp" data-alt="Sample author profile with a status, post count and recent dispatch" aria-pressed="false">
-                  Profile<small>Visit the author</small>
-                </button>
-                <button type="button" class="tour-expand" aria-haspopup="dialog">Expand ↗</button>
-              </div>
-            </div>
-            <p class="project-desc">I update the interface before the server responds. If a request fails, React rolls the change back. Opening a post keeps the feed and profile counts in sync.</p>
-            <details class="project-notes">
-              <summary>Engineering notes</summary>
-              <p>I stored comments as parent–child links in MongoDB. Deleting a thread walks through its replies level by level. GraphQL checks ownership before edits and deletions.</p>
-            </details>
-            <p class="project-stack">React · GraphQL · Express · MongoDB · Cloudinary</p>
-          </article>
-
-          <article class="md-detail" role="tabpanel" id="proj-4" aria-labelledby="proj-tab-4" hidden>
-            <div class="project-top">
-              <h3 class="project-title">JSNote</h3>
-              <div class="project-links">
-                <a href="https://github.com/mohamedzeina/jsnote-zeina" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
-                <a href="https://www.npmjs.com/package/jsnote-zeina" target="_blank" rel="noopener noreferrer">npm ↗</a>
-              </div>
-            </div>
-            <p class="project-lead">Write JavaScript and JSX in cells that share their results.</p>
-            <div class="project-demo notebook">
-              <div class="demo-label">Shared cells <span>Example</span></div>
-              <div class="notebook-cell">
-                <code><span>01</span> const seats =</code>
-                <div class="seat-stepper">
-                  <button type="button" aria-label="Decrease seats">−</button>
-                  <input id="seat-count" type="number" inputmode="numeric" value="3" min="1" max="99" aria-label="Number of seats">
-                  <button type="button" aria-label="Increase seats">+</button>
-                </div>
-              </div>
-              <div><span>02</span> seats * 25</div>
-              <output for="seat-count" aria-live="polite">75</output>
-            </div>
-            <p class="project-desc">I built a browser notebook that bundles imports locally and runs code in a sandboxed frame. Each cell can use variables from earlier cells.</p>
-            <details class="project-notes">
-              <summary>Engineering notes</summary>
-              <p>Source maps connect runtime errors to the cell that caused them. The editor adds type suggestions for imported packages and saves edits after a short pause.</p>
-            </details>
-            <p class="project-stack">TypeScript · React · Monaco · esbuild-wasm · Redux</p>
-          </article>
-
           <article class="md-detail" role="tabpanel" id="proj-6" aria-labelledby="proj-tab-6" hidden>
             <div class="project-top">
               <h3 class="project-title">Noblecart</h3>
@@ -824,6 +792,39 @@
               <p>Store admins manage photos and GLB models through Cloudinary. Role checks restrict catalog changes to admins.</p>
             </details>
             <p class="project-stack">Node.js · Express · Three.js · MongoDB · Stripe</p>
+          </article>
+
+          <article class="md-detail" role="tabpanel" id="proj-3" aria-labelledby="proj-tab-3" hidden>
+            <div class="project-top">
+              <h3 class="project-title">Dispatches</h3>
+              <div class="project-links">
+                <a href="https://github.com/mohamedzeina/dispatches" aria-label="Source on GitHub" title="Source on GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> source</a>
+                <a href="https://dispatches-three.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"/></svg> Open app</a>
+              </div>
+            </div>
+            <p class="project-lead">A publishing feed where likes and replies appear immediately.</p>
+            <div class="tour" aria-label="Dispatches product tour" role="group">
+              <div class="tour-screen"></div>
+              <div class="tour-menu">
+                <span class="tour-label">Sample data</span>
+                <button type="button" data-media="img/previews/dispatches-feed.webp" data-alt="Sample Dispatches feed with two posts, a like and reply counts" aria-pressed="true">
+                  Feed<small>Posts and likes</small>
+                </button>
+                <button type="button" data-media="img/previews/dispatches-thread.webp" data-alt="Sample conversation about recording the morning ferry, with an indented reply" aria-pressed="false">
+                  Replies<small>Read the conversation</small>
+                </button>
+                <button type="button" data-media="img/previews/dispatches-profile.webp" data-alt="Sample author profile with a status, post count and recent dispatch" aria-pressed="false">
+                  Profile<small>Visit the author</small>
+                </button>
+                <button type="button" class="tour-expand" aria-haspopup="dialog">Expand ↗</button>
+              </div>
+            </div>
+            <p class="project-desc">I update the interface before the server responds. If a request fails, React rolls the change back. Opening a post keeps the feed and profile counts in sync.</p>
+            <details class="project-notes">
+              <summary>Engineering notes</summary>
+              <p>I stored comments as parent–child links in MongoDB. Deleting a thread walks through its replies level by level. GraphQL checks ownership before edits and deletions.</p>
+            </details>
+            <p class="project-stack">React · GraphQL · Express · MongoDB · Cloudinary</p>
           </article>
 
           <article class="md-detail" role="tabpanel" id="proj-5" aria-labelledby="proj-tab-5" hidden>
@@ -932,8 +933,8 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=b60aae7a" defer></script>
-  <script src="js/cmd.js?v=dcb8819a" defer></script>
+  <script src="js/main.js?v=3b3a5c56" defer></script>
+  <script src="js/cmd.js?v=9e9232e9" defer></script>
   <script src="js/tours.js?v=145027d1" defer></script>
   <script src="js/network.js?v=731d309d" defer></script>
   <script src="js/flight.js?v=064e1995" defer></script>

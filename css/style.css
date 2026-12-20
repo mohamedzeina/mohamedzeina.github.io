@@ -1651,6 +1651,13 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   background: none;
   gap: 0.1rem 1rem;
 }
+.project-divider {
+  flex: none;
+  padding: 0.7rem 1rem 0.4rem;
+  color: var(--text-muted);
+  font: 0.74rem var(--font-mono);
+  border-top: 1px solid var(--border-hot);
+}
 .md--index .md-item:last-child { border-bottom: none; }
 .md--index .md-idx { color: var(--text-muted); -webkit-text-stroke: 0; font: 0.76rem var(--font-mono); }
 .md--index .md-sub { font: 0.82rem var(--font-sans); letter-spacing: 0; }

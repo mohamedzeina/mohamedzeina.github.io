@@ -143,22 +143,46 @@ if (cursorDot && cursorRing && supportsHover && !reducedMotion) {
 })();
 
 /* ─── list / detail switchers (experience, projects) ─ */
+let selectProject;
 document.querySelectorAll('.md').forEach(md => {
   const items = [...md.querySelectorAll('.md-item')];
   const details = items.map(it => document.getElementById(it.getAttribute('aria-controls')));
 
   const picker = md.querySelector('.project-picker select');
   if (picker) {
+    let group;
     items.forEach((item, i) => {
+      const other = item.previousElementSibling?.matches('.project-divider');
+      if (!i || other) {
+        group = document.createElement('optgroup');
+        group.label = other ? 'Other projects' : 'Featured projects';
+        picker.append(group);
+      }
       const label = item.querySelector('.md-name').textContent;
-      picker.add(new Option(String(i + 1).padStart(2, '0') + ' / ' + label, i));
+      group.append(new Option(String(i + 1).padStart(2, '0') + ' / ' + label, item.dataset.slug));
     });
-    picker.addEventListener('change', () => select(picker.selectedIndex));
-    picker.previousElementSibling.addEventListener('click', () => select((picker.selectedIndex + items.length - 1) % items.length));
-    picker.nextElementSibling.addEventListener('click', () => select((picker.selectedIndex + 1) % items.length));
+    picker.addEventListener('change', () => choose(picker.selectedIndex));
+    picker.previousElementSibling.addEventListener('click', () => choose((picker.selectedIndex + items.length - 1) % items.length));
+    picker.nextElementSibling.addEventListener('click', () => choose((picker.selectedIndex + 1) % items.length));
+
+    selectProject = slug => {
+      const i = items.findIndex(item => item.dataset.slug === slug);
+      select(Math.max(0, i));
+      revealProject();
+      return i >= 0 ? items[i].querySelector('.md-name').textContent : null;
+    };
   }
 
-  function select(i, focus) {
+  function choose(i, focus = false) {
+    if (picker) show('projects/' + items[i].dataset.slug);
+    else select(i);
+    if (focus) {
+      items[i].focus();
+      items[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+
+  function select(i) {
     if (picker) picker.selectedIndex = i;
     items.forEach((it, j) => {
       const on = i === j;
@@ -180,26 +204,22 @@ document.querySelectorAll('.md').forEach(md => {
       void d.offsetWidth;
       d.style.animation = '';
     }
-    if (focus) {
-      items[i].focus();
-      items[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
   }
 
   items.forEach((it, i) => {
-    it.addEventListener('click', () => select(i));
+    it.addEventListener('click', () => choose(i));
     it.addEventListener('keydown', e => {
       const n = items.length;
       if (list.getAttribute('aria-orientation') === 'horizontal' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
         e.stopPropagation();
-        select((i + (e.key === 'ArrowLeft' ? -1 : 1) + n) % n, true);
+        choose((i + (e.key === 'ArrowLeft' ? -1 : 1) + n) % n, true);
         return;
       }
       const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
-      select((to + n) % n, true);
+      choose((to + n) % n, true);
     });
   });
   select(0);
@@ -209,6 +229,18 @@ document.querySelectorAll('.md').forEach(md => {
   const list = md.querySelector('.md-list');
   const panel = md.closest('.panel');
   const narrow = window.matchMedia('(max-width: 900px)');
+
+  // Direct links and history changes don't focus a tab. Keep the selected row
+  // clear of the list fades without scrolling the surrounding project panel.
+  function revealProject() {
+    if (!picker || !list.clientHeight || list.scrollHeight <= list.clientHeight) return;
+    const active = items[picker.selectedIndex];
+    const top = active.offsetTop - items[0].offsetTop;
+    const bottom = top + active.offsetHeight;
+    if (top < list.scrollTop + 40 || bottom > list.scrollTop + list.clientHeight - 56) {
+      list.scrollTop = top - (list.clientHeight - active.offsetHeight) / 2;
+    }
+  }
 
   // Items' resting extent along the list. offsetTop/Left ignore transforms, so the
   // entrance animation (items sliding up from 20px lower) can't make a list look too long.
@@ -249,6 +281,7 @@ document.querySelectorAll('.md').forEach(md => {
       const above = list.getBoundingClientRect().top - container.getBoundingClientRect().top;
       const room = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - above;
       list.style.maxHeight = Math.max(260, Math.floor(room)) + 'px';
+      revealProject();
     }
     updateFades();
   }
@@ -333,19 +366,29 @@ let current = null;
 
 function resolve(hash) {
   const name = (hash || '').replace(/^#/, '');
+  if (name.startsWith('projects/')) return name;
   const key = aliases[name] || name;
   return order.includes(key) ? key : null;
 }
 
-function show(name, push = true, focus = false, target = null) {
-  if (!order.includes(name)) name = 'home';
-  if (name === current) return;
+function show(route, push = true, focus = false, target = null) {
+  const name = route.startsWith('projects/') ? 'projects' : route;
+  if (!order.includes(name)) return;
+  const samePanel = name === current;
+  if (samePanel && (name !== 'projects' || (push && location.hash === '#' + route))) return;
   const from = order.indexOf(current);
   if (current === 'projects') {
     document.getElementById('tour-viewer').close();
     document.querySelectorAll('#projects video').forEach(video => video.pause());
   }
+  const project = name === 'projects' && selectProject(route.slice('projects/'.length));
+  if (!project) route = name;
   current = name;
+  document.title = name === 'home' ? baseTitle : `${project || name} // Mohamed Zeina`;
+  const url = name === 'home' ? location.pathname + location.search : '#' + route;
+  if (push) history.pushState({ panel: name }, '', url);
+  else if (name === 'projects' && location.hash !== url) history.replaceState({ panel: name }, '', url);
+  if (samePanel) return;
   if (from >= 0) window.mzSound?.play('tick');
   if (from >= 0) window.mzTrack(name === 'home' ? '/' : '/#' + name);
 
@@ -382,13 +425,7 @@ function show(name, push = true, focus = false, target = null) {
   if (pagerPrev) pagerPrev.disabled = idx === 0;
   if (pagerNext) pagerNext.disabled = idx === order.length - 1;
 
-  document.title = name === 'home' ? baseTitle : `${name} // Mohamed Zeina`;
   document.body.classList.remove('cursor-hover');
-
-  if (push) {
-    const url = name === 'home' ? location.pathname + location.search : '#' + name;
-    history.pushState({ panel: name }, '', url);
-  }
 }
 
 function step(dir, focus = false) {
@@ -399,11 +436,10 @@ function step(dir, focus = false) {
 // any in-page link pointing at a panel switches tabs instead of scrolling
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const name = resolve(a.getAttribute('href'));
   if (!name) return;
   e.preventDefault();
-  if (a.dataset.example) document.getElementById(a.dataset.example)?.click();
   const demo = a.hasAttribute('data-drone-demo') ? document.querySelector('.station') : null;
   show(name, true, !!demo || a.matches('.skill-group a'), demo);
 });

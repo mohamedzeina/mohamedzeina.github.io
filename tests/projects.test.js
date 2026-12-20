@@ -1,4 +1,33 @@
 module.exports = {
+  async 'deep links reveal the active project on short screens'({ open, assert }) {
+    const page = await open('/#projects/multi-docker-fibonacci', { height: 650, reducedMotion: true });
+    await page.waitForFunction(() => document.querySelector('#projects .md-list').scrollTop > 0);
+    assert.ok(await page.$eval('#proj-tab-5', item =>
+      item.getBoundingClientRect().bottom <= item.parentElement.getBoundingClientRect().bottom + 1));
+  },
+
+  async 'project links survive reload, history navigation and unknown slugs'({ open, assert }) {
+    const page = await open('/#projects/castle-rysen', { reducedMotion: true });
+    const active = () => page.$eval('#projects .md-detail:not([hidden]) h3', e => e.textContent);
+    assert.equal(await active(), 'Castle Rysen');
+    assert.equal(await page.title(), 'Castle Rysen // Mohamed Zeina');
+    assert.deepEqual(await page.$$eval('.project-picker optgroup', groups =>
+      groups.map(g => [...g.children].map(o => o.value))), [
+      ['tickethub', 'castle-rysen', 'iett-mcp', 'steadio'],
+      ['jsnote', 'hearsay', 'noblecart', 'dispatches', 'multi-docker-fibonacci'],
+    ]);
+    await page.click('#proj-tab-7');
+    await page.reload();
+    assert.equal(await active(), 'İETT MCP');
+    await page.goBack();
+    assert.equal(await active(), 'Castle Rysen');
+    await page.goForward();
+    assert.equal(await active(), 'İETT MCP');
+    await page.evaluate(() => { location.hash = '#projects/unknown'; });
+    await page.waitForFunction(() => location.hash === '#projects');
+    assert.equal(await active(), 'TicketHub');
+  },
+
   async 'Castle Rysen draws links and lets inspection interrupt a ping'({ open, assert }) {
     const page = await open('/#projects');
     await page.click('#proj-tab-9');
@@ -18,7 +47,7 @@ module.exports = {
 
   async 'Castle Rysen replays routing, NAT and isolation on mobile with reduced motion'({ open, assert }) {
     const page = await open('/#projects', { width: 320, height: 844, mobile: true, reducedMotion: true });
-    await page.select('.project-picker select', '2');
+    await page.select('.project-picker select', 'castle-rysen');
     const result = () => page.$eval('.net-log strong', el => el.textContent);
     assert.equal(await page.$$eval('.net-map button', nodes => nodes.length), 22);
     await page.tap('[aria-label="Inspect FS-RTR1"]');
@@ -53,7 +82,7 @@ module.exports = {
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction(() => document.querySelector('.tour-content img')?.naturalWidth > 0);
     assert.match(await page.$eval('#tour-title', e => e.textContent), /Hearsay .*Post/);
-    assert.equal(await page.evaluate(() => location.hash), '#projects');
+    assert.equal(await page.evaluate(() => location.hash), '#projects/hearsay');
     await page.click('.tour-content button');
     assert.equal(await page.$eval('.tour-content button', e => e.getAttribute('aria-pressed')), 'true');
     await page.keyboard.press('ArrowRight');
@@ -73,7 +102,7 @@ module.exports = {
 
   async 'tours: mobile sample data and all Dispatches screens load'({ open, assert }) {
     const page = await open('/#projects', { width: 320, height: 844, mobile: true, reducedMotion: true });
-    await page.select('.project-picker select', '5');
+    await page.select('.project-picker select', 'dispatches');
     assert.match(await page.$eval('#proj-3 .tour-label', e => e.textContent), /Sample data/);
     for (const button of await page.$$('#proj-3 [data-media]')) {
       await button.tap();
@@ -109,14 +138,15 @@ module.exports = {
     assert.equal(await selected(), 'proj-5');
     await page.tap('[aria-label="Next project"]');
     assert.equal(await selected(), 'proj-1');
-    const ids = await page.$$eval('#projects .md-item', els => els.map(e => e.getAttribute('aria-controls')));
-    for (const [i, id] of ids.entries()) {
-      await page.select('.project-picker select', String(i));
+    const ids = await page.$$eval('#projects .md-item', els => els.map(e => [e.dataset.slug, e.getAttribute('aria-controls')]));
+    for (const [slug, id] of ids) {
+      await page.select('.project-picker select', slug);
+      assert.equal(await page.evaluate(() => location.hash), '#projects/' + slug);
       assert.equal(await selected(), id);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320 &&
         document.querySelector('#projects').scrollWidth <= 320), id);
     }
-    await page.select('.project-picker select', '6');
+    await page.select('.project-picker select', 'jsnote');
     await page.tap('[aria-label="Increase seats"]');
     assert.equal(await page.$eval('.notebook output', e => e.textContent), '100');
     await page.tap('[aria-label="Decrease seats"]');
