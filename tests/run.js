@@ -76,7 +76,7 @@ async function main() {
         base, assert, sleep,
         /* Open a page. Options: width, height, mobile, reducedMotion, boot (show the boot
            loader; default false), webgl (load the 3D flight map; default false, so other
-           tests get the 2D map on every machine), storage ({ key: value } in localStorage before load),
+           tests get the 2D map on every machine), stall (a host that never answers), storage ({ key: value } in localStorage before load),
            api ({ host: () => body | { status } } overriding FIXTURES). */
         async open(url = '/', o = {}) {
           const page = await context.newPage();
@@ -88,6 +88,7 @@ async function main() {
           await page.setRequestInterception(true);
           page.on('request', req => {
             const host = new URL(req.url()).host;
+            if (host === o.stall) return;
             if (api[host]) {
               const body = api[host]();
               if (body && body.status) return req.respond({ status: body.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' });
@@ -103,14 +104,14 @@ async function main() {
             const { getContext } = HTMLCanvasElement.prototype;
             HTMLCanvasElement.prototype.getContext = function (type, options) {
               if (!type.startsWith('webgl')) return getContext.call(this, type, options);
-              return webgl ? getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false }) : null;
+              return webgl ? getContext.call(this, type, options) : null;
             };
             if (skip) sessionStorage.setItem('mz.skipboot', '1');
             for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
             window.__opened = [];
             window.open = u => { window.__opened.push(String(u)); return null; };
           }, !o.boot, o.storage || {}, !!o.webgl);
-          await page.goto(base + url, { waitUntil: 'networkidle0' });
+          await page.goto(base + url, { waitUntil: o.stall ? 'domcontentloaded' : 'networkidle0' });
           // Never hand a mailto: to the OS mail app; record it instead (see window.mzCompose).
           await page.evaluate(() => { window.__mail = []; window.mzCompose = u => window.__mail.push(u); }).catch(() => {});
           if (!o.boot) await sleep(600);

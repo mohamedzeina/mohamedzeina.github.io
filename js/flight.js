@@ -394,8 +394,8 @@
   document.querySelectorAll('#home a[href="#experience"]').forEach(link => {
     link.addEventListener('click', () => document.getElementById('exp-tab-1').click());
   });
-  // Swap in the 3D view the first time the map is seen. Without a GPU, on Save-Data
-  // or if anything fails to load, the 2D map stays. Phones wait for a first tap or scroll,
+  // Swap in the 3D view the first time the map is seen. Without WebGL, on Save-Data,
+  // on slow devices or if anything fails to load, the 2D map stays. Phones wait for a first tap or scroll,
   // because starting WebGL would hold up the page on slower ones.
   let requested = navigator.connection?.saveData;
   function load3D() {
@@ -415,8 +415,15 @@
         sync();
       } catch { /* keep the 2D map */ }
     });
-    if (document.readyState === 'complete') start();
-    else addEventListener('load', start, { once: true });
+    if (document.readyState === 'complete') return start();
+    // Let the page finish first, but don't let a stalled third-party script block 3D.
+    const timer = setTimeout(go, 3000);
+    addEventListener('load', go);
+    function go() {
+      clearTimeout(timer);
+      removeEventListener('load', go);
+      start();
+    }
   }
 
   let engaged = matchMedia('(hover: hover)').matches;

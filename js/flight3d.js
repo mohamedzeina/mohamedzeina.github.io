@@ -183,8 +183,8 @@ function droneParts() {
 export async function createScene({ map, ground, course, count, motion, wake, lost }) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
-  // Skip software rendering. The 2D map is the better experience there.
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+  // Software rendering is fine if it keeps up; render() gives up when it doesn't.
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
   await rest();
   const terrain = new Mesh(await buildTerrain(ground), terrainMaterial(count));
   terrain.frustumCulled = false;
@@ -255,7 +255,7 @@ export async function createScene({ map, ground, course, count, motion, wake, lo
 
   // One orbit camera serves all three views; only its goal changes.
   const view = { ...OVERVIEW };
-  let following = false, chasing = false, yawBy = 0, pitchBy = 0, settled = false;
+  let following = false, chasing = false, yawBy = 0, pitchBy = 0, settled = false, slow = false;
   let ratio = Math.min(devicePixelRatio, 2), pace = 16;
   const teal = new Color(TEAL), lime = new Color(LIME);
   const spot = new Vector3(), ray = new Vector3();
@@ -439,7 +439,10 @@ export async function createScene({ map, ground, course, count, motion, wake, lo
       if (!map.clientWidth) return;
       if (elapsed) {
         pace += (elapsed * 1000 - pace) * 0.04;
-        if (pace > 40 && ratio > 0.75) { // struggling: trade sharpness for speed
+        if (pace > 40 && ratio <= 0.75 && !slow) { // still too slow: back to 2D, via webglcontextlost
+          slow = true;
+          renderer.forceContextLoss();
+        } else if (pace > 40 && ratio > 0.75) { // struggling: trade sharpness for speed
           ratio = Math.max(0.75, ratio * 0.7);
           pace = 16;
           resize();

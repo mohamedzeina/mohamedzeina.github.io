@@ -82,6 +82,23 @@ module.exports = {
     assert.ok(moved(start, await labels(page)) > 0, 'drones keep flying');
   },
 
+  async '3d: starts even if the analytics script never answers'({ open }) {
+    const page = await open3D(open, { stall: 'gc.zgo.at' });
+    assert.equal(await page.evaluate(() => document.readyState), 'interactive', 'the page is still waiting');
+  },
+
+  async '3d: a device that cannot keep up goes back to the 2D map'({ open, sleep }) {
+    const page = await open3D(open);
+    await page.evaluate(() => {
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = f => setTimeout(() => raf(f), 80);
+    });
+    await page.waitForFunction(() => !document.querySelector('.flight-map.is-3d'), { timeout: 15000 });
+    const start = await labels(page);
+    await sleep(500);
+    assert.ok(moved(start, await labels(page)) > 0, 'drones keep flying');
+  },
+
   async '3d: phones with reduced motion get a still view that fits and draws nothing when idle'({ open, sleep }) {
     const page = await open3D(open, { mobile: true, width: 390, height: 844, reducedMotion: true });
     await page.tap('[aria-label="Drone 02"]');
