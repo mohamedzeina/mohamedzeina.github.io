@@ -1037,6 +1037,34 @@ html.crt .flight-map canvas { filter: hue-rotate(-55deg); }
   border-radius: 50%;
 }
 .aircraft[aria-pressed=true]::before { background: var(--accent2-dim); box-shadow: 0 0 0 6px var(--accent2-dim); }
+/* The 3D view, once js/flight3d.js has loaded: models replace the icons. */
+.map-north i { display: inline-block; font-style: normal; }
+.flight-map.is-3d { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.flight-map.dragging { cursor: grabbing; }
+.is-3d canvas + canvas { animation: scene-in 0.6s ease; }
+@keyframes scene-in { from { opacity: 0; } }
+.is-3d .map-scale { width: auto; border: 0; }
+.is-3d :is(.map-scale, .map-north) { padding: 0.1rem 0.35rem; background: var(--bg-deep); }
+.is-3d .aircraft svg { opacity: 0; }
+.is-3d .aircraft[aria-pressed=true]:not(:hover, :focus-visible)::before { content: none; }
+.is-3d.chasing .aircraft[aria-pressed=true] { visibility: hidden; }
+.is-3d .aircraft.away { opacity: 0.6; }
+.is-3d .aircraft.away span { left: 50%; transform: translate(-50%, -50%); }
+.map-reset {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 0;
+  background: var(--bg-deep);
+  color: var(--accent);
+  font: 600 0.7rem var(--font-mono);
+  cursor: pointer;
+}
+.map-reset:hover { color: var(--accent2); }
+@media (prefers-reduced-motion: reduce) { .is-3d canvas + canvas { animation: none; } }
 .flight-data { display: grid; grid-template-columns: repeat(4,1fr); padding: 0.9rem 1rem; border-top: 1px solid var(--border-hot); }
 .flight-data dt { text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.07em; color: var(--text-muted); }
 .flight-data dd { font-size: clamp(0.8rem, 1.1vw, 1rem); margin-top: 0.2rem; }

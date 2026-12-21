@@ -61,7 +61,8 @@ async function main() {
   const files = fs.readdirSync(__dirname).filter(f => f.endsWith('.test.js') && (!filter || f.includes(filter))).sort();
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await puppeteer.launch({ executablePath: chromePath(), headless: 'new' });
+  const browser = await puppeteer.launch({ executablePath: chromePath(), headless: 'new',
+    args: ['--enable-unsafe-swiftshader'] }); // WebGL for the 3D tests on machines without a GPU
   let passed = 0, failed = 0;
   const t0 = Date.now();
 
@@ -74,7 +75,8 @@ async function main() {
       const ctx = {
         base, assert, sleep,
         /* Open a page. Options: width, height, mobile, reducedMotion, boot (show the boot
-           loader; default false), storage ({ key: value } in localStorage before load),
+           loader; default false), webgl (load the 3D flight map; default false, so other
+           tests get the 2D map on every machine), storage ({ key: value } in localStorage before load),
            api ({ host: () => body | { status } } overriding FIXTURES). */
         async open(url = '/', o = {}) {
           const page = await context.newPage();
@@ -97,12 +99,17 @@ async function main() {
             if (host.endsWith('127.0.0.1') || req.url().startsWith(base) || req.url().startsWith('data:')) return req.continue();
             return req.abort(); // nothing else leaves the machine
           });
-          await page.evaluateOnNewDocument((skip, storage) => {
+          await page.evaluateOnNewDocument((skip, storage, webgl) => {
+            const { getContext } = HTMLCanvasElement.prototype;
+            HTMLCanvasElement.prototype.getContext = function (type, options) {
+              if (!type.startsWith('webgl')) return getContext.call(this, type, options);
+              return webgl ? getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false }) : null;
+            };
             if (skip) sessionStorage.setItem('mz.skipboot', '1');
             for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
             window.__opened = [];
             window.open = u => { window.__opened.push(String(u)); return null; };
-          }, !o.boot, o.storage || {});
+          }, !o.boot, o.storage || {}, !!o.webgl);
           await page.goto(base + url, { waitUntil: 'networkidle0' });
           // Never hand a mailto: to the OS mail app; record it instead (see window.mzCompose).
           await page.evaluate(() => { window.__mail = []; window.mzCompose = u => window.__mail.push(u); }).catch(() => {});

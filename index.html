@@ -102,7 +102,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=229e23f7" />
+  <link rel="stylesheet" href="css/style.css?v=d685881e" />
 </head>
 <body>
 
@@ -276,9 +276,9 @@
             <span>SIMULATION</span>
             <button type="button" class="flight-toggle" aria-label="Pause simulation"></button>
           </div>
-          <div class="flight-map" role="group" aria-label="Select a drone to inspect its simulated telemetry">
+          <div class="flight-map" data-scene="js/flight3d.js?v=ec4504f2" role="group" aria-label="Select a drone to inspect its simulated telemetry">
             <canvas width="1000" height="640" aria-hidden="true"></canvas>
-            <span class="map-north" aria-hidden="true">↑ N</span>
+            <span class="map-north" aria-hidden="true"><i>↑</i> N</span>
             <span class="map-scale" aria-hidden="true">50 m</span>
             <template id="aircraft">
               <button type="button" class="aircraft">
@@ -965,7 +965,7 @@
   <script src="js/cmd.js?v=823f2004" defer></script>
   <script src="js/tours.js?v=145027d1" defer></script>
   <script src="js/network.js?v=ddd9cd92" defer></script>
-  <script src="js/flight.js?v=974e5754" defer></script>
+  <script src="js/flight.js?v=620f48f6" defer></script>
   <script src="js/live.js?v=b06648ed" defer></script>
 </body>
 </html>

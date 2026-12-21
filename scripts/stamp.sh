@@ -5,11 +5,11 @@
 #   sh scripts/stamp.sh
 set -e
 cd "$(dirname "$0")/.."
-for f in css/style.css js/sound.js js/boot.js js/main.js js/cmd.js js/flight.js js/network.js js/tours.js js/live.js; do
+for f in css/style.css js/sound.js js/boot.js js/main.js js/cmd.js js/flight.js js/flight3d.js js/network.js js/tours.js js/live.js; do
   [ -f "$f" ] || continue
   v=$(shasum "$f" | cut -c1-8)
   esc=$(printf '%s' "$f" | sed 's/\./\\./g')
   sed -i.bak -E "s|\"$esc(\?v=[0-9a-f]+)?\"|\"$f?v=$v\"|" index.html
   rm -f index.html.bak
 done
-grep -o '"[a-z]*/[a-z]*\.[a-z]*?v=[0-9a-f]*"' index.html
+grep -o '"[a-z]*/[a-z0-9]*\.[a-z]*?v=[0-9a-f]*"' index.html

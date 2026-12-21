@@ -5,7 +5,7 @@ My portfolio, at **[mohamedzeina.github.io](https://mohamedzeina.github.io)**. T
 ## What's in it
 
 - **Boot loader.** A short, skippable intro opens automatically once per tab session. Run `reboot` for the full hold-to-boot sequence. Reduced-motion users skip both.
-- **Ground control.** Five simulated drones fly over a fictional map. Select one for altitude, speed and heading. Choose Manual control to fly the selected drone with WASD, turn with left/right and climb or descend with up/down. Hold the on-screen buttons on touchscreens. Release to hover and use Escape or Return to auto to rejoin the route. The pause button freezes the simulation, and reduced motion starts it paused. All flight data stays local.
+- **Ground control.** Five simulated drones fly over a fictional strait in 3D. Drag to orbit, or select a drone to follow it. Select one for altitude, speed and heading. Choose Manual control to fly the selected drone from a chase camera with WASD, turn with left/right and climb or descend with up/down. Hold the on-screen buttons on touchscreens. Release to hover and use Escape or Return to auto to rejoin the route. The pause button freezes the simulation, and reduced motion starts it paused. The 3D view loads after the page is up, or on phones after the first tap or scroll; without a GPU, or with Save-Data on, a 2D map with the same controls takes its place. All flight data stays local.
 - **Sections as panels.** About, work, education, projects and contact are tabs inside one page, and the address bar follows them (`/#projects`). Switching between them animates with the View Transitions API.
 - **Project links.** Share a project directly with a URL like `/#projects/castle-rysen`. The project list, mobile picker, skills links and terminal use the same slugs.
 - **Terminal.** <kbd>⌘K</kbd>, <kbd>Ctrl K</kbd> or <kbd>/</kbd> opens a small shell with suggestions as you type, <kbd>Tab</kbd> completion and command history. It has `help`, `ls`, `cd`, `open`, `cat resume`, `email` and more.
@@ -32,11 +32,14 @@ js/sound.js       UI sounds
 js/boot.js        boot loader; window.mzBoot resolves when the site is up
 js/main.js        panels, shortcuts, status bar, contact brief
 js/cmd.js         the terminal
-js/flight.js      interactive ground control simulation
+js/flight.js      ground control simulation, controls and the 2D map
+js/flight3d.js    its 3D view: terrain, drones and camera, all modelled in code
+js/vendor/        Three.js, trimmed to the parts flight3d.js uses
 js/live.js        GitHub and npm data
 fonts/            JetBrains Mono and Space Grotesk, served from the site, latin and latin-ext subsets
 js/tours.js       product galleries and expanded viewer
 img/previews/     project screenshots, recordings and posters
+scripts/vendor-three.sh  rebuilds js/vendor/ (only to upgrade Three.js or import more of it)
 scripts/stamp.sh  adds a file hash to each CSS/JS link
 tests/            browser tests (npm test)
 resume.tex / .pdf the resume, and its LaTeX source
