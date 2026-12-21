@@ -15,7 +15,7 @@ cat > entry.js <<'JS'
 export {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Vector3, Vector4, Group, Mesh,
   BufferGeometry, BufferAttribute, BoxGeometry, CylinderGeometry, SphereGeometry, CircleGeometry, TorusGeometry,
-  ShaderMaterial, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments,
+  ShaderMaterial, MeshLambertMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments,
   HemisphereLight, DirectionalLight, DoubleSide,
 } from 'three';
 export { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

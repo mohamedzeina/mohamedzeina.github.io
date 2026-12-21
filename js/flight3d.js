@@ -3,7 +3,7 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Vector3, Vector4, Group, Mesh,
   BufferGeometry, BufferAttribute, BoxGeometry, CylinderGeometry, SphereGeometry, CircleGeometry, TorusGeometry,
-  ShaderMaterial, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments,
+  ShaderMaterial, MeshLambertMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments,
   HemisphereLight, DirectionalLight, DoubleSide, mergeGeometries,
 } from './vendor/three-0.188.0.min.js';
 
@@ -12,23 +12,27 @@ const TEAL = '#64ffda', LIME = '#d4ff4d', VOID = '#050b16';
 const OVERVIEW = { x: 250, y: 12, z: 172, yaw: -0.38, pitch: 0.8, dist: 520 };
 const TRAIL = 41;
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+const rest = () => new Promise(done => setTimeout(done)); // let the page respond
 const turn = angle => Math.atan2(sin(angle), cos(angle)); // shortest way round
 
 // Land past the 500 × 320 m map fades out, so there is no visible edge.
 // Built in slices to keep the page responsive on slow phones.
 async function buildTerrain(ground) {
-  const step = 4, x0 = -260, z0 = -260, cols = 256, rows = 211;
+  // Every 2 m on the map itself, then wider and wider steps out into the haze.
+  const margin = [3, 7, 13, 21, 31, 45, 63, 87, 117, 155, 205, 265];
+  const axis = size => [...margin.map(m => -m).reverse(), ...Array.from({ length: size / 2 + 1 }, (_, i) => i * 2), ...margin.map(m => size + m)];
+  const xs = axis(500), zs = axis(320), cols = xs.length, rows = zs.length;
   const position = new Float32Array(cols * rows * 3);
   const level = new Float32Array(cols * rows);
   let began = performance.now();
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const i = r * cols + c, x = x0 + c * step, z = z0 + r * step;
+      const i = r * cols + c, x = xs[c], z = zs[r];
       level[i] = ground(x, z);
       position.set([x, Math.max(0, level[i]), z], i * 3);
     }
     if (performance.now() - began > 8) {
-      await new Promise(done => setTimeout(done));
+      await rest();
       began = performance.now();
     }
   }
@@ -45,9 +49,36 @@ async function buildTerrain(ground) {
   geometry.setAttribute('position', new BufferAttribute(position, 3));
   geometry.setAttribute('level', new BufferAttribute(level, 1));
   geometry.setIndex(new BufferAttribute(index, 1));
+  await rest();
   geometry.computeVertexNormals();
+  await rest();
   return geometry;
 }
+
+// Dark overhead, with a thin glow along the horizon. Land fades into the same colours.
+const SKY = `
+  vec3 sky(vec3 direction) {
+    float h = direction.y;
+    float glow = h > 0.0 ? exp(-h * 9.0) : exp(h * 16.0);
+    return mix(vec3(0.0015, 0.0033, 0.008), vec3(0.008, 0.075, 0.095), glow * 0.85);
+  }`;
+const skyMaterial = () => new ShaderMaterial({
+  depthWrite: false,
+  side: DoubleSide,
+  vertexShader: `
+    varying vec3 vDirection;
+    void main() {
+      vDirection = position;
+      gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.0);
+    }`,
+  fragmentShader: `
+    varying vec3 vDirection;
+    ${SKY}
+    void main() {
+      gl_FragColor = vec4(sky(normalize(vDirection)), 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
 
 // Contours, coastline, grid and the rings under each drone are drawn per pixel,
 // so they stay sharp at any zoom and follow the slope.
@@ -56,7 +87,6 @@ const terrainMaterial = count => new ShaderMaterial({
     time: { value: 0 },
     drones: { value: Array.from({ length: count }, () => new Vector4()) }, // x, z, radius, selected
     probe: { value: new Vector4() }, // x, z, radius, visible
-    fade: { value: new Color(VOID) },
     teal: { value: new Color(TEAL) },
     lime: { value: new Color(LIME) },
   },
@@ -73,9 +103,10 @@ const terrainMaterial = count => new ShaderMaterial({
   fragmentShader: `
     uniform float time;
     uniform vec4 drones[${count}], probe;
-    uniform vec3 fade, teal, lime;
+    uniform vec3 teal, lime;
     varying float vLevel;
     varying vec3 vNormal, vPlace;
+    ${SKY}
     // Anti-aliased lines at whole numbers of v, dropped where they would blur together.
     float lines(float v, float width) {
       float w = max(fwidth(v), 1e-5);
@@ -119,7 +150,7 @@ const terrainMaterial = count => new ShaderMaterial({
 
       float away = length((p - vec2(250.0, 160.0)) * vec2(0.8, 1.05));
       float haze = smoothstep(220.0, 760.0, distance(cameraPosition, vPlace)) * smoothstep(0.75, 0.2, normalize(cameraPosition - vPlace).y);
-      color = mix(color, fade, max(smoothstep(230.0, 400.0, away), haze));
+      color = mix(color, sky(normalize(vPlace - cameraPosition)), max(smoothstep(230.0, 400.0, away), haze));
       gl_FragColor = vec4(color, 1.0);
       #include <colorspace_fragment>
     }`,
@@ -147,13 +178,14 @@ function droneParts() {
   return { hubs, shell: mergeGeometries(shell), trim: mergeGeometries(trim), blades, disc: new CircleGeometry(5.3, 32).rotateX(-PI / 2) };
 }
 
-/* map: the .flight-map element. ground(x, z): height in metres, below zero in the water.
+/* map: the .flight-map element. course: the rings, in flying order. ground(x, z): height in metres, below zero in the water.
    wake(): asks flight.js for frames. lost(): the GPU context died, so go back to 2D. */
-export async function createScene({ map, ground, count, motion, wake, lost }) {
+export async function createScene({ map, ground, course, count, motion, wake, lost }) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   // Skip software rendering. The 2D map is the better experience there.
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+  await rest();
   const terrain = new Mesh(await buildTerrain(ground), terrainMaterial(count));
   terrain.frustumCulled = false;
   const uniforms = terrain.material.uniforms;
@@ -162,10 +194,13 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
   const camera = new PerspectiveCamera(35, 500 / 320, 2, 1600);
   const sun = new DirectionalLight('#dffcff', 3.2);
   sun.position.set(-0.55, 0.9, -0.3);
-  scene.add(terrain, new HemisphereLight('#a8e8ff', '#0a2a38', 2.2), sun);
+  const dome = new Mesh(new SphereGeometry(1200, 24, 24), skyMaterial());
+  dome.frustumCulled = false;
+  dome.renderOrder = -1;
+  scene.add(dome, terrain, new HemisphereLight('#a8e8ff', '#0a2a38', 2.2), sun);
 
   const parts = droneParts();
-  const shellMaterial = new MeshStandardMaterial({ color: '#7f97ab', roughness: 0.45, metalness: 0.25 });
+  const shellMaterial = new MeshLambertMaterial({ color: '#7f97ab' });
   const trailSpots = new Float32Array(TRAIL * 2 * 3);
   const models = Array.from({ length: count }, () => {
     const color = new Color(TEAL);
@@ -206,6 +241,18 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
     return { body, rotors, trim, blur, trail, tether, vx: 0, vz: 0, ax: 0, az: 0, pitch: 0, roll: 0 };
   });
 
+  const hoop = new TorusGeometry(11, 0.45, 8, 56), glow = new TorusGeometry(11, 1.5, 8, 56);
+  const rings = course.map(({ x, y, altitude, heading }) => {
+    const ring = new Group();
+    ring.position.set(x, altitude, y);
+    ring.rotation.y = -heading;
+    ring.visible = false;
+    ring.add(new Mesh(hoop, new MeshBasicMaterial({ transparent: true })),
+      new Mesh(glow, new MeshBasicMaterial({ transparent: true, depthWrite: false })));
+    scene.add(ring);
+    return ring;
+  });
+
   // One orbit camera serves all three views; only its goal changes.
   const view = { ...OVERVIEW };
   let following = false, chasing = false, yawBy = 0, pitchBy = 0, settled = false;
@@ -224,7 +271,7 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
 
   function goal(drone, body) {
     if (chasing) {
-      return { x: drone.x, y: drone.altitude + 4, z: drone.y, yaw: yawBy - body.heading, pitch: clamp(0.4 + pitchBy, 0.05, 1.45), dist: 48 };
+      return { x: drone.x, y: drone.altitude + 8, z: drone.y, yaw: yawBy - body.heading, pitch: clamp(0.2 + pitchBy, 0.05, 1.45), dist: 48 };
     }
     const base = following ? { ...OVERVIEW, x: drone.x, y: drone.altitude * 0.6, z: drone.y, dist: 270, pitch: 0.62 } : OVERVIEW;
     return { ...base, yaw: base.yaw + yawBy, pitch: clamp(base.pitch + pitchBy, 0.15, 1.5) };
@@ -295,10 +342,23 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
       const a = points[Math.max(0, j - 1)], b = points[Math.min(TRAIL - 1, j + 1)];
       const dx = a.x - b.x, dz = a.y - b.y, length = hypot(dx, dz);
       if (length > 0.01) { px = -dz / length; pz = dx / length; }
-      const half = (active ? 1.5 : 1) * size, p = points[j];
+      const half = (active ? 1.4 : 1) * size * (chasing ? 0.55 : 1), p = points[j];
       ribbon.array.set([p.x + px * half, p.altitude, p.y + pz * half, p.x - px * half, p.altitude, p.y - pz * half], j * 6);
     }
     ribbon.needsUpdate = true;
+  }
+
+  // Only while flying: the next ring is lime, the one after it teal, the rest faint.
+  function poseRings(next, time) {
+    rings.forEach((ring, i) => {
+      ring.visible = chasing && i >= next;
+      if (!ring.visible) return;
+      const [line, halo] = ring.children.map(mesh => mesh.material);
+      line.color.copy(i === next ? lime : teal);
+      halo.color.copy(line.color);
+      line.opacity = i === next ? 1 : i === next + 1 ? 0.6 : 0.22;
+      halo.opacity = i === next ? 0.22 + 0.08 * sin(time * 5) : 0.05;
+    });
   }
 
   function resize() {
@@ -348,7 +408,12 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
     lost();
   }, { once: true });
 
-  await renderer.compileAsync(scene, camera); // off the main thread where the browser can
+  // One shader at a time, off the main thread where the browser can.
+  const { body, trail, tether } = models[0];
+  for (const part of [dome, terrain, ...body.children.slice(0, 2), body.children.at(-1), trail, tether]) {
+    await renderer.compileAsync(part, camera, scene);
+    await rest();
+  }
   map.querySelector('canvas').after(canvas);
   map.append(reset);
   map.classList.add('is-3d');
@@ -370,7 +435,7 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
       map.classList.toggle('chasing', on);
     },
     /* elapsed: real seconds, for the camera. dt: simulated seconds, zero while paused. */
-    render({ aircraft, selected, time, elapsed, dt }) {
+    render({ aircraft, selected, time, elapsed, dt, next }) {
       if (!map.clientWidth) return;
       if (elapsed) {
         pace += (elapsed * 1000 - pace) * 0.04;
@@ -384,6 +449,7 @@ export async function createScene({ map, ground, count, motion, wake, lost }) {
       moveCamera(goal(aircraft[selected], models[selected]), elapsed);
       uniforms.time.value = time;
       aircraft.forEach((drone, i) => pose(models[i], drone, i === selected, i));
+      poseRings(next, time);
       renderer.render(scene, camera);
     },
     /* Where a drone's button goes, in percent. Out of view, it waits at the nearest edge. */

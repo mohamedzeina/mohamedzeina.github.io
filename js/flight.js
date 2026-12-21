@@ -63,6 +63,56 @@
     }
   }
 
+  // A lap: down the strait, over the western hills and back. Rings are 11 m in radius.
+  const course = [
+    [channel(165), 165, 40], [channel(215), 215, 27], [channel(268), 268, 20],
+    [115, 240, 46], [76, 152, 55], [130, 74, 56], [238, 52, 48],
+    [channel(62), 62, 33], [channel(115), 115, 25],
+  ].map(([x, y, altitude]) => ({ x, y, altitude }));
+  course.forEach((ring, i) => {
+    const from = course.at(i - 1), to = course[(i + 1) % course.length];
+    ring.heading = Math.atan2(to.x - from.x, from.y - to.y);
+  });
+  const BEST = 'mz.lap';
+  let best = null;
+  try { best = Number(localStorage.getItem(BEST)) || null; } catch {}
+  const lap = { next: 0, clock: null, result: '' };
+  const hud = map.querySelector('.course');
+  const [lapStatus, guide, lapTime] = hud.children;
+
+  function resetLap() {
+    Object.assign(lap, { next: 0, clock: null, result: '' });
+  }
+  // The first ring starts the clock and the last one stops it. It runs on simulated time.
+  function race(drone, dt) {
+    if (lap.clock !== null) lap.clock += dt;
+    const ring = course[lap.next];
+    if (Math.hypot(ring.x - drone.x, ring.y - drone.y, ring.altitude - drone.altitude) > 12) return;
+    if (!lap.next) lap.clock = 0;
+    lap.next++;
+    if (lap.next < course.length) return;
+    const time = Number(lap.clock.toFixed(1));
+    const record = !best || time < best;
+    if (record) {
+      best = time;
+      try { localStorage.setItem(BEST, String(best)); } catch {}
+    }
+    Object.assign(lap, { next: 0, clock: null, result: (record ? 'New best · ' : 'Lap · ') + time.toFixed(1) + ' s' });
+  }
+  function drawHud(drone) {
+    hud.hidden = !manual;
+    if (!manual) return;
+    const ring = course[lap.next];
+    const recent = lap.result && (lap.clock === null || lap.clock < 4);
+    const text = recent ? lap.result : lap.clock === null ? 'Fly to ring 1' : 'Ring ' + (lap.next + 1) + ' / ' + course.length;
+    if (lapStatus.textContent !== text) lapStatus.textContent = text; // announced, so only on change
+    const climb = Math.round(ring.altitude - drone.altitude);
+    guide.firstElementChild.style.transform = 'rotate(' + (Math.atan2(ring.x - drone.x, drone.y - ring.y) - drone.heading) + 'rad)';
+    guide.lastElementChild.textContent = Math.round(Math.hypot(ring.x - drone.x, ring.y - drone.y)) + ' m' +
+      (Math.abs(climb) < 4 ? '' : climb > 0 ? ' · climb ' + climb : ' · drop ' + -climb);
+    lapTime.textContent = lap.clock !== null ? lap.clock.toFixed(1) + ' s' : best ? 'Best ' + best.toFixed(1) + ' s' : '0.0 s';
+  }
+
   // Each aircraft flies a separate loop. Heading and speed follow the track tangent.
   const routes = [
     [117, 72, 52, 29, 0.20, 2.4],
@@ -127,6 +177,7 @@
         drone.altitude += clamp(target.altitude - drone.altitude, -8 * dt, 8 * dt);
       }
       drone.altitude = Math.max(drone.altitude, ground(drone.x, drone.y) + 5); // clear the hills
+      if (manual && i === selected) race(drone, dt);
       if (time - drone.trail[0].t >= 0.25) {
         drone.trail.unshift({ x: drone.x, y: drone.y, altitude: drone.altitude, t: time });
         drone.trail.pop();
@@ -144,6 +195,7 @@
   function setManual(on) {
     stop();
     manual = on;
+    resetLap();
     scene?.chase(on);
     pad.hidden = !on;
     mode.setAttribute('aria-expanded', String(on));
@@ -200,6 +252,7 @@
     button.querySelector('span').textContent = id(i);
     button.addEventListener('click', () => {
       stop();
+      if (i !== selected) resetLap();
       selected = i;
       if (manual) aircraft[i].speed = 0;
       else scene?.follow();
@@ -232,10 +285,33 @@
     ctx.globalAlpha = 1;
   }
 
+  // Rings on the 2D map: the next one is lime, with the altitude to fly at.
+  function drawCourse() {
+    course.forEach(({ x, y, altitude }, i) => {
+      const next = i === lap.next;
+      ctx.globalAlpha = next ? 1 : i > lap.next ? 0.45 : 0.15;
+      ctx.strokeStyle = ctx.fillStyle = next ? '#d4ff4d' : '#64ffda';
+      ctx.lineWidth = next ? 2.5 : 1.5;
+      ctx.beginPath();
+      ctx.arc(x, y, 11, 0, 2 * PI);
+      ctx.stroke();
+      if (next) {
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText(altitude + ' m', x + 15, y + 4);
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+
   // elapsed is real time and moves the camera; dt is simulated time, zero while paused.
   function draw(elapsed = 0, dt = 0) {
-    if (scene) scene.render({ aircraft, selected, time, elapsed, dt });
-    else ctx.drawImage(terrain, 0, 0, 500, 320);
+    if (scene) {
+      scene.render({ aircraft, selected, time, elapsed, dt, next: lap.next });
+    } else {
+      ctx.drawImage(terrain, 0, 0, 500, 320);
+      if (manual) drawCourse();
+    }
+    drawHud(aircraft[selected]);
     aircraft.forEach((drone, i) => {
       const { button, icon, x, y, heading, altitude, speed, trail } = drone;
       const active = i === selected;
@@ -325,11 +401,12 @@
   function load3D() {
     if (requested) return;
     requested = true;
-    (window.requestIdleCallback || setTimeout)(async () => {
+    const idle = window.requestIdleCallback || setTimeout;
+    const start = () => idle(async () => {
       try {
         const { createScene } = await import(new URL(map.dataset.scene, document.baseURI));
         scene = await createScene({
-          map, ground, motion, count: aircraft.length,
+          map, ground, course, motion, count: aircraft.length,
           wake: () => run(true),
           lost: () => { scene = null; clearProbe(); sync(); },
         });
@@ -338,6 +415,8 @@
         sync();
       } catch { /* keep the 2D map */ }
     });
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start, { once: true });
   }
 
   let engaged = matchMedia('(hover: hover)').matches;
