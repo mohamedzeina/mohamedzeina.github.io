@@ -97,10 +97,18 @@ module.exports = {
 
   async 'keys pressed during boot do not switch sections'({ open, sleep, state, assert }) {
     const page = await open('/', { boot: true });
-    await sleep(400);
+    // open() returns after the short intro may have ended, so replay it and press right away.
+    const booting = () => page.evaluate(() => !document.documentElement.classList.contains('booted'));
+    await page.evaluate(() => sessionStorage.clear());
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await page.keyboard.press('3');
-    await sleep(300);
+    assert.ok(await booting(), 'the key landed during the intro');
+    await page.waitForFunction(() => document.documentElement.classList.contains('booted'));
+    await sleep(600);
     assert.equal((await state(page)).hash, '#home');
+    await page.keyboard.press('3');
+    await sleep(900);
+    assert.equal((await state(page)).hash, '#education', 'the same key works once the site is up');
   },
 
   async 'number keys, h, ←/→ and the ? overlay'({ open, sleep, state, assert }) {
