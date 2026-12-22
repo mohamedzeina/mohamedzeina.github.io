@@ -111,6 +111,12 @@ module.exports = {
     assert.ok(!(await state(page)).cmdOpen, 'Esc closes');
     await page.keyboard.press('/'); await sleep(200);
     assert.ok((await state(page)).cmdOpen, '/ opens');
+    const closeIcon = () => page.$eval('.cmd-close svg', svg => getComputedStyle(svg).opacity);
+    assert.equal(await closeIcon(), '0');
+    await page.hover('.cmd-close');
+    assert.equal(await closeIcon(), '1');
+    await page.mouse.move(0, 0);
+    assert.equal(await closeIcon(), '0');
     await page.click('.cmd-close');
     assert.ok(!(await state(page)).cmdOpen, 'red × closes');
   },

@@ -496,18 +496,17 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 @keyframes cmdIn { from { transform: translateY(-10px) scale(0.985); opacity: 0; } }
 .cmd .code-head { position: relative; }
-.cmd-close {
-  position: relative;
-  width: 15px;
-  height: 15px;
-  padding: 0;
-  border: 0;
-  color: #340811;
-  font: bold 14px/15px Arial, sans-serif;
-  cursor: pointer;
+.cmd .code-dot { flex: 0 0 12px; height: 12px; }
+.cmd .code-dot.cmd-close { position: relative; padding: 0; border: 0; background: #ff5f57; cursor: pointer; }
+.cmd .code-dot:nth-child(2) { background: #febc2e; }
+.cmd .code-dot:nth-child(3) { background: #28c840; }
+.cmd-close::after { content: ""; position: absolute; inset: -6px; }
+.cmd-close svg { display: block; opacity: 0; }
+.cmd-close:focus-visible svg,
+.cmd-close:active svg { opacity: 1; }
+@media (hover: hover) {
+  .cmd .code-head:has(.code-dot:hover) .cmd-close svg { opacity: 1; }
 }
-.cmd-close::after { content: ""; position: absolute; inset: -5px; }
-.cmd-close:hover { filter: brightness(1.2); }
 .cmd-esc {
   margin-left: auto;
   font-size: 0.66rem;
