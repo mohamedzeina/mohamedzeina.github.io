@@ -111,5 +111,7 @@ module.exports = {
     assert.ok(!(await state(page)).cmdOpen, 'Esc closes');
     await page.keyboard.press('/'); await sleep(200);
     assert.ok((await state(page)).cmdOpen, '/ opens');
+    await page.click('.cmd-close');
+    assert.ok(!(await state(page)).cmdOpen, 'red × closes');
   },
 };

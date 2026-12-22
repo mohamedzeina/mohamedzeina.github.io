@@ -245,8 +245,8 @@
       run() {
         const found = window.mzSecretsFound?.() || [];
         const clues = {
-          matrix: 'a film about a simulation: type its name anywhere on the page',
-          konami: 'an old cheat code still works here. it gives you 30 lives (no keyboard? type: cheat)',
+          matrix: 'red pill or blue pill? type the movie title without “The” anywhere on the page.',
+          konami: '↑ ↑ ↓ ↓ … finish the classic Contra code to unlock dev mode. no keyboard? type cheat.',
           sudo: 'ask for root, and ask nicely: sudo …',
         };
         const left = Object.keys(clues).filter(k => !found.includes(k));
@@ -418,7 +418,7 @@
   });
   dlg.addEventListener('mousedown', e => { if (e.target === dlg) close(); }); // click the backdrop
   openBtn?.addEventListener('click', () => open());
-  dlg.querySelector('.cmd-esc')?.addEventListener('click', close);
+  dlg.querySelectorAll('.cmd-close, .cmd-esc').forEach(button => button.addEventListener('click', close));
 
   // the hero's code block hints at it
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);

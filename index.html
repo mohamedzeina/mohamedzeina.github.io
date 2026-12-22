@@ -102,7 +102,7 @@
 
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=c322d175" />
+  <link rel="stylesheet" href="css/style.css?v=f1fea5d0" />
 </head>
 <body>
 
@@ -151,7 +151,7 @@
   <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Command terminal" hidden>
     <div class="cmd-box">
       <div class="code-head">
-        <span class="code-dot"></span>
+        <button class="code-dot cmd-close" type="button" aria-label="Close the terminal">×</button>
         <span class="code-dot"></span>
         <span class="code-dot"></span>
         <span class="code-file">~/portfolio — mz-shell</span>
@@ -188,18 +188,15 @@
       </dl>
       <div class="keys-secrets">
         <p class="keys-sec-head">secrets found <span id="secrets-count">0/3</span></p>
+        <p class="keys-clue">Need a clue? Type <code>hint</code> in CMD.</p>
         <ul>
           <li data-secret="matrix" data-reveal="matrix: type it anywhere">???</li>
-          <li data-secret="konami" data-reveal="↑ ↑ ↓ ↓ ← → ← → B A: cheat mode">???</li>
+          <li data-secret="konami" data-reveal="↑ ↑ ↓ ↓ ← → ← → B A: dev mode">???</li>
           <li data-secret="sudo" data-reveal="sudo hire mohamed: in the terminal">???</li>
         </ul>
       </div>
     </div>
   </div>
-
-  <!-- ═══════════════════════════ CUSTOM CURSOR ═══════════════════════════ -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════ TOP STATUS BAR ═══════════════════════════ -->
   <div class="sys-bar">
@@ -966,8 +963,8 @@
   <script data-goatcounter="https://mohamedzeina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="js/sound.js?v=278a88c7" defer></script>
   <script src="js/boot.js?v=ee2bcd60" defer></script>
-  <script src="js/main.js?v=543471b3" defer></script>
-  <script src="js/cmd.js?v=823f2004" defer></script>
+  <script src="js/main.js?v=cb7ab96b" defer></script>
+  <script src="js/cmd.js?v=632ad388" defer></script>
   <script src="js/tours.js?v=145027d1" defer></script>
   <script src="js/network.js?v=ddd9cd92" defer></script>
   <script src="js/flight.js?v=9300ef82" defer></script>

@@ -140,44 +140,6 @@ img { max-width: 100%; display: block; }
   margin: 0 0.5em;
   font-family: var(--font-mono);
 }
-/* ─── custom cursor ─── */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  will-change: transform;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.cursor-dot {
-  width: 6px; height: 6px;
-  background: var(--accent2);
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--accent2);
-  transform: translate(-50%, -50%);
-}
-.cursor-ring {
-  width: 32px; height: 32px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  mix-blend-mode: difference;
-}
-body.cursor-active .cursor-dot,
-body.cursor-active .cursor-ring {
-  opacity: 1;
-}
-body.cursor-hover .cursor-ring {
-  width: 52px; height: 52px;
-  border-color: var(--accent2);
-  background: rgba(212, 255, 77, 0.06);
-}
-@media (max-width: 900px), (hover: none) {
-  .cursor-dot, .cursor-ring { display: none !important; }
-}
 
 /* ═══════════════════════════════════════════════════
    BOOT LOADER
@@ -187,7 +149,7 @@ html.js:not(.booted) .boot,
 html.js .boot.open {          /* .open keeps it on screen while the shutters part */
   position: fixed;
   inset: 0;
-  z-index: 9998;            /* under the custom cursor */
+  z-index: 9998;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -330,7 +292,7 @@ html:not(.replay-boot) .boot.open .boot-inner { opacity: 0; }
 }
 
 /* the site powers on as the shutters part */
-html.powering body > :not(.boot):not(.cursor-dot):not(.cursor-ring) {
+html.powering body > :not(.boot) {
   animation: powerOn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes powerOn {
@@ -534,6 +496,18 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 }
 @keyframes cmdIn { from { transform: translateY(-10px) scale(0.985); opacity: 0; } }
 .cmd .code-head { position: relative; }
+.cmd-close {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 0;
+  color: #340811;
+  font: bold 14px/15px Arial, sans-serif;
+  cursor: pointer;
+}
+.cmd-close::after { content: ""; position: absolute; inset: -5px; }
+.cmd-close:hover { filter: brightness(1.2); }
 .cmd-esc {
   margin-left: auto;
   font-size: 0.66rem;
@@ -623,6 +597,9 @@ html[data-dir="prev"]::view-transition-new(panel) { animation-name: vtInPrev; }
 .keys-secrets { padding: 0.8rem 1.2rem 1.1rem; border-top: 1px dashed var(--border-hot); }
 .keys-sec-head { color: var(--text-muted); margin-bottom: 0.45rem; }
 .keys-sec-head span { color: var(--accent2); font-weight: 700; }
+.keys-clue { margin-bottom: 0.55rem; color: var(--text); }
+.keys-clue code { color: var(--accent2); }
+.keys-secrets:not(:has(li:not(.found))) .keys-clue { display: none; }
 .keys-secrets ul { list-style: none; display: grid; gap: 0.3rem; }
 .keys-secrets li { color: var(--text-dim); letter-spacing: 0.2em; }
 .keys-secrets li::before { content: '[ ] '; letter-spacing: 0; }
@@ -2609,7 +2586,7 @@ html.dev .dev-hud, html.dev .dev-hud *, html.dev .dev-banner, html.dev .dev-bann
   body::before, body::after { display: none !important; }
 
   /* chrome and toys off */
-  .boot, .sys-bar, .navbar, .footer, .cmd, .cursor-dot, .cursor-ring, .dev-grid, .dev-hud, .dev-banner,
+  .boot, .sys-bar, .navbar, .footer, .cmd, .dev-grid, .dev-hud, .dev-banner,
   .secret-toast, .crt-flash, .hero-actions, .md-list, .role-demo, .tour, #tour-viewer,
   .brief, .btn-copy, .contact-socials a span:last-child { display: none !important; }
 

@@ -55,49 +55,6 @@ window.mzUptime = () => {
   return [s / 3600, (s % 3600) / 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
 };
 
-/* ─── custom cursor (desktop only) ───────────────── */
-const cursorDot = document.getElementById('cursor-dot');
-const cursorRing = document.getElementById('cursor-ring');
-const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-if (cursorDot && cursorRing && supportsHover && !reducedMotion) {
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let ringX = mouseX;
-  let ringY = mouseY;
-  let active = false;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (!active) {
-      document.body.classList.add('cursor-active');
-      active = true;
-    }
-  });
-
-  window.addEventListener('mouseleave', () => {
-    document.body.classList.remove('cursor-active');
-    active = false;
-  });
-
-  function tick() {
-    cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-    requestAnimationFrame(tick);
-  }
-  tick();
-
-  // expand on interactive elements (delegated, so hidden/re-shown panels work)
-  const interactive = 'a, button';
-  document.addEventListener('mouseover', (e) => {
-    document.body.classList.toggle('cursor-hover', !!e.target.closest(interactive));
-  });
-}
-
-
 /* ─── contact ─── */
 (() => {
   const address = document.getElementById('email-address');
@@ -425,8 +382,6 @@ function show(route, push = true, focus = false, target = null) {
   if (pagerPos) pagerPos.textContent = `${pad(idx)} / ${pad(order.length - 1)}`;
   if (pagerPrev) pagerPrev.disabled = idx === 0;
   if (pagerNext) pagerNext.disabled = idx === order.length - 1;
-
-  document.body.classList.remove('cursor-hover');
 }
 
 function step(dir, focus = false) {
