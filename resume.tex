@@ -87,7 +87,7 @@
     \textbf{\Huge \scshape Mohamed Zeina} \\ \vspace{1pt}
     \small +90 552 511 1730 $|$
     \href{mailto:mohamed.zeina.cv@gmail.com}{\underline{mohamed.zeina.cv@gmail.com}} $|$
-    \href{https://www.linkedin.com/in/mohamed--zeina}{\underline{linkedin.com/in/mohamedzeina}} $|$
+    \href{https://www.linkedin.com/in/mohamed--zeina}{\underline{linkedin.com/in/mohamed-{}-zeina}} $|$
     \href{https://github.com/mohamedzeina}{\underline{github.com/mohamedzeina}} $|$
     \href{https://mohamedzeina.github.io}{\underline{mohamedzeina.github.io}}
 \end{center}
@@ -100,24 +100,24 @@
       {Embedded Systems \& Full Stack Software Engineer (Contract)}{August 2025 -- Apr. 2026}
       {Energco, ZAIM Teknopark}{Istanbul, TR}
       \resumeItemListStart
-        \resumeItem{Sole developer of the entire full-stack system: architected, built, and deployed the complete backend and frontend for a multi-drone platform coordinating 5 UAVs with real-time 30 FPS video streaming, live telemetry via WebSockets, and fault-tolerant reconnection and failsafe handling}
-        \resumeItem{Developed a Ground Control Station using React and Python FastAPI with real-time map interface, manual flight controls, and remote GPS navigation}
-        \resumeItem{Implemented YOLOv8 object detection with PID-controlled flight for real-time subject tracking; calculated target GPS from gimbal angles, GPS, and rangefinder data to autonomously dispatch mini drones}
-        \resumeItem{Configured bridged wireless network between GCS and drones; set up embedded Linux on Raspberry Pi for video streaming and MAVLink communication}
+        \resumeItem{Sole developer of a full-stack platform coordinating 5 UAVs: architected, built, and deployed the backend and frontend, with 30 FPS video streaming, live WebSocket telemetry, and fault-tolerant reconnection and failsafe handling}
+        \resumeItem{Developed a React and Python FastAPI Ground Control Station with a real-time map, flight controls, and GPS navigation}
+        \resumeItem{Implemented real-time YOLOv8 subject tracking with PID-controlled flight; calculated target GPS from gimbal angles, GPS, and rangefinder data to autonomously dispatch mini drones}
+        \resumeItem{Set up embedded Linux on Raspberry Pi for video and MAVLink, and a bridged wireless network to the drones}
       \resumeItemListEnd
 
     \resumeSubheading
       {Teaching Assistant for Introduction to Computing}{Sep. 2021 -- Jan. 2024}
       {Sabancı University}{Istanbul, TR}
       \resumeItemListStart
-        \resumeItem{Tutored over 50 students weekly in C++ programming; designed and evaluated 30+ assignments and exams aligned with course learning objectives}
+        \resumeItem{Tutored over 50 students weekly in C++ programming; designed and evaluated 30+ assignments and exams}
       \resumeItemListEnd
 
     \resumeSubheading
       {Full Stack Software Engineer Intern}{July 2019 -- Sep. 2019}
       {Interact Technologies}{Istanbul, TR}
       \resumeItemListStart
-        \resumeItem{Implemented TCP/IP protocol achieving 99.9\% data transmission success and reduced GUI load time by 40\% through code optimization}
+        \resumeItem{Implemented TCP/IP protocol with 99.9\% data transmission success; cut GUI load time by 40\% by optimizing code}
         \resumeItem{Designed a NoSQL document database schema supporting 500+ patient records, enabling downstream reporting}
       \resumeItemListEnd
 
@@ -130,7 +130,7 @@
       {Sabancı University}{Istanbul, TR}
       {Master of Science in Computer Science and Engineering (M.Sc.CSE)}{Sep. 2021 -- Jan. 2024}
       \resumeItemListStart
-        \resumeItem{GPA: 3.91/4.0 $|$ Full Scholarship $|$ Thesis: Built a framework combining GANs, SMOTE, and differential privacy to preserve household privacy in smart meter data}
+        \resumeItem{GPA: 3.91/4.0 $|$ Full Scholarship $|$ Thesis: smart meter data privacy with GANs, SMOTE, and differential privacy}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -157,31 +157,31 @@
       {\textbf{{TicketHub}} $|$
   \href{https://github.com/mohamedzeina/tickethub}{\uline{GitHub}} $|$ \emph{TypeScript, Node.js, Next.js, Kubernetes, NATS JetStream, MongoDB, Stripe, OpenTelemetry}}{}
       \resumeItemListStart
-           \resumeItem{Built a StubHub-style ticket marketplace as \textbf{9 event-driven Node/TypeScript microservices} on Kubernetes with a \textbf{Next.js} front end spanning multi-seat checkout, QR admission passes, and seller payouts; prevented overselling with an atomic compare-and-swap seat reservation and kept per-service replicas correct under at-least-once delivery}
-        \resumeItem{Implemented Stripe \textbf{PaymentIntents with webhook-as-source-of-truth}, policy-windowed refunds, and \textbf{Stripe Connect} seller payouts, with idempotency and unique-index guards against duplicate webhook delivery; traced checkouts end-to-end with \textbf{OpenTelemetry} across NATS, covered by \textbf{286 Jest tests} and a 17-suite live e2e harness}
+           \resumeItem{Built a ticket marketplace as \textbf{9 event-driven Node/TypeScript microservices} on Kubernetes with a \textbf{Next.js} front end; prevented overselling with an atomic compare-and-swap seat reservation}
+        \resumeItem{Implemented Stripe payments, refunds, and \textbf{Stripe Connect} payouts with guards against duplicate webhooks; traced checkouts end-to-end with \textbf{OpenTelemetry}, covered by \textbf{286 Jest tests} and a 17-suite live e2e harness}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{{İETT MCP}} $|$ \href{https://github.com/mohamedzeina/iett-mcp}{\uline{GitHub}} $|$ \emph{TypeScript, Node.js, MCP SDK, Zod, SOAP/XML, Vitest, GitHub Actions}}{}
+      \resumeItemListStart
+        \resumeItem{Published an npm server that lets AI assistants plan Istanbul bus trips from live city data, with \textbf{10 MCP tools} for routes, timetables, live bus positions, and disruptions}
+        \resumeItem{Integrated the operator's SOAP services with retries, caching, and a request budget; planned direct and one-transfer trips over about 82k route-stop rows, covered by \textbf{268 tests}}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\href{https://hearsay-community.vercel.app}{\textbf{\uline{Hearsay}}} $|$
   \href{https://github.com/mohamedzeina/hearsay}{\uline{GitHub}} $|$ \emph{Next.js, TypeScript, PostgreSQL, NextAuth, Tailwind, Prisma, Zod}}{}
       \resumeItemListStart
-        \resumeItem{Built a full-stack threaded discussion app with GitHub OAuth, recursively nested comments with reply-aware delete logic, live typeahead search, and authorization-checked, Zod-validated mutations}
-        \resumeItem{Architected on the Next.js App Router with React Server Components and Suspense streaming for parallel post/comment/sidebar loading, React \texttt{cache()} for per-render query deduplication, and a custom Tailwind design system}
+        \resumeItem{Built a full-stack discussion app with GitHub OAuth, nested comments, live search, and authorized, validated mutations}
+        \resumeItem{Used React Server Components and Suspense streaming to load posts, comments, and the sidebar in parallel, with React \texttt{cache()} to deduplicate queries and a custom Tailwind design system}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\href{https://dispatches-three.vercel.app}{\textbf{\uline{Dispatches}}} $|$
   \href{https://github.com/mohamedzeina/dispatches}{\uline{GitHub}} $|$ \emph{Node.js, Express.js, MongoDB, GraphQL, JWT, Cloudinary, React}}{}
       \resumeItemListStart
-        \resumeItem{Built a GraphQL API (Express, Mongoose) with per-resolver JWT authorization (1h expiry, bcrypt hashing), server-side validation, paginated feeds, ownership-enforced post CRUD, idempotent likes via \texttt{\$addToSet}/\texttt{\$pull}, and Multer + Cloudinary image uploads}
-        \resumeItem{Modeled recursively nested comment threads as an indexed adjacency list with BFS cascade-delete; built a React optimistic-UI layer (likes and comments reconcile against the server with rollback and swap-stable keys) and a modal-as-route post view that syncs counts across feed and profile without refetching}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{{JSNote}} $|$ \href{https://github.com/mohamedzeina/jsnote-zeina}{\uline{GitHub}} $|$ \emph{React, TypeScript, Vite, esbuild-wasm, Monaco, Redux, npm workspaces}}{}
-      \resumeItemListStart
-        \resumeItem{Published \texttt{jsnote-zeina} to npm as a CLI-distributed in-browser JS/JSX notebook with Monaco IntelliSense via \texttt{@typescript/ata}, esbuild-wasm bundling with unpkg resolution, sandboxed iframe execution, and cumulative cell scope sharing}
-        \resumeItem{Architected as a three-package npm workspace with Redux/Immer state, debounced persistence, and runtime-error cell attribution via source-map-js, covered by Vitest and Playwright}
+        \resumeItem{Built a GraphQL API (Express, Mongoose) with per-resolver JWT authorization, server-side validation, paginated feeds, idempotent likes, and Cloudinary image uploads}
+        \resumeItem{Modeled nested comments as an indexed adjacency list with BFS cascade-delete; built optimistic React updates for likes and comments that roll back on failure}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
